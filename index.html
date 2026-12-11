@@ -218,7 +218,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .jr.img .hhead::before{height:34svh!important;top:-6svh!important;background:radial-gradient(closest-side,rgba(40,24,40,.42),rgba(40,24,40,0))!important}
 .jr.img .names{text-shadow:0 2px 22px rgba(30,15,30,.7),0 0 2px rgba(0,0,0,.35)!important}
 .jr.img .cloud{opacity:.14}
-@media (min-aspect-ratio:4/5){.jr.img .hhead{top:50%!important}}
+@media (min-aspect-ratio:4/5){.jr.img .hhead{top:50%!important;left:2.5vw!important;width:calc(50vw - 28.2svh - 5vw)!important;max-width:520px;padding:0!important}.jr.img .names{font-size:clamp(34px,min(4.6vw,9svh),96px)!important}.jr.img .names .w{font-size:clamp(20px,min(2.4vw,5svh),48px)!important}}@media (min-aspect-ratio:4/5) and (max-aspect-ratio:5/4){.jr.img .hhead{width:calc(50vw - 28.2svh - 3vw)!important;left:1.5vw!important}.jr.img .names{font-size:clamp(24px,3.6vw,60px)!important}}
 </style>
 <section class="jr sec" id="home"><div class="stage" id="stage">
  <div class="L sky"></div><div class="rays"></div><div class="L sun"></div>
@@ -967,19 +967,19 @@ addEventListener('keydown',e=>{if(!lbx.classList.contains('show'))return;if(e.ke
 let sx=0;lbx.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lbx.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)showG(gi+(d<0?1:-1))});
 /* ---------- audio: bell + melody ---------- */
 let AC,master,playing=false,audioEl;
-function ensureAC(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;const dl=AC.createDelay();dl.delayTime.value=.38;const fb=AC.createGain();fb.gain.value=.3;const lp=AC.createBiquadFilter();lp.frequency.value=2800;master.connect(lp);lp.connect(AC.destination);master.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(lp)}catch(e){AC=null}}return AC}
-function bell(k=1){if(!ensureAC())return;AC.resume();const t=AC.currentTime,g=AC.createGain();g.gain.value=.0001;g.connect(AC.destination);g.gain.exponentialRampToValueAtTime(.35,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+3.6);
- [[523,1],[1046*1.003,.5],[1440,.35],[2830,.18],[4100,.08]].forEach(([f,a])=>{const o=AC.createOscillator(),og=AC.createGain();o.frequency.value=f*k;og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+3.7)})}
-function pluck(f,t,v,d){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;o2.frequency.value=f*2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);o2.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
+let comp=null,out=null;const MV=.32;function ensureAC(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;const dl=AC.createDelay();dl.delayTime.value=.38;const fb=AC.createGain();fb.gain.value=.22;const lp=AC.createBiquadFilter();lp.frequency.value=1900;lp.Q.value=.3;comp=AC.createDynamicsCompressor();comp.threshold.value=-22;comp.knee.value=18;comp.ratio.value=5;comp.attack.value=.01;comp.release.value=.3;out=AC.createGain();out.gain.value=.8;master.connect(lp);lp.connect(comp);comp.connect(out);out.connect(AC.destination);master.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(lp)}catch(e){AC=null}}return AC}
+function bell(k=1){if(!ensureAC())return;AC.resume();const t=AC.currentTime,g=AC.createGain(),bf=AC.createBiquadFilter();bf.type='lowpass';bf.frequency.value=2200;g.gain.value=.0001;g.connect(bf);bf.connect(comp||AC.destination);g.gain.exponentialRampToValueAtTime(.12,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+3.2);
+ [[523,1],[1046*1.003,.35],[1440,.15],[2093,.05]].forEach(([f,a])=>{const o=AC.createOscillator(),og=AC.createGain();o.frequency.value=f*k;og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+3.7)})}
+function pluck(f,t,v,d){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;o2.frequency.value=f*2;const g2=AC.createGain();g2.gain.value=.18;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.035);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
 const SC=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];let step=0,note=4,nextT=0;
-function sched(){while(nextT<AC.currentTime+.6){pluck([196,261.63,261.63,130.81][step%4],nextT,.05,2.2);if(step%2==0&&Math.random()<.8){note=Math.max(0,Math.min(7,note+[-2,-1,-1,1,1,2,0][(Math.random()*7)|0]));pluck(SC[note],nextT+.02,.11,1.6);if(Math.random()<.3)pluck(SC[note]*1.5,nextT+.31,.05,1.2)}step++;nextT+=.62}setTimeout(sched,150)}
+function sched(){while(nextT<AC.currentTime+.6){pluck([196,261.63,261.63,130.81][step%4],nextT,.04,2.2);if(step%2==0&&Math.random()<.8){note=Math.max(0,Math.min(7,note+[-2,-1,-1,1,1,2,0][(Math.random()*7)|0]));pluck(SC[note],nextT+.02,.08,1.6);if(Math.random()<.3)pluck(SC[note]*1.5,nextT+.31,.035,1.2)}step++;nextT+=.62}setTimeout(sched,150)}
 function startMusic(){const mb=$('#music');mb.classList.add('show');
- if(C.mp3){audioEl=new Audio(C.mp3);audioEl.loop=true;audioEl.volume=0;audioEl.play().then(()=>{playing=true;let v=0;const f=setInterval(()=>{v=Math.min(.6,v+.03);audioEl.volume=v;if(v>=.6)clearInterval(f)},150)}).catch(()=>mb.classList.add('mute'));return}
+ if(C.mp3){audioEl=new Audio(C.mp3);audioEl.loop=true;audioEl.volume=0;audioEl.play().then(()=>{playing=true;let v=0;const f=setInterval(()=>{v=Math.min(.45,v+.02);audioEl.volume=v;if(v>=.45)clearInterval(f)},150)}).catch(()=>mb.classList.add('mute'));return}
  if(!ensureAC()){mb.style.display='none';return}
- [130.81,196,65.41].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;o.detune.value=i*3;fl.type='lowpass';fl.frequency.value=520;g.gain.value=.026;o.connect(fl);fl.connect(g);g.connect(master);o.start()});
- master.gain.setValueAtTime(0,AC.currentTime+.8);master.gain.linearRampToValueAtTime(.55,AC.currentTime+5);playing=true;nextT=AC.currentTime+1;sched()}
+ [130.81,196,65.41].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;o.detune.value=i*3;fl.type='lowpass';fl.frequency.value=520;g.gain.value=.018;o.connect(fl);fl.connect(g);g.connect(master);o.start()});
+ master.gain.setValueAtTime(0,AC.currentTime+.8);master.gain.linearRampToValueAtTime(MV,AC.currentTime+6);playing=true;nextT=AC.currentTime+1;sched()}
 $('#music').onclick=()=>{const mb=$('#music');if(audioEl){playing?audioEl.pause():audioEl.play().catch(()=>{});playing=!playing}
- else if(AC){if(playing){master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(()=>AC.suspend(),900)}else{AC.resume();master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(.55,AC.currentTime,.6)}playing=!playing}
+ else if(AC){const t=AC.currentTime,g=master.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);if(playing){g.linearRampToValueAtTime(0,t+.6);clearTimeout(window.__sus);window.__sus=setTimeout(()=>{if(!playing)AC.suspend()},800)}else{clearTimeout(window.__sus);g.setValueAtTime(0,t);AC.resume().then(()=>{const n=AC.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(0,n);master.gain.linearRampToValueAtTime(MV,n+2.5);nextT=Math.max(nextT,n+.3)})}playing=!playing}
  mb.classList.toggle('mute',!playing);mb.setAttribute('aria-pressed',playing);mb.setAttribute('aria-label',playing?'Pause music':'Play music')};
 /* ---------- petals ---------- */
 let PET=[];function rain(n){const h=$('#petals');for(let i=0;i<n;i++){const im=new Image();im.src=PET[i%PET.length];const s=R(12,24);im.style.cssText=`left:${R(-5,100)}%;width:${s}px;--t:${R(4.5,8)}s;--dl:${R(0,2.8)}s;--dx:${R(-90,90)}px;--r:${R(-540,540)}deg`;h.appendChild(im);setTimeout(()=>im.remove(),12000)}}
@@ -1115,7 +1115,7 @@ function pairLoop(){PW.raf=0;const tq=S(PW.p,.1,.7),d=tq-PW.qd;PW.qd+=d*.06;draw
 function drawFrame(i){const c=PW.ctx;if(!c)return;const sh=PW.sheets[Math.floor(i/WF.per)];if(i===PW.last&&sh)return;
  if(sh){const k=i%WF.per,x=(k%WF.cols)*WF.w,y=Math.floor(k/WF.cols)*WF.h;c.clearRect(0,0,WF.w,WF.h);c.drawImage(sh,x,y,WF.w,WF.h,0,0,WF.w,WF.h);PW.last=i}
  else if(PW.still){const s=PW.still,hh=WF.h/1.05,ww=hh*s.naturalWidth/s.naturalHeight;c.clearRect(0,0,WF.w,WF.h);c.drawImage(s,(WF.w-ww)/2,WF.h*.981-hh,ww,hh);PW.last=-1}}
-function drawPair(){if(PW.w.hidden||PW.qd<0)return;const p=PW.p,q=PW.qd,vh=innerHeight,H=.575,z=1+13*q,yb=H+.66/z,hc=1.04*(yb-H)*vh,h=hc*1.05,w=h*WF.w/WF.h;
+function drawPair(){if(PW.w.hidden||PW.qd<0)return;const p=PW.p,q=PW.qd,vh=PW.w.clientHeight||innerHeight,H=.575,z=1+13*q,yb=H+.66/z,hc=1.04*(yb-H)*vh,h=hc*1.05,w=h*WF.w/WF.h;
  drawFrame(Math.min(WF.n-1,Math.round(q*(WF.n-1))));
  const el=PW.el;el.style.height=h+'px';el.style.width=w+'px';el.style.transform=`translate(-50%,${yb*vh-vh+h*.019}px)`;
  const op=S(p,.06,.14)*(1-S(p,.66,.72));el.style.opacity=op;
