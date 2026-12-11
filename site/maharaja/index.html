@@ -150,41 +150,113 @@ section{position:relative}
 footer{padding:80px 6vw 90px;text-align:center;font:italic 400 18px var(--serif);color:var(--mu)}
 footer .s{display:block;font:clamp(38px,10vw,58px)/1.15 var(--script);margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.evl li{opacity:1;transform:none}.pic::after{transform:scaleY(0)}.nm .ch2{opacity:1;transform:none;filter:none}.seal{opacity:1;transform:none}#fx{display:none}}
+
+/* ===== kankotri devices (Canva artwork) ===== */
+img.orn-i{display:block;opacity:0;transition:opacity 1s}
+img.orn-i.ok{opacity:1}
+/* gate-fold kankotri opening */
+#gate{background:radial-gradient(90% 70% at 50% 45%,#fffdf8,#f1e6d1)}
+.kk{position:absolute;left:50%;top:50%;width:min(80vw,52svh);aspect-ratio:4/5;transform:translate(-50%,-48%);perspective:1600px;filter:drop-shadow(0 30px 40px rgba(90,40,20,.35))}
+.flap{position:absolute;top:0;bottom:0;width:50%;background-image:url('../cards/kk/01.jpg');background-size:200% 100%;transition:transform 2.2s cubic-bezier(.7,0,.25,1);backface-visibility:hidden}
+.flap.l{left:0;background-position:0 0;transform-origin:0 50%;border-radius:4px 0 0 4px}
+.flap.r{right:0;background-position:100% 0;transform-origin:100% 50%;border-radius:0 4px 4px 0}
+.flap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 30%)}
+.flap.r::after{background:linear-gradient(270deg,rgba(0,0,0,.18),transparent 30%)}
+.kkin{position:absolute;inset:0;background:#fffdf8;border-radius:4px;display:grid;place-items:center;box-shadow:inset 0 0 0 10px #fffdf8,inset 0 0 0 11px var(--gd2)}
+.kkin img{width:46%}
+#gate.open .flap.l{transform:rotateY(-160deg)}#gate.open .flap.r{transform:rotateY(160deg)}
+#gate.open .kk{transition:transform 2.4s cubic-bezier(.6,0,.2,1) .9s,opacity 1s 1.6s;transform:translate(-50%,-48%) scale(1.6);opacity:0}
+#gate .door{display:none}
+.gtx{justify-content:space-between;padding:calc(env(safe-area-inset-top) + 7svh) 24px 6svh}
+.gmid{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:4}
+#crest{width:min(24vw,104px)}
+/* toran */
+.toran{display:block;width:min(100%,760px);margin:0 auto;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sway{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
+.hpic .toran{position:absolute;top:-3%;left:4%;right:4%;z-index:2;width:92%;max-width:none}
+.ch>.toran{margin:-40px auto 26px;width:min(100%,560px)}
+/* invitation card on the Canva kankotri border */
+.card{background:#fffdf8;border:0;padding:clamp(70px,17vw,96px) clamp(34px,10vw,64px) clamp(56px,14vw,80px)}.card p{font-size:18px}
+.card::before{display:none}
+.card>.bord{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.card>*:not(.bord){position:relative}
+.gan{width:92px;margin:0 auto 6px}
+.in .gan.ok{animation:ganglow 3.5s ease-in-out infinite alternate}
+@keyframes ganglow{from{filter:drop-shadow(0 0 0 rgba(217,189,132,0))}to{filter:drop-shadow(0 0 14px rgba(217,189,132,.9))}}
+/* corners */
+.cn{position:absolute;width:74px;height:74px;pointer-events:none;z-index:2}
+.cn.tl{top:-14px;left:-14px}.cn.tr{top:-14px;right:-14px;transform:scaleX(-1)}.cn.bl{bottom:-14px;left:-14px;transform:scaleY(-1)}.cn.br{bottom:-14px;right:-14px;transform:scale(-1)}
+.rsvp{position:relative}
+/* ceremony: kalash + Canva elephants */
+.kal{width:120px;margin:34px auto 0;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.ep{position:relative;width:min(94vw,640px);margin:20px auto 0}
+.ep img{width:100%;transform:translateY(30px) scale(.94);opacity:0;transition:transform 1.6s cubic-bezier(.2,.9,.3,1.1),opacity 1.2s}
+.in .ep img.ok{transform:none;opacity:1;animation:breathe 4s ease-in-out 1.6s infinite alternate}
+@keyframes breathe{to{transform:scale(1.015)}}
+.ep .dbox{position:relative;margin-top:-4%;padding:0}
+
+/* ===== 3D wedding story carousel ===== */
+#fest{overflow:hidden}
+.story{position:relative;height:clamp(470px,128vw,640px);margin:34px auto 0;perspective:1300px;touch-action:pan-y;user-select:none}
+.sc{position:absolute;left:50%;top:0;width:min(74vw,400px);margin-left:calc(min(74vw,400px)/-2);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s,filter .9s;cursor:grab}
+.sc .tilt{transform-style:preserve-3d;transition:transform .35s ease-out}
+.sc .frame{width:100%;margin:0}
+.sc .pic{aspect-ratio:4/5}
+.sc .pic img{transform:none;transition:transform 8s ease}
+.sc.on .pic img{transform:scale(1.06)}
+.sc .pic::after{display:none}
+.sc .lbl{position:absolute;left:8%;right:8%;bottom:-26px;z-index:6;padding:12px 10px 10px;background:#fffdf8;border:1px solid var(--gd2);box-shadow:0 14px 26px -12px rgba(110,70,20,.45);text-align:center;transform:translateZ(60px)}
+.sc .lbl b{display:block;font:500 26px/1.05 var(--serif);color:var(--mr)}
+.sc .lbl b[lang=hi]{font:21px var(--hi)}.sc .lbl b[lang=gu]{font:500 19px var(--gu)}
+.sc .lbl span{font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.sc .lbl i{display:block;font:italic 500 18px var(--serif);color:var(--gd)}
+.sc .shine{position:absolute;inset:10px;z-index:5;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,248,225,.45),transparent 45%);mix-blend-mode:soft-light;opacity:0;transition:opacity .4s}
+.sc.on .shine{opacity:1}
+.snav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:46px}
+.snav button.ar{width:46px;height:46px;border-radius:50%;border:1px solid var(--gd2);background:#fffdf8;color:var(--mr);font-size:22px;cursor:pointer}
+.dots{display:flex;gap:8px}.dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid var(--gd);background:transparent;cursor:pointer}.dots button[aria-current=true]{background:var(--mr);border-color:var(--mr);transform:scale(1.25)}
+.shint{font:700 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-top:12px}
 </style>
 </head>
 <body>
 <div class="lang" role="group" aria-label="Language"><button data-l="0" aria-pressed="true">EN</button><button data-l="1" lang="hi" aria-pressed="false">हिं</button><button data-l="2" lang="gu" aria-pressed="false">ગુ</button></div>
-<div id="gate" role="dialog" aria-modal="true" aria-label="Your royal invitation">
- <div class="door l"><span class="ring"></span></div><div class="door r"><span class="ring"></span></div>
- <div class="gtx"><span class="sh" lang="hi">॥ श्री गणेशाय नमः ॥</span><small id="gFor">The royal wedding of</small><button id="crest" aria-label="Open the palace gates"></button><span class="gn" id="gGuest" hidden></span><span class="tap" id="gTap">Tap the crest to enter</span></div>
+<div id="gate" role="dialog" aria-modal="true" aria-label="Your royal kankotri">
+ <div class="kk"><div class="kkin"><img class="orn-i trim" src="../cards/kk/03.jpg" alt=""></div><div class="flap l"></div><div class="flap r"></div></div>
+ <div class="gtx"><div><span class="sh" lang="hi">॥ श्री गणेशाय नमः ॥</span><br><small id="gFor">The royal wedding of</small></div><div><span class="gn" id="gGuest" hidden></span><br><span class="tap" id="gTap">Tap the seal to open your kankotri</span></div></div>
+ <div class="gmid"><button id="crest" aria-label="Open your kankotri"></button></div>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <main>
  <section id="hero">
-  <div class="hpic"><img src="../cards/maharaja/01.jpg" alt="The palace over the lake at sunset" fetchpriority="high"></div>
+  <div class="hpic"><img class="orn-i trim toran" src="../cards/kk/04.jpg" alt=""><img src="../cards/maharaja/01.jpg" alt="The palace over the lake at sunset" fetchpriority="high"></div>
   <div class="htx"><p class="sh rv" lang="hi">॥ शुभ विवाह ॥</p><p class="kick rv d1" id="hKick">The royal wedding of</p>
    <h1><span class="nm gold" id="g1">Aarav</span><span class="amp" id="weds">and</span><span class="nm gold" id="b1">Ananya</span></h1>
    <p class="dt rv d3" id="d1"></p><p class="ct rv d3" id="c1"></p><div class="scrollcue" aria-hidden="true"></div></div>
  </section>
- <section id="baraat"><div class="ch"><p class="num rv">I</p><span class="kick rv" data-t="k1">The Shahi Baraat</span><h2 class="h2 rv d1" data-t="h1">The Royal Procession</h2>
+ <section id="baraat"><div class="ch"><img class="orn-i trim toran" src="../cards/kk/04.jpg" alt="" loading="lazy"><p class="num rv">I</p><span class="kick rv" data-t="k1">The Shahi Baraat</span><h2 class="h2 rv d1" data-t="h1">The Royal Procession</h2>
   <p class="lead rv d2" id="barTx">With caparisoned elephants, the beat of the dhol and a sky full of fireworks, the groom rides to the palace.</p>
   <div class="frame rv d2"><div class="mat"><div class="pic"><img loading="lazy" src="../cards/maharaja/02.jpg" alt="The groom's elephant procession with fireworks"></div></div></div>
  </div><div class="frieze" id="frieze" aria-hidden="true"></div></section>
- <section id="invite"><div class="ch"><p class="num rv">II</p><span class="kick rv" data-t="k2">Shahi Nimantran</span><h2 class="h2 rv d1" data-t="h2">A Royal Invitation</h2>
+ <section id="invite"><div class="ch"><img class="orn-i trim toran" src="../cards/kk/04.jpg" alt="" loading="lazy"><p class="num rv">II</p><span class="kick rv" data-t="k2">Shahi Nimantran</span><h2 class="h2 rv d1" data-t="h2">A Royal Invitation</h2>
   <div class="frame rv d2"><div class="mat"><div class="pic"><img loading="lazy" src="../cards/maharaja/03.jpg" alt="The bride at a marble jharokha holding a diya"></div></div></div>
-  <div class="card rv d3"><p class="ganesh" lang="hi">॥ श्री गणेशाय नमः ॥</p><p id="invTx"></p><span class="bn gold" id="invNames"></span><p id="invEnd"></p><div class="seal" id="seal" aria-hidden="true">A·A</div></div>
+  <div class="card rv d3"><img class="bord orn-i trim" src="../cards/kk/02.jpg" alt=""><img class="gan orn-i trim" src="../cards/kk/03.jpg" alt="Shri Ganesh"><p class="ganesh" lang="hi">॥ श्री गणेशाय नमः ॥</p><p id="invTx"></p><span class="bn gold" id="invNames"></span><p id="invEnd"></p><div class="seal" id="seal" aria-hidden="true">A·A</div></div>
  </div></section>
- <section id="fest"><div class="ch"><p class="num rv">III</p><span class="kick rv" data-t="k3">The Celebrations</span><h2 class="h2 rv d1" data-t="h3">Royal Festivities</h2>
-  <div class="frame rv d2"><div class="mat"><div class="pic"><img loading="lazy" src="../cards/maharaja/04.jpg" alt="Ghoomar dancers at a palace sangeet"></div></div></div>
-  <ul class="evl" id="evl"></ul></div></section>
- <section id="date"><div class="ch"><p class="num rv">IV</p><span class="kick rv" data-t="k4">The Auspicious Day</span><h2 class="h2 rv d1" data-t="h4">The Wedding Ceremony</h2>
+ <section id="fest"><div class="ch"><img class="orn-i trim toran" src="../cards/kk/04.jpg" alt="" loading="lazy"><p class="num rv">III</p><span class="kick rv" data-t="k3">The Celebrations</span><h2 class="h2 rv d1" data-t="h3">The Wedding Story</h2>
+  <p class="lead rv d2" id="stTx">Follow the bride and groom through every celebration. Swipe the cards, and turn your sound on.</p>
+  <div class="story rv d2" id="story" role="region" aria-roledescription="carousel" aria-label="Wedding functions"></div>
+  <div class="snav"><button class="ar" id="sp" aria-label="Previous function">‹</button><div class="dots" id="sdots"></div><button class="ar" id="sn" aria-label="Next function">›</button></div>
+  <p class="shint">Swipe · tilt · listen</p>
+  <ul class="evl" id="evl" hidden></ul></div></section>
+ <section id="date"><div class="ch"><img class="orn-i trim toran" src="../cards/kk/04.jpg" alt="" loading="lazy"><p class="num rv">IV</p><span class="kick rv" data-t="k4">The Auspicious Day</span><h2 class="h2 rv d1" data-t="h4">The Wedding Ceremony</h2>
   <div class="frame rv d2"><div class="mat"><div class="pic"><img loading="lazy" src="../cards/maharaja/05.jpg" alt="The royal mandap with the sacred fire"></div></div></div>
-  <div class="pair" id="pair"><div class="e l" aria-hidden="true"></div><div class="dbox rv d2"><div class="d gold" id="dN"></div><div class="m" id="dM"></div><div class="w" id="dW"></div></div><div class="e r" aria-hidden="true"></div></div>
+  <img class="kal orn-i trim" src="../cards/kk/05.jpg" alt="Kalash">
+  <div class="ep" id="pair"><img class="orn-i trim" src="../cards/kk/06.jpg" alt="Two royal elephants saluting"><div class="dbox rv d2"><div class="d gold" id="dN"></div><div class="m" id="dM"></div><div class="w" id="dW"></div></div></div>
   <p class="tm rv d3" id="dT"></p></div></section>
- <section id="venue"><div class="ch"><p class="num rv">V</p><span class="kick rv" data-t="k5">The Palace</span><h2 class="h2 rv d1" data-t="h5">Venue &amp; RSVP</h2>
+ <section id="venue"><div class="ch"><img class="orn-i trim toran" src="../cards/kk/04.jpg" alt="" loading="lazy"><p class="num rv">V</p><span class="kick rv" data-t="k5">The Palace</span><h2 class="h2 rv d1" data-t="h5">Venue &amp; RSVP</h2>
   <div class="frame rv d2"><div class="mat"><div class="pic"><img loading="lazy" src="../cards/maharaja/06.jpg" alt="The lake palace lit with lamps at night"></div></div></div>
   <p class="vn rv" id="vN"></p><p class="va rv" id="vA"></p><a class="btn rv" id="vMap" target="_blank" rel="noopener">Get directions</a>
-  <form class="rsvp rv" id="rf" novalidate><h3 data-t="k6">Kindly Reply</h3><p class="by" id="rsvpBy"></p>
+  <form class="rsvp rv" id="rf" novalidate><img class="cn tl orn-i trim" src="../cards/kk/07.jpg" alt=""><img class="cn tr orn-i trim" src="../cards/kk/07.jpg" alt=""><img class="cn bl orn-i trim" src="../cards/kk/07.jpg" alt=""><img class="cn br orn-i trim" src="../cards/kk/07.jpg" alt=""><h3 data-t="k6">Kindly Reply</h3><p class="by" id="rsvpBy"></p>
    <label>Your name<input id="rN" autocomplete="name" required></label>
    <div class="row"><label>Attending<select id="rA"><option value="yes">Joyfully accept</option><option value="no">Regretfully decline</option></select></label><label>Guests<select id="rG"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
    <button class="btn solid" type="submit">Send RSVP on WhatsApp</button></form>
@@ -224,11 +296,11 @@ function elephant(){const id='e'+Math.random().toString(36).slice(2,7);
   <rect x="70" y="26" width="64" height="30" rx="2" fill="url(#${id}b)" stroke="#9a6b26"/><path d="M78 56v-18q5-7 10 0v18M97 56v-18q5-7 10 0v18M116 56v-18q5-7 10 0v18" fill="#fffdf8" stroke="#9a6b26"/>
   <path d="M66 26 Q102 -14 138 26Z" fill="url(#${id}a)"/><path d="M101 -2 v-12" stroke="#9a6b26" stroke-width="2"/><circle cx="101" cy="-15" r="3" fill="#7a1f2b"/></g></svg>`}
 const fr=$('#frieze');[0,-11,-22].forEach(d=>{const w=document.createElement('div');w.className='walker';w.style.animationDelay=d+'s';w.innerHTML=elephant();fr.appendChild(w)});
-$('#pair .e.l').innerHTML=elephant();$('#pair .e.r').innerHTML=elephant();
+
 const EVN={ganesh:['Ganesh Sthapana','गणेश स्थापना','ગણેશ સ્થાપના'],haldi:['Haldi','हल्दी','પીઠી'],mehendi:['Mehendi','मेहंदी','મહેંદી'],sangeet:['Sangeet','संगीत संध्या','સંગીત સંધ્યા'],pheras:['Shahi Vivah','शाही विवाह','શાહી લગ્ન'],reception:['Royal Reception','स्वागत समारोह','સ્વાગત સમારંભ'],baraat:['Baraat','बारात','જાન']};
 const ICON={ganesh:'<circle cx="20" cy="16" r="7"/><path d="M13 16c-4 4-4 10 0 14M27 16c4 4 4 10 0 14M20 23v12M14 35h12"/>',haldi:'<path d="M8 24h24l-3 9H11z"/><path d="M14 24c0-6 12-6 12 0"/><circle cx="20" cy="13" r="3"/>',mehendi:'<path d="M14 34V18a2 2 0 014 0v-6a2 2 0 014 0v6a2 2 0 014 0v4a2 2 0 014 0v6c0 5-4 8-9 8s-11-3-11-8"/><circle cx="20" cy="27" r="2.5"/>',sangeet:'<ellipse cx="20" cy="24" rx="11" ry="7"/><path d="M9 24v4c0 4 5 7 11 7s11-3 11-7v-4M14 18l-4-8M26 18l4-8"/>',pheras:'<path d="M8 34h24M10 34V14h20v20M10 14l10-7 10 7"/><path d="M20 28c-3-2-3-5 0-8 3 3 3 6 0 8z"/>',reception:'<path d="M14 8h12l-2 12a4 4 0 01-8 0zM20 24v8M14 34h12"/>',baraat:'<path d="M6 30c0-8 6-14 14-14h6c5 0 8 4 8 8v6M10 30v6M28 30v6"/>'};
-const HD={k1:['The Shahi Baraat','शाही बारात','શાહી જાન'],h1:['The Royal Procession','राजसी शोभायात्रा','શાહી શોભાયાત્રા'],k2:['Shahi Nimantran','शाही निमंत्रण','શાહી નિમંત્રણ'],h2:['A Royal Invitation','राजसी निमंत्रण','શાહી આમંત્રણ'],k3:['The Celebrations','उत्सव','ઉત્સવ'],h3:['Royal Festivities','शाही उत्सव','શાહી ઉત્સવ'],k4:['The Auspicious Day','शुभ दिन','શુભ દિવસ'],h4:['The Wedding Ceremony','शुभ विवाह','શુભ લગ્ન'],k5:['The Palace','विवाह स्थल','લગ્ન સ્થળ'],h5:['Venue & RSVP','स्थल एवं उत्तर','સ્થળ અને જવાબ'],k6:['Kindly Reply','कृपया उत्तर दें','કૃપા કરી જવાબ આપો']};
-const TX={for:['The royal wedding of','शाही विवाह','શાહી લગ્ન'],tap:['Tap the crest to enter','प्रवेश के लिए मुहर छुएं','પ્રવેશ માટે મહોર સ્પર્શો'],weds:['and','संग','સંગ'],end:['We await your gracious presence','आपकी उपस्थिति हमारा सौभाग्य होगी','આપની હાજરી અમારું સૌભાગ્ય'],dir:['Get directions','रास्ता देखें','રસ્તો જુઓ'],send:['Send RSVP on WhatsApp','व्हाट्सऐप पर उत्तर भेजें','વોટ્સએપ પર જવાબ મોકલો']};
+const HD={k1:['The Shahi Baraat','शाही बारात','શાહી જાન'],h1:['The Royal Procession','राजसी शोभायात्रा','શાહી શોભાયાત્રા'],k2:['Shahi Nimantran','शाही निमंत्रण','શાહી નિમંત્રણ'],h2:['A Royal Invitation','राजसी निमंत्रण','શાહી આમંત્રણ'],k3:['The Celebrations','उत्सव','ઉત્સવ'],h3:['The Wedding Story','विवाह की कहानी','લગ્નની વાર્તા'],k4:['The Auspicious Day','शुभ दिन','શુભ દિવસ'],h4:['The Wedding Ceremony','शुभ विवाह','શુભ લગ્ન'],k5:['The Palace','विवाह स्थल','લગ્ન સ્થળ'],h5:['Venue & RSVP','स्थल एवं उत्तर','સ્થળ અને જવાબ'],k6:['Kindly Reply','कृपया उत्तर दें','કૃપા કરી જવાબ આપો']};
+const TX={for:['The royal wedding of','शाही विवाह','શાહી લગ્ન'],tap:['Tap the seal to open your kankotri','कंकोत्री खोलने के लिए मुहर छुएं','કંકોત્રી ખોલવા મહોર સ્પર્શો'],weds:['and','संग','સંગ'],end:['We await your gracious presence','आपकी उपस्थिति हमारा सौभाग्य होगी','આપની હાજરી અમારું સૌભાગ્ય'],dir:['Get directions','रास्ता देखें','રસ્તો જુઓ'],send:['Send RSVP on WhatsApp','व्हाट्सऐप पर उत्तर भेजें','વોટ્સએપ પર જવાબ મોકલો']};
 document.title=`${g} weds ${b} · A Royal Wedding`;
 if(guest){$('#gGuest').hidden=false;$('#gGuest').textContent=`Specially for ${guest}`;$('#rN').value=guest}
 const split=(el,t,d0)=>{el.setAttribute('aria-label',t);el.innerHTML=[...t].map((c,i)=>`<span class="ch2" aria-hidden="true" style="transition-delay:${d0+i*.08}s">${c===' '?'&nbsp;':esc(c)}</span>`).join('')};
@@ -242,13 +314,47 @@ $('#dN').textContent=C.wedding.num;$('#dM').textContent=C.wedding.month.toUpperC
 $('#vN').textContent=C.venue.name;$('#vA').textContent=C.venue.addr;$('#vMap').href=C.venue.maps||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.venue.name+' '+C.venue.addr));
 $('#rsvpBy').textContent=C.rsvpBy;$('#fF').textContent=`With love, the ${C.groom.name.split(' ').slice(-1)} & ${C.bride.name.split(' ').slice(-1)} families`;
 let L=Math.max(0,['en','hi','gu'].indexOf(Q.get('lang')||(()=>{try{return localStorage.getItem('lang')}catch(e){}})()||'en'));const LC=['en','hi','gu'];
-function evs(){$('#evl').innerHTML=C.events.filter(e=>!evOnly.length||evOnly.includes(e.k)).map((e,i)=>{const n=EVN[e.k]||[e.k,e.k,e.k];return`<li style="transition-delay:${.3+i*.12}s"><svg viewBox="0 0 40 40" aria-hidden="true">${ICON[e.k]||ICON.pheras}</svg><div><b ${L?`lang="${LC[L]}"`:''}>${esc(n[L])}</b><span>${esc(e.day||'')}</span></div><i>${esc(e.time||'')}</i></li>`}).join('')}
+function evs(){buildStory();$('#evl').innerHTML=C.events.filter(e=>!evOnly.length||evOnly.includes(e.k)).map((e,i)=>{const n=EVN[e.k]||[e.k,e.k,e.k];return`<li style="transition-delay:${.3+i*.12}s"><svg viewBox="0 0 40 40" aria-hidden="true">${ICON[e.k]||ICON.pheras}</svg><div><b ${L?`lang="${LC[L]}"`:''}>${esc(n[L])}</b><span>${esc(e.day||'')}</span></div><i>${esc(e.time||'')}</i></li>`}).join('')}
 function setLang(n){L=n;try{localStorage.setItem('lang',LC[n])}catch(e){}$$('.lang button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.l===n)));
  $$('[data-t]').forEach(h=>{const v=HD[h.dataset.t];if(!v)return;h.textContent=v[n];if(n)h.lang=LC[n];else h.removeAttribute('lang')});
  const f=$('#gFor'),t=$('#gTap');if(f)f.textContent=TX.for[n];if(t)t.textContent=TX.tap[n];$('#hKick').textContent=TX.for[n];
  $('#weds').textContent=TX.weds[n];$('#fS').textContent=TX.end[n];$('#vMap').textContent=TX.dir[n];$('#rf button').textContent=TX.send[n];
  $('#fS').style.font=n?(n===1?'clamp(28px,6vw,38px)/1.4 var(--hi)':'500 clamp(24px,5.4vw,32px)/1.4 var(--gu)'):'';evs()}
-$$('.lang button').forEach(x=>x.onclick=()=>setLang(+x.dataset.l));setLang(L);
+$$('.lang button').forEach(x=>x.onclick=()=>setLang(+x.dataset.l));
+// ---------- 3D wedding story ----------
+const EVIMG={haldi:'haldi',mehendi:'mehendi',sangeet:'sangeet',baraat:'baraat',pheras:'pheras',reception:'reception'};
+let SI=0,SN=0;
+function buildStory(){const list=C.events.filter(e=>!evOnly.length||evOnly.includes(e.k));
+ const hasBar=list.some(e=>e.k==='baraat');const ph=list.findIndex(e=>e.k==='pheras');
+ const items=list.slice();if(!hasBar&&ph>=0)items.splice(ph,0,{k:'baraat',day:list[ph].day,time:'',auto:1});
+ SN=items.length;SI=Math.min(SI,SN-1);
+ $('#story').innerHTML=items.map((e,i)=>{const n=EVN[e.k]||[e.k,e.k,e.k],im=EVIMG[e.k];return`<div class="sc" data-i="${i}" data-k="${e.k}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${items.length}: ${esc(n[0])}"><div class="tilt"><div class="frame"><div class="mat"><div class="pic">${im?`<img src="../cards/ev/${im}.jpg" alt="The bride and groom at the ${esc(n[0])}" loading="lazy" draggable="false">`:`<img src="../cards/kk/03.jpg" alt="" loading="lazy" draggable="false" style="object-fit:contain;padding:18%">`}</div></div><div class="shine"></div></div><div class="lbl"><b ${L?`lang="${LC[L]}"`:''}>${esc(n[L])}</b><span>${esc(e.day||'')}</span>${e.time?`<i>${esc(e.time)}</i>`:''}</div></div></div>`}).join('');
+ $('#sdots').innerHTML=items.map((e,i)=>`<button aria-label="Show ${esc((EVN[e.k]||[e.k])[0])}"></button>`).join('');
+ $$('#sdots button').forEach((d,i)=>d.onclick=()=>go(i,true));layout()}
+function layout(){$$('#story .sc').forEach(c=>{const o=+c.dataset.i-SI,a=Math.abs(o);c.classList.toggle('on',o===0);
+ c.style.transform=`translateX(${o*58}%) translateZ(${-a*170}px) rotateY(${-o*38}deg)`;c.style.opacity=a>2?0:1-a*.28;c.style.zIndex=10-a;c.style.filter=a?`saturate(${1-a*.25}) brightness(${1-a*.06})`:'none';c.setAttribute('aria-hidden',String(o!==0))});
+ $$('#sdots button').forEach((d,i)=>d.setAttribute('aria-current',String(i===SI)))}
+function go(i,user){if(!SN)return;SI=(i+SN)%SN;layout();if(user)evSound(($$('#story .sc')[SI]||{}).dataset?.k)}
+$('#sp').onclick=()=>go(SI-1,true);$('#sn').onclick=()=>go(SI+1,true);
+(()=>{const st=$('#story');let x0=null,moved=0;
+ st.addEventListener('pointerdown',e=>{x0=e.clientX;moved=0});
+ st.addEventListener('pointermove',e=>{const c=e.target.closest('.sc.on');if(c&&!RM){const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.querySelector('.tilt').style.transform=`rotateY(${(px-.5)*16}deg) rotateX(${(.5-py)*12}deg)`;c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%')}if(x0!==null)moved=e.clientX-x0});
+ const end=()=>{if(x0!==null&&Math.abs(moved)>40)go(SI+(moved<0?1:-1),true);x0=null;$$('#story .tilt').forEach(t=>t.style.transform='')};
+ st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);st.addEventListener('pointerleave',end);
+ st.addEventListener('click',e=>{const c=e.target.closest('.sc');if(c&&!c.classList.contains('on'))go(+c.dataset.i,true)});
+ st.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(SI-1,true);if(e.key==='ArrowRight')go(SI+1,true)});st.tabIndex=0;
+ // idle 3D sway on phones
+ if(!RM){let t0=performance.now();(function sway(){requestAnimationFrame(sway);const c=$('#story .sc.on .tilt');if(!c||x0!==null||c.matches(':hover'))return;const t=(performance.now()-t0)/1000;c.style.transform=`rotateY(${Math.sin(t*.7)*6}deg) rotateX(${Math.cos(t*.5)*3}deg)`})()}
+ // auto-advance gently until the guest touches it
+ let auto=setInterval(()=>{const r=st.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)go(SI+1,false)},5200);
+ ['pointerdown','keydown'].forEach(ev=>st.addEventListener(ev,()=>clearInterval(auto),{once:true}));[$('#sp'),$('#sn')].forEach(b=>b.addEventListener('click',()=>clearInterval(auto),{once:true}))})();
+setLang(L);
+// Canva ornaments arrive on white pages: trim the white and turn it transparent so the gold sits on the paper
+function trim(img){if(img.dataset.done)return;img.dataset.done=1;try{const w=img.naturalWidth,h=img.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);const d=x.getImageData(0,0,w,h),p=d.data;let x0=w,y0=h,x1=0,y1=0;
+ for(let y=0;y<h;y++)for(let i=0;i<w;i++){const k=(y*w+i)*4,m=Math.min(p[k],p[k+1],p[k+2]),a=Math.max(0,Math.min(255,(250-m)*6));p[k+3]=a;if(a>24){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
+ if(x1<=x0||y1<=y0){img.classList.add('ok');return}x.putImageData(d,0,0);const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+ o.toBlob(bl=>{img.onload=()=>img.classList.add('ok');img.src=URL.createObjectURL(bl)},'image/png')}catch(e){img.classList.add('ok')}}
+$$('img.trim').forEach(i=>{i.loading='eager';if(i.complete&&i.naturalWidth)trim(i);else i.addEventListener('load',()=>trim(i),{once:true})});
 // soft gold dust always; rose petals and gold confetti at moments
 const cv=$('#fx'),x=cv.getContext('2d');let W,H;const PS=[];
 const rs=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
@@ -269,7 +375,7 @@ function open(){if(opened)return;opened=true;$('#gate').classList.add('open');fa
 $('#crest').addEventListener('click',e=>{e.stopPropagation();open()});$('#gate').addEventListener('click',open);
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&opened)en.target.classList.add('in')}),{threshold:.1});
 $$('main section').forEach(s=>io.observe(s));
-let pd=0;const pio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!pd&&opened){pd=1;setTimeout(()=>{$('#pair').classList.add('up');setTimeout(()=>{const bx=$('#pair').getBoundingClientRect();shower(bx.left+bx.width*.25,bx.top+bx.height*.15,26,true);shower(bx.left+bx.width*.75,bx.top+bx.height*.15,26,true)},2100)},300)}}),{threshold:.6});pio.observe($('#pair'));
+let pd=0;const pio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!pd&&opened){pd=1;setTimeout(()=>{setTimeout(()=>{const bx=$('#pair').getBoundingClientRect();shower(bx.left+bx.width*.5,bx.top+bx.height*.12,50,true)},1400)},300)}}),{threshold:.6});pio.observe($('#pair'));
 addEventListener('pointerdown',e=>{if(opened&&!RM&&!e.target.closest('a,button,input,select,label'))shower(e.clientX,e.clientY,10,false)});
 $('#rf').addEventListener('submit',e=>{e.preventDefault();const n=$('#rN').value.trim();if(!n){$('#rN').focus();$('#rN').setAttribute('aria-invalid','true');return}
  const a=$('#rA').value==='yes',msg=`RSVP for ${g} & ${b}'s wedding\nName: ${n}\n${a?`Joyfully attending · Guests: ${$('#rG').value}`:'Regretfully cannot attend'}`,num=String(C.whatsapp||'').replace(/\D/g,''),u=`https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
@@ -291,6 +397,21 @@ if(SONG){let au=null,fade=0;
  startMusic=function(){if(!au){au=new Audio(SONG);au.loop=true;au.volume=0}clearInterval(fade);au.play().then(()=>{on=true;fade=setInterval(()=>{au.volume=Math.min(.6,au.volume+.03);if(au.volume>=.6)clearInterval(fade)},120);$('#mus').setAttribute('aria-pressed','true');$('#mus').setAttribute('aria-label','Pause music')}).catch(()=>{})};
  stopMusic=function(){if(!au)return;on=false;clearInterval(fade);fade=setInterval(()=>{au.volume=Math.max(0,au.volume-.05);if(au.volume<=0){clearInterval(fade);au.pause()}},60);$('#mus').setAttribute('aria-pressed','false');$('#mus').setAttribute('aria-label','Play music')};
  fanfare=function(){}}
+// ---------- a short original sound for each function ----------
+function bellS(t,f,v){const g0=AC.createGain();g0.gain.setValueAtTime(v,t);g0.gain.exponentialRampToValueAtTime(.0005,t+2.6);g0.connect(AC.destination);[[1,1],[2.76,.4],[5.4,.18]].forEach(([r,a])=>{const o=AC.createOscillator(),og=AC.createGain();o.frequency.value=f*r;og.gain.value=a;o.connect(og);og.connect(g0);o.start(t);o.stop(t+2.7)})}
+function dhol(t,lo){const o=AC.createOscillator(),gn=AC.createGain();o.frequency.setValueAtTime(lo?95:220,t);o.frequency.exponentialRampToValueAtTime(lo?45:120,t+.18);gn.gain.setValueAtTime(lo?.32:.16,t);gn.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(gn);gn.connect(AC.destination);o.start(t);o.stop(t+.32)}
+function clap(t){const n=AC.sampleRate*.08,bf=AC.createBuffer(1,n,AC.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();f.type='bandpass';f.frequency.value=1500;g.gain.value=.25;s.buffer=bf;s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t)}
+function pl(t,f,v){const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+1.2);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+1.3)}
+function sh(t,f,d){const o=AC.createOscillator(),g=AC.createGain(),vb=AC.createOscillator(),vg=AC.createGain(),lp=AC.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;vb.frequency.value=6;vg.gain.value=f*.01;vb.connect(vg);vg.connect(o.frequency);lp.type='lowpass';lp.frequency.value=1800;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.08);g.gain.setValueAtTime(.05,t+d-.1);g.gain.linearRampToValueAtTime(0,t+d);o.connect(lp);lp.connect(g);g.connect(AC.destination);o.start(t);vb.start(t);o.stop(t+d);vb.stop(t+d)}
+function evSound(k){if(RM)return;try{ctx();const t=AC.currentTime+.03,Y=r=>SA*r;
+ ({haldi:()=>{[0,.25,.5,.75,1].forEach(d=>clap(t+d));bellS(t,1320,.06)},
+   mehendi:()=>{[1,9/8,5/4,3/2,5/3,2].forEach((r,i)=>pl(t+i*.16,Y(r)*2,.07))},
+   sangeet:()=>{[0,.18,.36,.54,.72,.9,1.08,1.26].forEach((d,i)=>dhol(t+d,i%2===0));[0,.36,.72].forEach(d=>clap(t+d+.09))},
+   baraat:()=>{[0,.15,.3,.6,.75,.9].forEach((d,i)=>dhol(t+d,i%3===0));sh(t+.2,Y(3/2)*2,.5);sh(t+.7,Y(15/8)*2,.4);sh(t+1.1,Y(2)*2,.8)},
+   pheras:()=>{bellS(t,880,.09);bellS(t+.9,880,.07);sh(t+.1,Y(1),1.6)},
+   reception:()=>{[2,5/2,3,4].forEach((r,i)=>bellS(t+i*.14,Y(r)*2,.035))},
+   ganesh:()=>{bellS(t,660,.09);bellS(t+1,660,.06)},
+   mehndi:()=>{}}[k]||(()=>bellS(t,990,.05)))()}catch(e){}}
 $('#mus').onclick=()=>on?stopMusic():startMusic();
 })();
 </script>
