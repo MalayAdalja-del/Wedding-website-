@@ -234,6 +234,13 @@ function note(f,t,d){const o=AC.createOscillator(),gn=AC.createGain(),v=AC.creat
 function loop(){if(!on)return;const t=AC.currentTime+.05;const f=SC[Math.floor(Math.random()*SC.length)];note(f,t,2.4);if(Math.random()<.35)note(f*1.5,t+.6,1.8);tm=setTimeout(loop,1300+Math.random()*900)}
 function startMusic(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=0;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;mg.connect(lp);lp.connect(AC.destination)}AC.resume();on=true;mg.gain.cancelScheduledValues(AC.currentTime);mg.gain.setValueAtTime(mg.gain.value,AC.currentTime);mg.gain.linearRampToValueAtTime(.5,AC.currentTime+3);loop();$('#mus').setAttribute('aria-pressed','true');$('#mus').setAttribute('aria-label','Pause music')}catch(e){}}
 function stopMusic(){if(!AC)return;on=false;clearTimeout(tm);mg.gain.cancelScheduledValues(AC.currentTime);mg.gain.setValueAtTime(mg.gain.value,AC.currentTime);mg.gain.linearRampToValueAtTime(0,AC.currentTime+.8);$('#mus').setAttribute('aria-pressed','false');$('#mus').setAttribute('aria-label','Play soft music')}
+
+// ---- couple's own wedding song (a licensed MP3 link from the Studio) replaces the theme music ----
+const SONG=/^https:\/\/\S+$/i.test(String(C.mp3||''))?C.mp3:'';
+if(SONG){let au=null,fade=0;const synthStop=stopMusic;
+ startMusic=function(){if(!au){au=new Audio(SONG);au.loop=true;au.volume=0}clearInterval(fade);au.play().then(()=>{on=true;fade=setInterval(()=>{au.volume=Math.min(.6,au.volume+.03);if(au.volume>=.6)clearInterval(fade)},120);$('#mus').setAttribute('aria-pressed','true');$('#mus').setAttribute('aria-label','Pause music')}).catch(()=>{})};
+ stopMusic=function(){if(!au)return;on=false;clearInterval(fade);fade=setInterval(()=>{au.volume=Math.max(0,au.volume-.05);if(au.volume<=0){clearInterval(fade);au.pause()}},60);$('#mus').setAttribute('aria-pressed','false');$('#mus').setAttribute('aria-label','Play music')};
+ if(typeof fanfare==='function')fanfare=function(){}}
 $('#mus').onclick=()=>on?stopMusic():startMusic();
 })();
 </script>

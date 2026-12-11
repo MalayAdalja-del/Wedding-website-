@@ -116,11 +116,20 @@ input:focus,select:focus{border-color:var(--gd);outline:none;box-shadow:0 0 0 3p
 footer{padding:50px max(20px,6vw);text-align:center;background:#2a0a10;color:#cdb08a;font-size:14px}footer b{font:500 26px var(--serif);color:#fbeacb;display:block;margin-bottom:6px}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.lw{max-width:1180px;margin:0 auto;display:grid;gap:20px}@media(min-width:760px){.lw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lwc{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;text-decoration:none;color:#fbeacb;box-shadow:0 24px 50px rgba(0,0,0,.4),inset 0 0 0 1px rgba(227,194,122,.6);transition:transform .5s}
+.lwc:hover{transform:translateY(-6px)}
+.lwc img,.lwm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.lwc:hover img{transform:scale(1.08)}
+.lwm{background:linear-gradient(#060b22,#1d2456 45%,#b8576a 80%,#f0a06a)}.lwm svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%}
+.lwmoon{position:absolute;top:14%;left:18%;width:44px;height:44px;border-radius:50%;background:#f3dca0;box-shadow:0 0 40px 10px rgba(243,220,160,.4)}
+.lwt{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(20,6,10,.88));display:grid;gap:2px}
+.lwt small{font:700 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#e3c27a}.lwt b{font:500 28px/1.1 var(--serif)}.lwt i{font:italic 15px var(--serif);color:#e8d9bd}
 </style>
 </head>
 <body>
 <a class="skip" href="#templates">Skip to templates</a>
-<header class="top"><a class="logo" href="#top">Kankotri <i>Studio</i></a><nav aria-label="Main"><a href="#templates">Templates</a><a href="#features">Features</a><a href="#packages">Packages</a><a href="#create">Create</a></nav><a class="btn" href="#create">Create yours</a></header>
+<header class="top"><a class="logo" href="#top">Kankotri <i>Studio</i></a><nav aria-label="Main"><a href="#live">Websites</a><a href="#templates">Templates</a><a href="#features">Features</a><a href="#packages">Packages</a><a href="#create">Create</a></nav><a class="btn" href="#create">Create yours</a></header>
 
 <main id="top">
 <section class="hero">
@@ -130,9 +139,18 @@ footer{padding:50px max(20px,6vw);text-align:center;background:#2a0a10;color:#cd
   <p class="l">Hand-painted Pichwai, royal Maharaja and destination themes. A gate-fold card that opens on every phone, personal invites for each family, and RSVPs on WhatsApp.</p>
   <p class="hi" lang="hi">शुभ विवाह के लिए प्रीमियम डिजिटल कंकोत्री</p>
   <div class="ctas"><a class="btn" href="#create">Create your website</a><a class="btn lite" style="color:#fbeacb;box-shadow:inset 0 0 0 1px rgba(236,210,154,.7)" href="invite/?to=Your%20Family" target="_blank" rel="noopener">Open live demo</a></div>
-  <div class="stats"><div><b>4</b><span>Themes</span></div><div><b>27</b><span>Card designs</span></div><div><b>3</b><span>Languages</span></div></div>
+  <div class="stats"><div><b>3</b><span>Live websites</span></div><div><b>27</b><span>Card designs</span></div><div><b>3</b><span>Languages</span></div></div>
  </div>
  <div class="fan" aria-hidden="true"><img src="cards/royal/01.jpg" alt=""><img src="cards/destination/01.jpg" alt=""><img src="cards/pichwai/04.jpg" alt=""><img src="cards/pichwai/01.jpg" alt=""></div>
+</section>
+
+<section class="s dark" id="live">
+ <div class="hd rv"><span class="kick">Live wedding websites</span><h2>Three worlds, <em>one studio</em></h2><p>Open each one on your phone exactly as your guests will see it. Every website below can be made with your names in five minutes.</p></div>
+ <div class="lw">
+  <a class="lwc rv" href="invite/?to=Your%20Family" target="_blank" rel="noopener"><img loading="lazy" src="cards/pichwai/01.jpg" alt=""><span class="lwt"><small>Gate-fold kankotri</small><b>Pichwai Shree Dwarka</b><i>Temple film, 24 swipe cards, rituals</i></span></a>
+  <a class="lwc rv" href="vrindavan/?to=Your%20Family" target="_blank" rel="noopener"><img loading="lazy" src="vrindavan/cover.webp" alt=""><span class="lwt"><small>Animated · Radha Krishna</small><b>Vrindavan Dusk</b><i>Peacock seal, fireflies, painted scenes</i></span></a>
+  <a class="lwc rv" href="maharaja/?to=Your%20Family" target="_blank" rel="noopener"><span class="lwm" aria-hidden="true"><span class="lwmoon"></span><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMax slice"><path d="M0 120V70h30V50h20v-8q10-14 20 0v8h20v30h25V40q15-20 30 0v40h25V55h18v-6q9-12 18 0v6h18v20h30V60q12-16 24 0v60Z" fill="#120e2c"/><g fill="#ffcf7a"><rect x="60" y="62" width="5" height="8" rx="2"/><rect x="128" y="55" width="5" height="8" rx="2"/><rect x="140" y="55" width="5" height="8" rx="2"/><rect x="185" y="70" width="5" height="8" rx="2"/><rect x="262" y="78" width="5" height="8" rx="2"/></g></svg></span><span class="lwt"><small>Animated · Udaipur palace</small><b>Royal Maharaja</b><i>Palace gates, elephant baraat, fireworks</i></span></a>
+ </div>
 </section>
 
 <section class="s" id="templates">
@@ -166,9 +184,10 @@ footer{padding:50px max(20px,6vw);text-align:center;background:#2a0a10;color:#cd
  <div class="bld">
   <form class="f" id="f" novalidate>
    <fieldset><legend>Design</legend>
-    <div class="theme" role="radiogroup" aria-label="Website design" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="theme" role="radiogroup" aria-label="Website design">
      <label><input type="radio" name="tp" value="invite" checked><span style="background:url('cards/pichwai/01.jpg') center/cover"></span>Pichwai kankotri</label>
      <label><input type="radio" name="tp" value="vrindavan"><span style="background:url('vrindavan/cover.webp') center 40%/cover"></span>Vrindavan Dusk (animated)</label>
+     <label><input type="radio" name="tp" value="maharaja"><span style="background:linear-gradient(#0f1a45,#b8576a 70%,#120e2c 70%)"></span>Royal Maharaja (animated)</label>
     </div>
    </fieldset>
    <fieldset id="colFs"><legend>Colour</legend>
@@ -178,7 +197,7 @@ footer{padding:50px max(20px,6vw);text-align:center;background:#2a0a10;color:#cd
      <label><input type="radio" name="th" value="lavender"><span style="background:linear-gradient(135deg,#7a4f9a,#2a1840)"></span>Lavender dusk</label>
      <label><input type="radio" name="th" value="emerald"><span style="background:linear-gradient(135deg,#1f6b52,#082a20)"></span>Emerald</label>
     </div>
-    <p class="note">Colours apply to the Pichwai kankotri. Vrindavan Dusk has its own lavender and gold look. Royal Maharaja and destination websites are coming soon; their card suites are ready today.</p>
+    <p class="note">Colours apply to the Pichwai kankotri. Vrindavan Dusk and Royal Maharaja have their own looks. Royal Maharaja and destination websites are coming soon; their card suites are ready today.</p>
    </fieldset>
    <fieldset><legend>The couple</legend>
     <div class="row"><label>Groom's first name<input id="gF" required value="Aarav" autocomplete="off"></label><label>Groom's surname<input id="gL" required value="Mehta"></label></div>
@@ -189,6 +208,10 @@ footer{padding:50px max(20px,6vw);text-align:center;background:#2a0a10;color:#cd
     <div class="row r3"><label>Wedding date<input type="date" id="wD" required value="2027-02-14"></label><label>Pheras time<input type="time" id="wT" value="20:15"></label><label>City<input id="wC" value="Ahmedabad, Gujarat"></label></div>
     <div class="row"><label>Venue name<input id="vN" value="Shubh Vatika Lawns"></label><label>Venue address<input id="vA" value="SG Highway, Thaltej, Ahmedabad"></label></div>
     <div class="row"><label>WhatsApp number for RSVPs<input id="wa" inputmode="tel" placeholder="+91 98765 43210"></label><label>Reply by<input type="date" id="rb" value="2027-01-20"></label></div>
+   </fieldset>
+   <fieldset><legend>Wedding song</legend>
+    <div class="row"><label>Music<select id="mS"><option value="theme">Theme music (included)</option><option value="own">Our own wedding song</option></select></label><label id="mUw" hidden>Song link (MP3)<input id="mU" type="url" inputmode="url" placeholder="https://…/our-song.mp3"></label></div>
+    <p class="note">Every design comes with its own soft instrumental music. To use a film or wedding song instead, paste a direct MP3 link to a copy you have the rights to use, such as a purchased or royalty-free track. The song starts when the guest opens the invitation.</p>
    </fieldset>
    <fieldset><legend>Functions</legend><div class="ev" id="ev"></div></fieldset>
    <button class="btn" type="submit">Create my wedding website</button>
@@ -213,7 +236,7 @@ footer{padding:50px max(20px,6vw);text-align:center;background:#2a0a10;color:#cd
 const T=[
  {k:'pichwai',n:10,tag:'Website + card suite',name:'Pichwai <em>Shree Dwarka</em>',pal:['#7d2633','#c8963e','#1f3a6e','#fbf4e6'],desc:'Hand-painted Pichwai storybook from the temple town of Nathdwara. Lotus ponds, sacred cows and gold leaf, for a traditional temple wedding.',pts:['Gate-fold kankotri website with swipeable cards','10-card print suite: cover, invocation, blessing, invitation and every function','Walking-couple temple film opening'],demo:'invite/?to=Your%20Family',live:true},
  {k:'vrindavan',n:5,tag:'Animated website · new',name:'Vrindavan <em>Dusk</em>',pal:['#3d2a55','#e9c77a','#f4a0c4','#2f7d6a'],desc:'A dreamy Radha Krishna love story in lavender and gold. The guest breaks a peacock-feather seal, then drifts through painted scenes with fireflies, falling petals and soft flute music.',pts:['Gold peacock seal that opens the invitation','5 painted scenes: the lake, the diya, the flute, the mandap and the lanterns','Fireflies, petals, mist and a drifting peacock feather','English, Hindi and Gujarati'],demo:'vrindavan/?to=Your%20Family',live:true},
- {k:'royal',n:8,tag:'Card suite · website coming soon',name:'Royal <em>Maharaja</em>',pal:['#14254d','#c8963e','#9e1b2c','#f6ecdc'],desc:'A palace wedding in Udaipur: City Palace over Lake Pichola, an elephant baraat and jharokha arches in navy and antique gold.',pts:['8-card print suite in Mewar miniature style','Royal crest monogram','Website theme in the works'],live:false},
+ {k:'royal',n:8,tag:'Animated website + card suite',name:'Royal <em>Maharaja</em>',pal:['#14254d','#c8963e','#9e1b2c','#f6ecdc'],desc:'A palace wedding in Udaipur. Guests tap your royal crest, the carved palace gates swing open onto the City Palace lit up over the lake, and an elephant baraat walks across the screen.',pts:['Palace gates with your monogram crest','Elephant procession with dhol players, fireworks and floating diyas','Elephants that raise their trunks and shower petals on your date','8-card print suite in Mewar miniature style'],demo:'maharaja/?to=Your%20Family',live:true},
  {k:'destination',n:8,tag:'Card suite · website coming soon',name:'Goa <em>Destination</em>',pal:['#0f6b6b','#e8846a','#f3d9b8','#c8963e'],desc:'Barefoot luxury by the sea: palms, shells and a sunset mandap on the sand, painted in soft watercolour with gold.',pts:['8-card print suite in watercolour','Travel and stay card for guests','Website theme in the works'],live:false},
  {k:'ecard',n:1,tag:'WhatsApp e-card',name:'The <em>e-Kankotri</em>',pal:['#7d2633','#c8963e','#fbf4e6'],desc:'One beautiful story-size card to send on WhatsApp and Instagram, linking straight to your wedding website.',pts:['Phone-sized, sharp on every screen','Opens your website from one link'],demo:'invite/',live:true}];
 const NAMES={pichwai:['Cover','Invocation','Blessing','Invitation','Ganesh Sthapana','Haldi','Mehendi','Sangeet','Baraat & Pheras','Closing'],royal:['Cover','Invocation','Invitation','Mehendi','Sangeet','Baraat & Pheras','Reception','Stay & RSVP'],destination:['Cover','Invocation','Invitation','Sundowner','Haldi','Sangeet','Sunset Pheras','Travel & RSVP'],ecard:['e-Kankotri'],vrindavan:['The lake','The diya','The flute','The mandap','The lanterns']};
@@ -221,7 +244,7 @@ const VR=['cover','diya','flute','mandap','lanterns'],SRC=(k,i)=>k==='vrindavan'
 const p2=i=>String(i).padStart(2,'0');
 $('#tgrid').innerHTML=T.map(t=>`<article class="tpl rv"><div class="strip">${Array.from({length:t.n},(_,i)=>`<button type="button" data-k="${t.k}" data-i="${i}" aria-label="${t.k} card ${i+1}: ${NAMES[t.k][i]}"><img loading="lazy" src="${SRC(t.k,i)}" alt="${NAMES[t.k][i]} card"></button>`).join('')}</div>
  <div><span class="tag ${t.live?'':'soon'}">${t.tag}</span><h3>${t.name}</h3><p>${t.desc}</p><div class="pal">${t.pal.map(c=>`<i style="background:${c}"></i>`).join('')}</div><ul>${t.pts.map(x=>`<li>${x}</li>`).join('')}</ul>
- <div class="acts">${t.live?`<a class="btn" href="${t.demo}" target="_blank" rel="noopener">Open live demo</a>`:''}<a class="btn ${t.live?'lite':''}" href="#create" data-use="${t.k==='vrindavan'?'vrindavan':'invite'}">Use this theme</a></div></div></article>`).join('');
+ <div class="acts">${t.live?`<a class="btn" href="${t.demo}" target="_blank" rel="noopener">Open live demo</a>`:''}<a class="btn ${t.live?'lite':''}" href="#create" data-use="${t.k==='vrindavan'?'vrindavan':t.k==='royal'?'maharaja':'invite'}">Use this theme</a></div></div></article>`).join('');
 // lightbox
 let lk='',li=0;const lb=$('#lb');let back=null;
 const show=()=>{const t=T.find(x=>x.k===lk);li=(li+t.n)%t.n;$('#lbi').src=SRC(lk,li);$('#lbi').alt=NAMES[lk][li]+' card';$('#lbc').textContent=`${NAMES[lk][li]} · ${li+1} / ${t.n}`};
@@ -248,10 +271,12 @@ const fmt12=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%1
 const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const PAL={maroon:['#9a1f31','#5e0f1d','#3a0811'],navy:['#26407a','#14254d','#0a1430'],lavender:['#7a4f9a','#4b2d66','#2a1840'],emerald:['#1f6b52','#0f4535','#082a20']};
 let base='';
-const syncTp=()=>{const vr=$$('input[name=tp]').find(i=>i.checked).value==='vrindavan';$('#colFs').disabled=vr;$('#colFs').style.opacity=vr?.45:1};$$('input[name=tp]').forEach(i=>i.addEventListener('change',syncTp));
+$('#mS').addEventListener('change',()=>{$('#mUw').hidden=$('#mS').value!=='own'});
+const syncTp=()=>{const vr=$$('input[name=tp]').find(i=>i.checked).value!=='invite';$('#colFs').disabled=vr;$('#colFs').style.opacity=vr?.45:1};$$('input[name=tp]').forEach(i=>i.addEventListener('change',syncTp));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-use]');if(!a)return;const r=$$('input[name=tp]').find(i=>i.value===a.dataset.use);if(r){r.checked=true;syncTp()}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();
  const req=['gF','gL','bF','bL','wD'].map(id=>$('#'+id)).filter(x=>!x.value.trim());if(req.length){req[0].focus();toast('Please fill in the names and wedding date');return}
+ if($('#mS').value==='own'&&!/^https:\/\/\S+$/i.test($('#mU').value.trim())){$('#mU').focus();toast('Paste a song link that starts with https://');return}
  const v=id=>$('#'+id).value.trim(),gF=v('gF'),gL=v('gL'),bF=v('bF'),bL=v('bL'),gP=v('gP'),bP=v('bP'),wd=v('wD'),wt=v('wT')||'20:15',city=v('wC'),vN=v('vN'),vA=v('vA');
  const dt=new Date(wd+'T12:00:00'),dd=String(dt.getDate()).padStart(2,'0'),mm=String(dt.getMonth()+1).padStart(2,'0'),yy=dt.getFullYear();
  const addr=[vN,vA].filter(Boolean).join(', ');
@@ -262,8 +287,9 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
   wedding:{iso:`${wd}T${wt}:00+05:30`,endIso:`${wd}T23:59:00+05:30`,day:DAYS[dt.getDay()].toUpperCase(),num:String(dt.getDate()),month:`${MON[dt.getMonth()]} ${yy}`,short:`${dd} · ${mm} · ${yy}`,time:`Pheras at ${fmt12(wt)}`,city:city.toUpperCase()},
   venue:{name:vN,addr:vA,maps:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr)},
   rsvpBy:rbd?`Kindly reply by ${rbd.getDate()} ${MON[rbd.getMonth()]} ${rbd.getFullYear()}`:'Kindly reply soon',whatsapp:v('wa').replace(/[^\d]/g,''),
+  mp3:($('#mS').value==='own'&&/^https:\/\/\S+$/i.test(v('mU')))?v('mU'):undefined,
   theme:{velvet:PAL[($$('input[name=th]').find(i=>i.checked)||{}).value||'maroon']},events};
- const tp=($$('input[name=tp]').find(i=>i.checked)||{}).value==='vrindavan'?'vrindavan':'invite';
+ const tp=({vrindavan:'vrindavan',maharaja:'maharaja'})[($$('input[name=tp]').find(i=>i.checked)||{}).value]||'invite';
  base=new URL(location.protocol==='file:'?tp+'/index.html':tp+'/',location.href).href+'?c='+b64(JSON.stringify(cfg));
  $('#oLink').textContent=base;$('#oLink').hidden=false;$('#oActs').hidden=false;$('#oFam').hidden=false;
  $('#oMsg').textContent=`${gF} & ${bF}, your wedding website is ready.`;$('#oOpen').href=base;
