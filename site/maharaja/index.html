@@ -217,6 +217,12 @@ img.orn-i.ok{opacity:1}
 .snav button.ar{width:46px;height:46px;border-radius:50%;border:1px solid var(--gd2);background:#fffdf8;color:var(--mr);font-size:22px;cursor:pointer}
 .dots{display:flex;gap:8px}.dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid var(--gd);background:transparent;cursor:pointer}.dots button[aria-current=true]{background:var(--mr);border-color:var(--mr);transform:scale(1.25)}
 .shint{font:700 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-top:12px}
+
+/* Indic scripts must never be letter-spaced: it breaks the joined letters */
+:lang(hi),:lang(gu),[lang=hi] *,[lang=gu] *{letter-spacing:0!important;text-transform:none!important}
+.rsvp h3:lang(hi),.rsvp h3:lang(gu){font:500 clamp(26px,7vw,34px)/1.3 var(--gu)}
+.rsvp h3:lang(hi){font-family:var(--hi)}
+.hpic .toran{top:0;left:0;right:0;width:100%;height:clamp(64px,17vw,120px);object-fit:cover;object-position:50% 0}
 </style>
 </head>
 <body>
@@ -315,7 +321,7 @@ $('#vN').textContent=C.venue.name;$('#vA').textContent=C.venue.addr;$('#vMap').h
 $('#rsvpBy').textContent=C.rsvpBy;$('#fF').textContent=`With love, the ${C.groom.name.split(' ').slice(-1)} & ${C.bride.name.split(' ').slice(-1)} families`;
 let L=Math.max(0,['en','hi','gu'].indexOf(Q.get('lang')||(()=>{try{return localStorage.getItem('lang')}catch(e){}})()||'en'));const LC=['en','hi','gu'];
 function evs(){buildStory();$('#evl').innerHTML=C.events.filter(e=>!evOnly.length||evOnly.includes(e.k)).map((e,i)=>{const n=EVN[e.k]||[e.k,e.k,e.k];return`<li style="transition-delay:${.3+i*.12}s"><svg viewBox="0 0 40 40" aria-hidden="true">${ICON[e.k]||ICON.pheras}</svg><div><b ${L?`lang="${LC[L]}"`:''}>${esc(n[L])}</b><span>${esc(e.day||'')}</span></div><i>${esc(e.time||'')}</i></li>`}).join('')}
-function setLang(n){L=n;try{localStorage.setItem('lang',LC[n])}catch(e){}$$('.lang button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.l===n)));
+function setLang(n){L=n;document.documentElement.lang=LC[n];try{localStorage.setItem('lang',LC[n])}catch(e){}$$('.lang button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.l===n)));
  $$('[data-t]').forEach(h=>{const v=HD[h.dataset.t];if(!v)return;h.textContent=v[n];if(n)h.lang=LC[n];else h.removeAttribute('lang')});
  const f=$('#gFor'),t=$('#gTap');if(f)f.textContent=TX.for[n];if(t)t.textContent=TX.tap[n];$('#hKick').textContent=TX.for[n];
  $('#weds').textContent=TX.weds[n];$('#fS').textContent=TX.end[n];$('#vMap').textContent=TX.dir[n];$('#rf button').textContent=TX.send[n];
