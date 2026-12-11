@@ -165,14 +165,20 @@ footer{padding:50px max(20px,6vw);text-align:center;background:#2a0a10;color:#cd
  <div class="hd rv"><span class="kick">Create your website</span><h2>Make yours in <em>five minutes</em></h2><p>Fill in your details and get your live wedding website link instantly. Share it on WhatsApp, or make personal links for each family.</p></div>
  <div class="bld">
   <form class="f" id="f" novalidate>
-   <fieldset><legend>Theme</legend>
+   <fieldset><legend>Design</legend>
+    <div class="theme" role="radiogroup" aria-label="Website design" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+     <label><input type="radio" name="tp" value="invite" checked><span style="background:url('cards/pichwai/01.jpg') center/cover"></span>Pichwai kankotri</label>
+     <label><input type="radio" name="tp" value="vrindavan"><span style="background:url('vrindavan/cover.webp') center 40%/cover"></span>Vrindavan Dusk (animated)</label>
+    </div>
+   </fieldset>
+   <fieldset id="colFs"><legend>Colour</legend>
     <div class="theme" role="radiogroup" aria-label="Theme colour">
      <label><input type="radio" name="th" value="maroon" checked><span style="background:linear-gradient(135deg,#9a1f31,#3a0811)"></span>Classic maroon</label>
      <label><input type="radio" name="th" value="navy"><span style="background:linear-gradient(135deg,#26407a,#0a1430)"></span>Royal navy</label>
      <label><input type="radio" name="th" value="lavender"><span style="background:linear-gradient(135deg,#7a4f9a,#2a1840)"></span>Lavender dusk</label>
      <label><input type="radio" name="th" value="emerald"><span style="background:linear-gradient(135deg,#1f6b52,#082a20)"></span>Emerald</label>
     </div>
-    <p class="note">All colours use the Pichwai kankotri design. Royal Maharaja and destination websites are coming soon; their card suites are ready today.</p>
+    <p class="note">Colours apply to the Pichwai kankotri. Vrindavan Dusk has its own lavender and gold look. Royal Maharaja and destination websites are coming soon; their card suites are ready today.</p>
    </fieldset>
    <fieldset><legend>The couple</legend>
     <div class="row"><label>Groom's first name<input id="gF" required value="Aarav" autocomplete="off"></label><label>Groom's surname<input id="gL" required value="Mehta"></label></div>
@@ -206,17 +212,19 @@ footer{padding:50px max(20px,6vw);text-align:center;background:#2a0a10;color:#cd
 (()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const T=[
  {k:'pichwai',n:10,tag:'Website + card suite',name:'Pichwai <em>Shree Dwarka</em>',pal:['#7d2633','#c8963e','#1f3a6e','#fbf4e6'],desc:'Hand-painted Pichwai storybook from the temple town of Nathdwara. Lotus ponds, sacred cows and gold leaf, for a traditional temple wedding.',pts:['Gate-fold kankotri website with swipeable cards','10-card print suite: cover, invocation, blessing, invitation and every function','Walking-couple temple film opening'],demo:'invite/?to=Your%20Family',live:true},
+ {k:'vrindavan',n:5,tag:'Animated website · new',name:'Vrindavan <em>Dusk</em>',pal:['#3d2a55','#e9c77a','#f4a0c4','#2f7d6a'],desc:'A dreamy Radha Krishna love story in lavender and gold. The guest breaks a peacock-feather seal, then drifts through painted scenes with fireflies, falling petals and soft flute music.',pts:['Gold peacock seal that opens the invitation','5 painted scenes: the lake, the diya, the flute, the mandap and the lanterns','Fireflies, petals, mist and a drifting peacock feather','English, Hindi and Gujarati'],demo:'vrindavan/?to=Your%20Family',live:true},
  {k:'royal',n:8,tag:'Card suite · website coming soon',name:'Royal <em>Maharaja</em>',pal:['#14254d','#c8963e','#9e1b2c','#f6ecdc'],desc:'A palace wedding in Udaipur: City Palace over Lake Pichola, an elephant baraat and jharokha arches in navy and antique gold.',pts:['8-card print suite in Mewar miniature style','Royal crest monogram','Website theme in the works'],live:false},
  {k:'destination',n:8,tag:'Card suite · website coming soon',name:'Goa <em>Destination</em>',pal:['#0f6b6b','#e8846a','#f3d9b8','#c8963e'],desc:'Barefoot luxury by the sea: palms, shells and a sunset mandap on the sand, painted in soft watercolour with gold.',pts:['8-card print suite in watercolour','Travel and stay card for guests','Website theme in the works'],live:false},
  {k:'ecard',n:1,tag:'WhatsApp e-card',name:'The <em>e-Kankotri</em>',pal:['#7d2633','#c8963e','#fbf4e6'],desc:'One beautiful story-size card to send on WhatsApp and Instagram, linking straight to your wedding website.',pts:['Phone-sized, sharp on every screen','Opens your website from one link'],demo:'invite/',live:true}];
-const NAMES={pichwai:['Cover','Invocation','Blessing','Invitation','Ganesh Sthapana','Haldi','Mehendi','Sangeet','Baraat & Pheras','Closing'],royal:['Cover','Invocation','Invitation','Mehendi','Sangeet','Baraat & Pheras','Reception','Stay & RSVP'],destination:['Cover','Invocation','Invitation','Sundowner','Haldi','Sangeet','Sunset Pheras','Travel & RSVP'],ecard:['e-Kankotri']};
+const NAMES={pichwai:['Cover','Invocation','Blessing','Invitation','Ganesh Sthapana','Haldi','Mehendi','Sangeet','Baraat & Pheras','Closing'],royal:['Cover','Invocation','Invitation','Mehendi','Sangeet','Baraat & Pheras','Reception','Stay & RSVP'],destination:['Cover','Invocation','Invitation','Sundowner','Haldi','Sangeet','Sunset Pheras','Travel & RSVP'],ecard:['e-Kankotri'],vrindavan:['The lake','The diya','The flute','The mandap','The lanterns']};
+const VR=['cover','diya','flute','mandap','lanterns'],SRC=(k,i)=>k==='vrindavan'?`vrindavan/${VR[i]}.webp`:`cards/${k}/${p2(i+1)}.jpg`;
 const p2=i=>String(i).padStart(2,'0');
-$('#tgrid').innerHTML=T.map(t=>`<article class="tpl rv"><div class="strip">${Array.from({length:t.n},(_,i)=>`<button type="button" data-k="${t.k}" data-i="${i}" aria-label="${t.k} card ${i+1}: ${NAMES[t.k][i]}"><img loading="lazy" src="cards/${t.k}/${p2(i+1)}.jpg" alt="${NAMES[t.k][i]} card"></button>`).join('')}</div>
+$('#tgrid').innerHTML=T.map(t=>`<article class="tpl rv"><div class="strip">${Array.from({length:t.n},(_,i)=>`<button type="button" data-k="${t.k}" data-i="${i}" aria-label="${t.k} card ${i+1}: ${NAMES[t.k][i]}"><img loading="lazy" src="${SRC(t.k,i)}" alt="${NAMES[t.k][i]} card"></button>`).join('')}</div>
  <div><span class="tag ${t.live?'':'soon'}">${t.tag}</span><h3>${t.name}</h3><p>${t.desc}</p><div class="pal">${t.pal.map(c=>`<i style="background:${c}"></i>`).join('')}</div><ul>${t.pts.map(x=>`<li>${x}</li>`).join('')}</ul>
- <div class="acts">${t.live?`<a class="btn" href="${t.demo}" target="_blank" rel="noopener">Open live demo</a>`:''}<a class="btn ${t.live?'lite':''}" href="#create">Use this theme</a></div></div></article>`).join('');
+ <div class="acts">${t.live?`<a class="btn" href="${t.demo}" target="_blank" rel="noopener">Open live demo</a>`:''}<a class="btn ${t.live?'lite':''}" href="#create" data-use="${t.k==='vrindavan'?'vrindavan':'invite'}">Use this theme</a></div></div></article>`).join('');
 // lightbox
 let lk='',li=0;const lb=$('#lb');let back=null;
-const show=()=>{const t=T.find(x=>x.k===lk);li=(li+t.n)%t.n;$('#lbi').src=`cards/${lk}/${p2(li+1)}.jpg`;$('#lbi').alt=NAMES[lk][li]+' card';$('#lbc').textContent=`${NAMES[lk][li]} · ${li+1} / ${t.n}`};
+const show=()=>{const t=T.find(x=>x.k===lk);li=(li+t.n)%t.n;$('#lbi').src=SRC(lk,li);$('#lbi').alt=NAMES[lk][li]+' card';$('#lbc').textContent=`${NAMES[lk][li]} · ${li+1} / ${t.n}`};
 $('#tgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;back=b;lk=b.dataset.k;li=+b.dataset.i;show();lb.classList.add('on');$('#lbx').focus()});
 const close=()=>{lb.classList.remove('on');back&&back.focus()};
 $('#lbx').onclick=close;$('#lbp').onclick=()=>{li--;show()};$('#lbn').onclick=()=>{li++;show()};lb.addEventListener('click',e=>{if(e.target===lb)close()});
@@ -240,6 +248,8 @@ const fmt12=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%1
 const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const PAL={maroon:['#9a1f31','#5e0f1d','#3a0811'],navy:['#26407a','#14254d','#0a1430'],lavender:['#7a4f9a','#4b2d66','#2a1840'],emerald:['#1f6b52','#0f4535','#082a20']};
 let base='';
+const syncTp=()=>{const vr=$$('input[name=tp]').find(i=>i.checked).value==='vrindavan';$('#colFs').disabled=vr;$('#colFs').style.opacity=vr?.45:1};$$('input[name=tp]').forEach(i=>i.addEventListener('change',syncTp));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-use]');if(!a)return;const r=$$('input[name=tp]').find(i=>i.value===a.dataset.use);if(r){r.checked=true;syncTp()}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();
  const req=['gF','gL','bF','bL','wD'].map(id=>$('#'+id)).filter(x=>!x.value.trim());if(req.length){req[0].focus();toast('Please fill in the names and wedding date');return}
  const v=id=>$('#'+id).value.trim(),gF=v('gF'),gL=v('gL'),bF=v('bF'),bL=v('bL'),gP=v('gP'),bP=v('bP'),wd=v('wD'),wt=v('wT')||'20:15',city=v('wC'),vN=v('vN'),vA=v('vA');
@@ -253,7 +263,8 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
   venue:{name:vN,addr:vA,maps:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr)},
   rsvpBy:rbd?`Kindly reply by ${rbd.getDate()} ${MON[rbd.getMonth()]} ${rbd.getFullYear()}`:'Kindly reply soon',whatsapp:v('wa').replace(/[^\d]/g,''),
   theme:{velvet:PAL[($$('input[name=th]').find(i=>i.checked)||{}).value||'maroon']},events};
- base=new URL(location.protocol==='file:'?'invite/index.html':'invite/',location.href).href+'?c='+b64(JSON.stringify(cfg));
+ const tp=($$('input[name=tp]').find(i=>i.checked)||{}).value==='vrindavan'?'vrindavan':'invite';
+ base=new URL(location.protocol==='file:'?tp+'/index.html':tp+'/',location.href).href+'?c='+b64(JSON.stringify(cfg));
  $('#oLink').textContent=base;$('#oLink').hidden=false;$('#oActs').hidden=false;$('#oFam').hidden=false;
  $('#oMsg').textContent=`${gF} & ${bF}, your wedding website is ready.`;$('#oOpen').href=base;
  $('#oWa').href='https://wa.me/?text='+encodeURIComponent(`With joy we invite you to the wedding of ${gF} & ${bF}. Open your kankotri: ${base}`);
