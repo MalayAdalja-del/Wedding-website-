@@ -175,6 +175,27 @@ section{position:relative;overflow:hidden}
 footer{padding:30px 6vw 70px;text-align:center;background:var(--navy);font:italic 500 18px var(--serif);color:var(--mu)}
 footer .s{display:block;font:clamp(34px,9vw,50px)/1.15 var(--script)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.jh li{opacity:1;transform:none}.paper{clip-path:none}.nm .ch{opacity:1;transform:none;filter:none}#fx{display:none}}
+
+/* ===== painted scenes (Canva Mewar paintings) ===== */
+.art{position:absolute;inset:-5% 0;z-index:0;background-size:cover;background-position:center top;transform:scale(1.15);clip-path:circle(18% at 50% 45%);transition:transform 11s cubic-bezier(.2,.6,.2,1),clip-path 1.9s cubic-bezier(.7,0,.2,1);will-change:transform}
+.in .art,.in>.pic .art{transform:scale(1.02);clip-path:circle(150% at 50% 45%)}
+.bk{display:none}
+.shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(var(--navy) 0,rgba(11,20,48,.15) 20%,rgba(11,20,48,.1) 65%,var(--navy) 100%)}
+.pic{position:relative;min-height:100svh;overflow:hidden}
+.glint{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,236,190,.22) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:150% 0;mix-blend-mode:screen}
+.in .glint,.in>.pic .glint{animation:glint 2.6s ease-out 1.4s 1 forwards}
+@keyframes glint{to{background-position:-150% 0}}
+@media(min-width:900px){.art{background-size:auto 104%;background-repeat:no-repeat}.bk{display:block;position:absolute;inset:-8%;z-index:0;background-size:cover;background-position:center;filter:blur(40px) saturate(1.2) brightness(.55)}}
+#hero{background:var(--navy)}
+#hero .arch{margin-top:calc(env(safe-area-inset-top) + 7svh)}
+#baraat{padding:0;background:var(--navy)}
+#baraat .pic .wrap{padding-top:13svh}
+#invite .art{background-position:center top}
+.spacer{height:46svh}
+#fest .jh li{background:linear-gradient(rgba(31,47,99,.82),rgba(15,26,63,.9));backdrop-filter:blur(3px)}
+#date{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+#date .pair{margin-top:auto;background:radial-gradient(ellipse 60% 70% at 50% 65%,rgba(11,20,48,.85),transparent 75%)}
+#venue .panel{background:rgba(11,20,48,.72)}
 </style>
 </head>
 <body>
@@ -195,42 +216,42 @@ footer .s{display:block;font:clamp(34px,9vw,50px)/1.15 var(--script)}
 
 <main>
  <section id="hero">
-  <div class="stars" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
+  <div class="art" style="background-image:url('../cards/maharaja/01.jpg')"></div><div class="shade"></div><div class="glint"></div>
   <div class="arch">
    <span class="sh" lang="hi">॥ शुभ विवाह ॥</span>
    <h1><span class="nm gold" id="g1">Aarav</span><span class="amp" id="weds">WEDS</span><span class="nm gold" id="b1">Ananya</span></h1>
    <p class="dt" id="d1"></p><p class="ct" id="c1"></p>
   </div>
-  <div class="palace" id="palace" aria-hidden="true"></div>
-  <div class="refl" id="refl" aria-hidden="true"></div>
-  <div class="boat" aria-hidden="true"><svg viewBox="0 0 110 60"><path d="M4 40 Q55 58 106 40 L96 48 Q55 62 14 48Z" fill="#3a1e18" stroke="#d9ac5a" stroke-width="1.5"/><path d="M30 40 V18 Q55 4 80 18 V40" fill="none" stroke="#d9ac5a" stroke-width="2"/><path d="M28 18 Q55 2 82 18Z" fill="#9e1b2c"/><circle cx="55" cy="28" r="4" fill="#ffcf7a"><animate attributeName="opacity" values=".6;1;.6" dur="1.5s" repeatCount="indefinite"/></circle></svg></div>
+  <div class="boat" aria-hidden="true" hidden><svg viewBox="0 0 110 60"><path d="M4 40 Q55 58 106 40 L96 48 Q55 62 14 48Z" fill="#3a1e18" stroke="#d9ac5a" stroke-width="1.5"/><path d="M30 40 V18 Q55 4 80 18 V40" fill="none" stroke="#d9ac5a" stroke-width="2"/><path d="M28 18 Q55 2 82 18Z" fill="#9e1b2c"/><circle cx="55" cy="28" r="4" fill="#ffcf7a"><animate attributeName="opacity" values=".6;1;.6" dur="1.5s" repeatCount="indefinite"/></circle></svg></div>
   <div class="diyas" id="diyas" aria-hidden="true"></div>
  </section>
 
  <section id="baraat">
   <div class="toran" aria-hidden="true"><svg viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 4 Q50 40 100 4 Q150 40 200 4 Q250 40 300 4 Q350 40 400 4" fill="none" stroke="#f39c12" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 11"/><path d="M0 4 Q50 40 100 4 Q150 40 200 4 Q250 40 300 4 Q350 40 400 4" fill="none" stroke="#e74c3c" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 11" stroke-dashoffset="5.5"/><g stroke="#f39c12" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 9"><path d="M50 22 v44"/><path d="M150 22 v44"/><path d="M250 22 v44"/><path d="M350 22 v44"/></g><g fill="#2e7d32"><path d="M100 4 l-6 16 6 -4 6 4z"/><path d="M200 4 l-6 16 6 -4 6 4z"/><path d="M300 4 l-6 16 6 -4 6 4z"/></g></svg></div>
-  <div class="wrap"><p class="kick rv" data-t="k1">The Shahi Baraat</p><h2 class="h2 gold rv d1" data-t="h1">The Royal Procession</h2><p class="lead rv d2" id="barTx">With caparisoned elephants, dhol and a sky full of fireworks, the groom arrives at the palace.</p></div>
+  <div class="pic"><div class="art" style="background-image:url('../cards/maharaja/02.jpg')"></div><div class="shade"></div><div class="glint"></div>
+  <div class="wrap"><p class="kick rv" data-t="k1">The Shahi Baraat</p><h2 class="h2 gold rv d1" data-t="h1">The Royal Procession</h2><p class="lead rv d2" id="barTx">With caparisoned elephants, dhol and a sky full of fireworks, the groom arrives at the palace.</p></div></div>
   <div class="road" id="road" aria-hidden="true"><div class="skyline" id="sky2"></div></div>
  </section>
 
- <section id="invite">
+ <section id="invite"><div class="art" style="background-image:url('../cards/maharaja/03.jpg')"></div><div class="shade"></div><div class="glint"></div>
   <div class="wrap"><p class="kick rv" data-t="k2">Shahi Nimantran</p><h2 class="h2 gold rv d1" data-t="h2">A Royal Invitation</h2></div>
-  <div class="scroll rv d2"><div class="rod"></div><div class="paper"><p class="ganesh" lang="hi">॥ श्री गणेशाय नमः ॥</p><p id="invTx"></p><span class="bn" id="invNames"></span><p id="invEnd"></p><div class="stamp" id="stamp" aria-hidden="true">A·A</div></div><div class="rod"></div></div>
+  <div class="spacer"></div><div class="scroll rv d2" style="position:relative;z-index:3"><div class="rod"></div><div class="paper"><p class="ganesh" lang="hi">॥ श्री गणेशाय नमः ॥</p><p id="invTx"></p><span class="bn" id="invNames"></span><p id="invEnd"></p><div class="stamp" id="stamp" aria-hidden="true">A·A</div></div><div class="rod"></div></div>
  </section>
 
- <section id="fest">
+ <section id="fest"><div class="art" style="background-image:url('../cards/maharaja/04.jpg')"></div><div class="shade"></div><div class="glint"></div>
   <div class="wrap"><p class="kick rv" data-t="k3">The Celebrations</p><h2 class="h2 gold rv d1" data-t="h3">Royal Festivities</h2></div>
-  <ul class="jh" id="jh"></ul>
+  <div class="spacer" style="height:30svh"></div><ul class="jh" id="jh" style="position:relative;z-index:3"></ul>
  </section>
 
- <section id="date">
+ <section id="date"><div class="art" style="background-image:url('../cards/maharaja/05.jpg')"></div><div class="shade"></div><div class="glint"></div>
   <div class="wrap"><p class="kick rv" data-t="k4">The Auspicious Day</p><h2 class="h2 gold rv d1" data-t="h4">The Wedding Ceremony</h2></div>
-  <div class="pair" id="pair"><div class="e l" aria-hidden="true"></div><div class="dbox rv d2"><div class="d gold" id="dN"></div><div class="m" id="dM"></div><div class="w" id="dW"></div></div><div class="e r" aria-hidden="true"></div></div>
-  <div class="wrap"><p class="tm rv d3" id="dT"></p></div>
+  <div class="pair" id="pair" style="z-index:3"><div class="e l" aria-hidden="true"></div><div class="dbox rv d2"><div class="d gold" id="dN"></div><div class="m" id="dM"></div><div class="w" id="dW"></div></div><div class="e r" aria-hidden="true"></div></div>
+  <div class="wrap" style="padding-bottom:4svh"><p class="tm rv d3" id="dT"></p></div>
  </section>
 
- <section id="venue">
+ <section id="venue"><div class="art" style="background-image:url('../cards/maharaja/06.jpg')"></div><div class="shade"></div><div class="glint"></div>
   <div id="lans" aria-hidden="true"></div>
+  <div class="spacer" style="height:22svh"></div>
   <div class="wrap"><p class="kick rv" data-t="k5">The Palace</p><h2 class="h2 gold rv d1" data-t="h5">Venue &amp; RSVP</h2></div>
   <div class="panel rv d2"><p class="vn" id="vN"></p><p class="va" id="vA"></p><a class="btn" id="vMap" target="_blank" rel="noopener">Get directions</a></div>
   <div class="panel rv d3"><p class="kick" data-t="k6" style="color:var(--gd2)">Kindly Reply</p><p class="va" id="rsvpBy" style="margin:4px 0 0"></p>
@@ -271,7 +292,7 @@ function palace(seed,color,lit){const r=rng(seed),W=1600,H=330;let out='',win=''
   const n=Math.max(1,Math.round(w/45));for(let k=0;k<n;k++){const cx=x+(k+.5)*w/n,cw=Math.min(26,w/n*.7),ch=cw*.9;out+=`M${cx-cw/2} ${y}V${y-ch*.5}H${cx+cw/2}V${y}Z M${cx-cw/2-3} ${y-ch*.5}Q${cx} ${y-ch*1.7} ${cx+cw/2+3} ${y-ch*.5}Z M${cx-1} ${y-ch*1.35}V${y-ch*1.75}H${cx+1}V${y-ch*1.35}Z`}
   if(lit){const cols=Math.max(1,Math.floor(w/22)),rows=Math.floor((h-30)/34);for(let rr=0;rr<rows;rr++)for(let c=0;c<cols;c++){if(r()<.32)continue;const wx=x+8+c*(w-16)/cols,wy=y+18+rr*34,ww=Math.min(10,(w-16)/cols-5);win+=`<path class="win" style="animation-delay:-${(r()*3).toFixed(1)}s" d="M${wx} ${wy+16}V${wy+5}Q${wx+ww/2} ${wy-3} ${wx+ww} ${wy+5}V${wy+16}Z" fill="#ffcf7a"/>`}}});
  return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax meet"><path d="${out}" fill="${color}"/>${win}</svg>`}
-const P=palace(7,'#120e2c',true);$('#palace').innerHTML=P;$('#refl').innerHTML=P;$('#sky2').innerHTML=palace(31,'#2a1a3e',false);
+$('#sky2').innerHTML=palace(31,'#2a1a3e',false);
 function elephant(o={}){const id='e'+Math.random().toString(36).slice(2,7),jh=o.jhool||'#9e1b2c',body=o.body||'#7c8196';
  return`<svg class="ele" viewBox="0 -20 240 205"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${body}"/><stop offset="1" stop-color="#4a4e60"/></linearGradient><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset=".5" stop-color="#d9ac5a"/><stop offset="1" stop-color="#8a5c22"/></linearGradient></defs>
  <g class="lg b"><path d="M66 112h20v58q0 6-6 6h-8q-6 0-6-6z" fill="#4e5265"/></g><g class="lg"><path d="M160 112h20v58q0 6-6 6h-8q-6 0-6-6z" fill="#4e5265"/></g>
@@ -305,6 +326,8 @@ $('#pair .e.l').innerHTML=elephant({jhool:'#9e1b2c'});$('#pair .e.r').innerHTML=
 $('#diyas').innerHTML=Array.from({length:9},(_,i)=>`<i class="diya" style="left:${4+i*11+Math.random()*4}%;bottom:${Math.random()*70}%;animation-delay:-${(Math.random()*7).toFixed(1)}s"></i>`).join('');
 $('#lans').innerHTML=Array.from({length:8},(_,i)=>`<i class="lan" style="left:${5+i*12+Math.random()*5}%;animation-duration:${16+Math.random()*10}s;animation-delay:-${(Math.random()*20).toFixed(1)}s;transform:scale(${.6+Math.random()*.6})"></i>`).join('');
 
+$$('.art').forEach(a=>{const k=document.createElement('div');k.className='bk';k.setAttribute('aria-hidden','true');k.style.backgroundImage=a.style.backgroundImage;a.parentNode.insertBefore(k,a)});
+if(!RM){let rq=0;addEventListener('scroll',()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;$$('.art').forEach(a=>{const b=a.parentNode.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;a.style.translate=`0 ${((b.top+b.height/2-innerHeight/2)/innerHeight)*-5}%`})})},{passive:true})}
 // ---------- text ----------
 const EVN={ganesh:['Ganesh Sthapana','गणेश स्थापना','ગણેશ સ્થાપના'],haldi:['Haldi','हल्दी','પીઠી'],mehendi:['Mehendi','मेहंदी','મહેંદી'],sangeet:['Sangeet','संगीत संध्या','સંગીત સંધ્યા'],pheras:['Shahi Vivah','शाही विवाह','શાહી લગ્ન'],reception:['Royal Reception','स्वागत समारोह','સ્વાગત સમારંભ'],baraat:['Baraat','बारात','જાન']};
 const ICON={ganesh:'<circle cx="20" cy="16" r="7"/><path d="M13 16c-4 4-4 10 0 14M27 16c4 4 4 10 0 14M20 23v12M14 35h12"/>',haldi:'<path d="M8 24h24l-3 9H11z"/><path d="M14 24c0-6 12-6 12 0"/><circle cx="20" cy="13" r="3"/>',mehendi:'<path d="M14 34V18a2 2 0 014 0v-6a2 2 0 014 0v6a2 2 0 014 0v4a2 2 0 014 0v6c0 5-4 8-9 8s-11-3-11-8"/><circle cx="20" cy="27" r="2.5"/>',sangeet:'<ellipse cx="20" cy="24" rx="11" ry="7"/><path d="M9 24v4c0 4 5 7 11 7s11-3 11-7v-4M14 18l-4-8M26 18l4-8"/>',pheras:'<path d="M8 34h24M10 34V14h20v20M10 14l10-7 10 7"/><path d="M20 28c-3-2-3-5 0-8 3 3 3 6 0 8z"/>',reception:'<path d="M14 8h12l-2 12a4 4 0 01-8 0zM20 24v8M14 34h12"/>',baraat:'<path d="M6 30c0-8 6-14 14-14h6c5 0 8 4 8 8v6M10 30v6M28 30v6M32 22c3 0 4 3 3 6"/>'};
