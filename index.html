@@ -1542,7 +1542,7 @@ const waitArt=()=>{if(document.querySelector('.hd .chap'))setLang(L);else setTim
 if(matchMedia('(pointer:fine)').matches&&!RMq){let tgt=0,cur=0,raf=0,on=false;
  const max=()=>document.documentElement.scrollHeight-innerHeight;
  const step=()=>{raf=0;cur+=(tgt-cur)*.11;if(Math.abs(tgt-cur)<.6){cur=tgt;on=false}scrollTo({top:cur,behavior:'instant'});if(on)raf=requestAnimationFrame(step)};
- addEventListener('wheel',e=>{if(e.ctrlKey||document.documentElement.classList.contains('lock')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(e.target.closest&&e.target.closest('textarea,select,#menu,#lbx,#host'))return;e.preventDefault();if(!on){tgt=cur=scrollY}on=true;tgt=Math.max(0,Math.min(max(),tgt+e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1)));if(!raf)raf=requestAnimationFrame(step)},{passive:false});
+ addEventListener('wheel',e=>{if(e.ctrlKey||document.documentElement.classList.contains('lock')||document.documentElement.classList.contains('deck')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(e.target.closest&&e.target.closest('textarea,select,#menu,#lbx,#host'))return;e.preventDefault();if(!on){tgt=cur=scrollY}on=true;tgt=Math.max(0,Math.min(max(),tgt+e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1)));if(!raf)raf=requestAnimationFrame(step)},{passive:false});
  ['keydown','mousedown','touchstart'].forEach(ev=>addEventListener(ev,()=>{on=false},{passive:true}))}
 // ---- host: personal link maker (?host=1)
 if(q.get('host')==='1'){document.body.insertAdjacentHTML('beforeend',`<div id="host" role="dialog" aria-label="Create a personal invite link"><h4>Personal invite links <button type="button" id="hX" aria-label="Close" style="float:right;border:0;background:none;font-size:22px;color:var(--mr);cursor:pointer">×</button></h4><label>Family or guest name<input type="text" id="hName" placeholder="e.g. Sharma Parivar"></label><div class="evp">${EV.map(e=>`<label><input type="checkbox" value="${e.k}" checked>${esc(e.name)}</label>`).join('')}</div><output id="hOut">Type a name to create the link</output><div class="row"><button class="btn" id="hCopy">Copy link</button><a class="btn lite" id="hWa" target="_blank" rel="noopener">Send on WhatsApp</a></div></div>`);
@@ -1585,5 +1585,127 @@ html,body{background:#5e0f1d!important}
  function apply(){ids.forEach((id,i)=>{const s=document.getElementById(id);if(!s||s.classList.contains('kcard'))return;s.classList.add('kcard');s.style.setProperty('--r',rot[i]+'deg');s.insertAdjacentHTML('beforeend','<span class="foil" aria-hidden="true"><i></i></span>');RMq||id==='invite'?s.classList.add('placed'):io.observe(s)})}
  apply();setTimeout(apply,600);setTimeout(apply,1500);
 })();
-</script></body>
+</script><style id="deckcss">
+/* ===== KANKOTRI DECK: the site as a box of cards, not a long scroll ===== */
+html.deck,html.deck body{overflow:hidden!important;height:100%}
+html.deck #home{display:none!important}html.deck .top{transform:none!important;z-index:50!important}html.deck #lbx:not(.show){display:none!important}html.deck #lbx.show{z-index:80!important}html.deck #menu{z-index:75!important}html.deck #music{z-index:46!important;bottom:calc(env(safe-area-inset-bottom) + 92px)!important}@media(min-width:900px){html.deck #music{bottom:28px!important}}
+#deck{position:fixed;inset:0;z-index:40;opacity:0;visibility:hidden;transition:opacity .9s ease}
+html.deck #deck{opacity:1;visibility:visible}
+.dstage{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 62px);bottom:calc(env(safe-area-inset-bottom) + 78px);width:min(calc(100vw - 20px),1100px);transform:translateX(-50%);perspective:1800px}
+@media(min-width:900px){.dstage{top:76px;bottom:92px}}
+.dcard{position:absolute;inset:0;transition:transform .85s cubic-bezier(.2,.8,.2,1),opacity .6s ease,filter .6s;will-change:transform;border-radius:3px;box-shadow:0 30px 60px rgba(20,0,4,.55),0 3px 8px rgba(20,0,4,.35);background:#fbf4e6 url("paper.jpg") 0 0/600px;overflow:hidden;touch-action:pan-y}
+.dcard.dk{background:#3a0d14}
+.dcard>.dfoil{position:absolute;inset:9px;z-index:30;pointer-events:none;border:1px solid rgba(200,150,62,.75);box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5px rgba(200,150,62,.4);background:var(--corner) top left/clamp(56px,9vw,100px) no-repeat}
+.dcard>.dfoil::before,.dcard>.dfoil::after,.dcard>.dfoil>i{content:"";position:absolute;width:clamp(56px,9vw,100px);height:clamp(56px,9vw,100px);background:var(--corner) center/contain no-repeat}
+.dcard>.dfoil::before{top:0;right:0;transform:scaleX(-1)}.dcard>.dfoil::after{bottom:0;right:0;transform:scale(-1,-1)}.dcard>.dfoil>i{left:0;bottom:0;transform:scaleY(-1)}
+.dcard.dk>.dfoil{border-color:rgba(233,199,122,.55)}
+.dscroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.dscroll::-webkit-scrollbar{display:none}
+.dcard .kcard{margin:0!important;transform:none!important;opacity:1!important;width:100%!important;box-shadow:none!important;min-height:100%}
+.dcard .kcard>.foil{display:none}
+.dcard section{min-height:100%}
+.dcard #invite{margin-top:0!important;padding-top:56px!important}
+.dcard .tor2{position:absolute}
+.dcard .phere{height:calc(var(--ch,600px) * 3.2)!important;margin:0!important}
+.dcard .pstick{height:var(--ch,600px)!important}
+.dcard .mom{height:calc(var(--ch,600px) * 2.2)!important;margin:0!important}
+.dcard .mstage{height:var(--ch,600px)!important}
+.dcard.rc{background:var(--silk),var(--velvet)}
+.dcard.rc .dscroll{display:grid;place-items:center;padding:28px 18px}
+.dcard.rc .rit{transform:none!important;margin:0}
+.dcard.rc .rit .rtx,.dcard.rc .rit .rimg img{opacity:1;transform:none;clip-path:none}
+@media(min-width:900px){.dcard.rc .dscroll{padding:40px 56px}}
+.dhint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:31;font:700 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gd);background:rgba(251,244,230,.92);padding:7px 12px;border:1px solid rgba(200,150,62,.5);pointer-events:none;transition:opacity .5s}
+.dcard.dk .dhint{background:rgba(58,13,20,.85);color:#e3c27a}
+.dcard.scrolled .dhint{opacity:0}
+/* dock */
+.dock{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:min(calc(100vw - 20px),560px);background:rgba(251,244,230,.96);border:1px solid rgba(200,150,62,.6);box-shadow:0 14px 30px rgba(20,0,4,.45);padding:6px;border-radius:2px;z-index:45}
+.dock button{border:0;background:transparent;cursor:pointer;color:var(--mr);min-width:44px;min-height:44px;display:grid;place-items:center;font:500 22px var(--serif)}
+.dock button:disabled{opacity:.3;cursor:default}
+.dock .dnext{background:var(--mr);color:#fbeacb}
+.dock .dlab{flex:1;min-width:0;text-align:center;line-height:1.15}
+.dock .dlab small{display:block;font:700 10px var(--sans);letter-spacing:.24em;color:var(--gd)}
+.dock .dlab b{display:block;font:500 18px var(--serif);color:var(--mr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(200,150,62,.25)}.dbar i{display:block;height:100%;background:var(--gd);transition:width .6s}
+/* index */
+#dindex{position:fixed;inset:0;z-index:70;background:var(--silk),var(--velvet);display:none;overflow:auto;padding:80px 16px 40px}
+#dindex.on{display:block}
+#dindex h3{text-align:center;font:400 clamp(36px,8vw,60px) var(--serif);color:#fbeacb;margin-bottom:6px}#dindex p{text-align:center;color:#e3c27a;font:16px var(--hi);margin-bottom:26px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:1000px;margin:0 auto}
+.dgrid button{position:relative;aspect-ratio:3/4;border:0;cursor:pointer;background:#fbf4e6 url("paper.jpg") center/300px;box-shadow:0 14px 28px rgba(20,0,4,.45),inset 0 0 0 1px #c8963e,inset 0 0 0 6px #fbf4e6,inset 0 0 0 7px rgba(200,150,62,.5);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;text-align:left;transition:transform .3s}
+.dgrid button:nth-child(odd){transform:rotate(-1deg)}.dgrid button:nth-child(even){transform:rotate(1deg)}
+.dgrid button:hover,.dgrid button:focus-visible{transform:translateY(-4px) rotate(0)}
+.dgrid button[aria-current=true]{box-shadow:0 0 0 3px #ffd27a,0 14px 28px rgba(20,0,4,.45),inset 0 0 0 1px #c8963e}
+.dgrid .gn{font:700 10px var(--sans);letter-spacing:.24em;color:var(--gd)}.dgrid .gt{font:500 20px/1.1 var(--serif);color:var(--mr)}
+.dgrid .gi{position:absolute;inset:14px 14px 70px;background-size:cover;background-position:center;box-shadow:0 0 0 1px rgba(200,150,62,.6)}
+.dgrid .gi.m{background:var(--mandala) center/80% no-repeat,#f3e8d6}
+#dix{position:fixed;top:14px;right:14px;z-index:71;width:48px;height:48px;border:1px solid rgba(233,199,122,.6);background:rgba(58,13,20,.6);color:#fbeacb;font-size:24px;cursor:pointer}
+/* film skip */
+#fskip{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:58;border:1px solid rgba(255,240,210,.6);background:rgba(30,10,12,.45);color:#fff3d6;font:700 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;padding:12px 16px;cursor:pointer;display:none;backdrop-filter:blur(4px)}
+#fskip.on{display:block}
+@media (prefers-reduced-motion:reduce){.dcard{transition:opacity .3s}}
+</style>
+<script id="deckjs">
+(()=>{const Q=new URLSearchParams(location.search);if(Q.has('nodeck'))return;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ORDER=['invite','blessing','couple','date','story','events','RIT','vows','wardrobe','family','moments','venue','stay','contact','rsvp','wishes','countdown','closing','thanks'];
+const NAMES={invite:['The Invitation','निमंत्रण','આમંત્રણ'],blessing:['Blessings','आशीर्वाद','આશીર્વાદ'],vows:['Saat Phere','सात फेरे','સાત ફેરા'],moments:['Moments','यादें','યાદો'],countdown:['Countdown','प्रतीक्षा','પ્રતીક્ષા'],closing:['See you there','फिर मिलेंगे','ફરી મળીશું'],thanks:['Thank you','धन्यवाद','આભાર'],events:['The Celebrations','उत्सव','ઉત્સવ']};
+const DARK=['couple','vows','venue','contact','rsvp','moments','countdown'];
+let cards=[],cur=0,built=false,inDeck=false;
+const lang=()=>Math.max(0,['en','hi','gu'].indexOf(document.documentElement.dataset.lang||'en'));
+function title(c){const id=c.dataset.id,l=lang();if(c.dataset.rk){const h=c.querySelector('.rtx h3');return h?h.textContent:''}if(NAMES[id])return NAMES[id][l];const h=c.querySelector('.hd h2,h2');return h?h.textContent.trim():id}
+function mk(id,el,cls){const c=document.createElement('div');c.className='dcard'+(cls?' '+cls:'');c.dataset.id=id;c.setAttribute('role','group');c.setAttribute('aria-roledescription','card');
+ const sc=document.createElement('div');sc.className='dscroll';sc.tabIndex=-1;sc.appendChild(el);c.appendChild(sc);c.insertAdjacentHTML('beforeend','<span class="dfoil" aria-hidden="true"><i></i></span><span class="dhint" aria-hidden="true">Scroll inside ↓</span>');
+ sc.addEventListener('scroll',()=>{dispatchEvent(new Event('scroll'));c.classList.toggle('scrolled',sc.scrollTop>40)},{passive:true});return c}
+function build(){if(built)return;built=true;
+ document.body.insertAdjacentHTML('beforeend',`<div id="deck" aria-label="Wedding kankotri cards"><div class="dstage" id="dstage"></div><nav class="dock" aria-label="Card navigation"><span class="dbar"><i id="dbar"></i></span><button class="dprev" id="dprev" aria-label="Previous card">‹</button><button id="dgo" aria-label="All cards" style="font-size:18px">☰</button><div class="dlab" aria-live="polite"><small id="dnum"></small><b id="dttl"></b></div><button class="dnext" id="dnext" aria-label="Next card">›</button></nav></div><div id="dindex" role="dialog" aria-modal="true" aria-label="All cards"><button id="dix" aria-label="Close">×</button><h3>Your Kankotri</h3><p lang="hi">सभी कार्ड</p><div class="dgrid" id="dgrid"></div></div>`);
+ const st=$('#dstage');
+ ORDER.forEach(id=>{if(id==='RIT'){$$('#rituals .rit:not(.hid)').forEach(r=>{const w=document.createElement('section');w.className='rcw';w.appendChild(r);const c=mk(r.dataset.k,w,'rc');c.dataset.rk=r.dataset.k;st.appendChild(c)});return}
+  const el=document.getElementById(id);if(!el)return;st.appendChild(mk(id,el,DARK.includes(id)?'dk':''))});
+ const rr=$('#rituals');if(rr&&!rr.children.length)rr.remove();
+ cards=$$('.dcard');
+ // gestures
+ let sx=0,sy=0,dx=0,drag=false,lock=null,pid=null;
+ st.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('input,textarea,select,button,a,canvas,.arow,.ptrk,.trk'))return;sx=e.clientX;sy=e.clientY;dx=0;drag=true;lock=null;pid=e.pointerId});
+ st.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==pid)return;const x=e.clientX-sx,y=e.clientY-sy;if(lock===null&&(Math.abs(x)>10||Math.abs(y)>10))lock=Math.abs(x)>Math.abs(y)*1.2?'x':'y';if(lock!=='x')return;dx=x;const c=cards[cur];c.style.transition='none';c.style.transform=`translateX(${dx}px) rotate(${dx/28}deg)`});
+ const end=()=>{if(!drag)return;drag=false;const c=cards[cur];c.style.transition='';c.style.transform='';if(lock==='x'){if(dx<-70)go(cur+1);else if(dx>70)go(cur-1);else layout()}};
+ st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+ $('#dprev').onclick=()=>go(cur-1);$('#dnext').onclick=()=>go(cur+1);
+ $('#dgo').onclick=openIndex;$('#dix').onclick=closeIndex;
+ addEventListener('keydown',e=>{if(!inDeck||e.target.closest('input,textarea,select'))return;if($('#dindex').classList.contains('on')){if(e.key==='Escape')closeIndex();return}if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
+ // in-page links go to their card
+ document.addEventListener('click',e=>{if(!inDeck)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const id=decodeURIComponent(a.getAttribute('href').slice(1));if(!id)return;const t=document.getElementById(id);if(!t)return;const i=cards.findIndex(c=>c.contains(t));if(i<0)return;e.preventDefault();e.stopPropagation();if(document.documentElement.classList.contains('mopen')||$('#menu.on,#menu.open'))$('#mClose')?.click();closeIndex();go(i);if(t.closest('.dscroll')&&t!==cards[i].querySelector('.dscroll').firstElementChild)setTimeout(()=>t.scrollIntoView({block:'start',behavior:'smooth'}),700)},true);
+ addEventListener('resize',sizeVar);sizeVar()}
+function sizeVar(){const st=$('#dstage');if(st)st.style.setProperty('--ch',st.clientHeight+'px')}
+function layout(){cards.forEach((c,i)=>{const d=i-cur;c.style.zIndex=100-Math.abs(d);c.setAttribute('aria-hidden',String(d!==0));c.inert=d!==0;
+ if(d<0){c.style.transform=`translateX(-118%) rotate(-12deg)`;c.style.opacity=d<-1?0:1;c.style.visibility=d<-1?'hidden':'visible'}
+ else if(d===0){c.style.transform='none';c.style.opacity=1;c.style.visibility='visible';c.style.filter='none'}
+ else{const k=Math.min(d,3);c.style.transform=`translateY(${k*12}px) scale(${1-k*.035}) rotate(${(d%2?1:-1)*k*.6}deg)`;c.style.opacity=d>3?0:1;c.style.visibility=d>3?'hidden':'visible';c.style.filter=`brightness(${1-k*.08})`}});
+ $('#dprev').disabled=cur===0;$('#dnext').disabled=cur===cards.length-1;
+ $('#dnum').textContent=`${String(cur+1).padStart(2,'0')} / ${String(cards.length).padStart(2,'0')}`;$('#dttl').textContent=title(cards[cur]);$('#dbar').style.width=((cur+1)/cards.length*100)+'%';
+ const sc=cards[cur].querySelector('.dscroll');cards[cur].classList.toggle('scrolled',sc.scrollHeight<=sc.clientHeight+20||sc.scrollTop>40);
+ dispatchEvent(new Event('scroll'))}
+function go(i){if(!cards.length)return;i=Math.max(0,Math.min(cards.length-1,i));if(i===cur&&cards[cur].style.transform==='none')return;cur=i;layout();try{history.replaceState(null,'','#'+cards[cur].dataset.id+location.search.replace(/^\?/,'?'))}catch(e){}
+ const sc=cards[cur].querySelector('.dscroll');setTimeout(()=>{sc.focus({preventScroll:true});sc.querySelectorAll('.rv').forEach(r=>r.classList.add('in'));sc.querySelectorAll('.rit').forEach(r=>r.classList.add('in'))},300)}
+function openIndex(){const g=$('#dgrid');g.innerHTML=cards.map((c,i)=>{const img=c.querySelector('.rimg img,.pfr img');return`<button data-i="${i}" ${i===cur?'aria-current="true"':''}><span class="gi ${img?'':'m'}" ${img?`style="background-image:url('${img.getAttribute('src')}')"`:''}></span><span class="gn">${String(i+1).padStart(2,'0')}</span><span class="gt">${title(c)}</span></button>`}).join('');
+ g.querySelectorAll('button').forEach(b=>b.onclick=()=>{closeIndex();go(+b.dataset.i)});$('#dindex').classList.add('on');$('#dix').focus()}
+function closeIndex(){$('#dindex')?.classList.remove('on')}
+function enterDeck(){if(inDeck)return;build();inDeck=true;$('#fskip')?.remove();scrollTo({top:0,behavior:'instant'});document.documentElement.classList.add('deck');sizeVar();
+ const h=location.hash.slice(1);let i=h?cards.findIndex(c=>c.dataset.id===h||c.querySelector('#'+CSS.escape(h))):0;cur=-1;go(i<0?0:i);
+ cards.forEach(c=>c.querySelectorAll('.rv').forEach(r=>{}));}
+window.kkDeck={enter:enterDeck,go:i=>go(i),next:()=>go(cur+1),prev:()=>go(cur-1),get index(){return cur},get count(){return cards.length}};
+// the temple film plays by itself, then the box opens
+function film(){const intro=$('#intro');const wait=()=>{if(!intro||intro.classList.contains('open')||getComputedStyle(intro).display==='none'){start()}else setTimeout(wait,150)};wait()}
+let filmRaf=0,skipped=false;
+function start(){if(RMq){setTimeout(enterDeck,1200);return}
+ document.body.insertAdjacentHTML('beforeend','<button id="fskip" class="on">Skip film ›</button>');$('#fskip').onclick=()=>{skipped=true;cancelAnimationFrame(filmRaf);enterDeck()};
+ setTimeout(()=>{if(skipped)return;const home=$('#home');const y0=scrollY,y1=home.offsetTop+home.offsetHeight-innerHeight*.9,T=15000,t0=performance.now();
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const step=now=>{if(skipped)return;const t=Math.min(1,(now-t0)/T);scrollTo({top:y0+(y1-y0)*ease(t),behavior:'instant'});if(t<1)filmRaf=requestAnimationFrame(step);else setTimeout(enterDeck,600)};filmRaf=requestAnimationFrame(step)},2600)}
+const hook=()=>{const en=$('#enter');if(en){en.addEventListener('click',film);$('#env')?.addEventListener('click',()=>{if($('#env').classList.contains('open'))film()})}else{$('#diya')?.addEventListener('click',film)}};hook();
+// language changes refresh the label
+new MutationObserver(()=>{if(inDeck)layout()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
+})();
+</script>
+</body>
 </html>
