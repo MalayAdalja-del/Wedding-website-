@@ -86,7 +86,7 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
 .door .go{margin-top:8px;padding:8px 0;border-radius:999px;color:#fff;font:700 9.5px var(--sans);letter-spacing:.16em}
 .door.l .go{background:#24357a}.door.r .go{background:#8a1f3b}
 #sideS .foot{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 30px);left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-#sideS.leave .bg{transition:transform 1.4s cubic-bezier(.7,0,.2,1),filter 1.4s;transform:scale(3.2);filter:brightness(1.6)}
+
 #sideS.leave .topb,#sideS.leave .q,#sideS.leave .door,#sideS.leave .foot{opacity:0;transition:opacity .4s}
 
 /* 3 royal map */
@@ -239,6 +239,24 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
 #paper::after{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:soft-light;background:linear-gradient(115deg,transparent 35%,rgba(255,250,230,.38) 48%,rgba(255,255,255,.15) 52%,transparent 65%);background-size:260% 100%;background-position:var(--sx,50%) 0}
 .scr.turn{animation:turn .85s cubic-bezier(.2,.8,.2,1)}@keyframes turn{from{transform:perspective(1200px) rotateY(-24deg) translateX(-4%);transform-origin:0 50%;opacity:0}}
 @media (prefers-reduced-motion:reduce){.scr.turn{animation:none}#app{transform:none}}
+
+/* palace doors */
+#sideS .stage{position:absolute;left:50%;top:50%;width:max(100%,56.25svh);aspect-ratio:540/960;transform:translate(-50%,-50%);animation:kbs 26s ease-in-out infinite alternate}
+@keyframes kbs{from{transform:translate(-50%,-50%) scale(1.03)}to{transform:translate(-50%,-50%) scale(1.09) translate(-1%,-.6%)}}
+#sideS .stage .bg{animation:none;position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.dpair{position:absolute;inset:0;perspective:900px;pointer-events:none}
+.leaf{position:absolute;background-image:url('../cards/safar/bg01.jpg');background-repeat:no-repeat;transition:transform 1.5s cubic-bezier(.55,0,.2,1),filter 1.5s;backface-visibility:hidden;pointer-events:auto;cursor:pointer;will-change:transform}
+.leaf.lf{transform-origin:0 50%;border-top-left-radius:100% 26%}.leaf.rf{transform-origin:100% 50%;border-top-right-radius:100% 26%}
+.dglow{position:absolute;border-radius:50% 50% 0 0/26% 26% 0 0;background:radial-gradient(60% 55% at 50% 60%,#fffbe6,#ffd77a 45%,#e89a3c 80%,#8a4a18);box-shadow:0 0 30px 6px rgba(255,210,120,.0);transition:box-shadow 1.2s}
+.seam{position:absolute;width:2px;margin-left:-1px;background:linear-gradient(transparent,#ffe3a0 20%,#fff4cf 50%,#ffe3a0 80%,transparent);filter:blur(.6px);opacity:.15;animation:seam 2.6s ease-in-out infinite}
+@keyframes seam{50%{opacity:.85;box-shadow:0 0 10px 3px rgba(255,214,130,.65)}}
+.dpair.knock .leaf.lf{transform:rotateY(-7deg)}.dpair.knock .leaf.rf{transform:rotateY(7deg)}
+.dpair.open .leaf.lf{transform:rotateY(-108deg);filter:brightness(.55)}.dpair.open .leaf.rf{transform:rotateY(108deg);filter:brightness(.55)}
+.dpair.open .seam{opacity:0;animation:none}.dpair.open .dglow{box-shadow:0 0 60px 20px rgba(255,214,130,.75)}
+.flood{position:absolute;inset:0;background:radial-gradient(circle at var(--fx,50%) 55%,#fffbea,rgba(255,236,190,.9) 30%,rgba(255,236,190,0) 70%);opacity:0;pointer-events:none;transition:opacity .9s ease}
+#sideS.leave .stage{animation:none;transition:transform 1.5s cubic-bezier(.6,0,.25,1) .9s}
+#sideS.leave .flood{opacity:1;transition-delay:1.6s}
+@media (prefers-reduced-motion:reduce){.leaf,#sideS.leave .stage{transition:none}.seam{animation:none}}
 </style>
 </head>
 <body>
@@ -260,7 +278,7 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
 
  <!-- 2 choose side -->
  <section class="scr" id="sideS" aria-label="Choose your side">
-  <img class="bg" src="../cards/safar/bg01.jpg" alt="The palace gates at dusk">
+  <div class="stage" id="stage"><img class="bg" src="../cards/safar/bg01.jpg" alt="The palace gates at dusk"><div class="dpair" id="dp-groom"><div class="dglow" style="left:13.00%;width:30.00%;top:40.10%;height:31.60%"></div><div class="leaf lf" data-side="groom" style="left:13.00%;width:15.00%;top:40.10%;height:31.60%;background-size:666.67% 316.46%;background-position:15.29% 58.63%"></div><div class="leaf rf" data-side="groom" style="left:28.00%;width:15.00%;top:40.10%;height:31.60%;background-size:666.67% 316.46%;background-position:32.94% 58.63%"></div><i class="seam" style="left:28.00%;top:48.10%;height:22.60%"></i></div><div class="dpair" id="dp-bride"><div class="dglow" style="left:56.90%;width:29.40%;top:40.10%;height:31.60%"></div><div class="leaf lf" data-side="bride" style="left:56.90%;width:14.70%;top:40.10%;height:31.60%;background-size:680.27% 316.46%;background-position:66.71% 58.63%"></div><div class="leaf rf" data-side="bride" style="left:71.60%;width:14.70%;top:40.10%;height:31.60%;background-size:680.27% 316.46%;background-position:83.94% 58.63%"></div><i class="seam" style="left:71.60%;top:48.10%;height:22.60%"></i></div><div class="flood"></div></div>
   <div class="topb"><span class="hi" lang="hi" style="color:var(--mr);font-size:15px">॥ श्री गणेशाय नमः ॥</span><p class="caps" style="color:var(--mu);margin-top:4px" data-t="royalOf">The royal wedding of</p><p class="nm" id="sNames"></p><p class="caps" style="color:var(--mr)" id="sDate"></p></div>
   <div class="q glass"><b data-t="whose">Whose side are you from?</b><span data-t="pick">Pick your door, your kankotri changes with it</span></div>
   <div class="door l glass" role="button" tabindex="0" data-side="groom"><b data-t="ladke">Ladkewale</b><span class="hi" lang="hi">वर पक्ष</span><small id="gFam"></small><div class="go" data-t="enter">ENTER</div></div>
@@ -434,9 +452,13 @@ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;lastIn=perf
 if(!RM)(function tl(t){requestAnimationFrame(tl);const idle=performance.now()-lastIn>2500;const rx=idle?Math.sin(t/1900)*1.1:tgt[0],ry=idle?Math.sin(t/2600)*1.6:tgt[1];setT(rx,ry)})(0);
 // 2 choose side
 function chooseSide(s){side=s;document.documentElement.classList.remove('groom','bride');document.documentElement.classList.add(s);bell(s==='groom'?660:880,.06);
- const sc=$('#sideS'),bg=sc.querySelector('.bg');bg.style.transformOrigin=s==='groom'?'27% 52%':'73% 52%';sc.classList.add('leave');whoosh(true);
- setTimeout(()=>{show('mapS');renderMap();sc.classList.remove('leave');bg.style.transformOrigin='';autoNext()},1300)}
-$$('.door').forEach(d=>{d.onclick=()=>chooseSide(d.dataset.side);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseSide(d.dataset.side)}}});
+ const sc=$('#sideS'),stg=$('#stage'),dp=$('#dp-'+s),cx=s==='groom'?28:71.6;if(sc.classList.contains('leave'))return;
+ stg.style.transform=getComputedStyle(stg).transform;stg.style.transformOrigin=`${cx}% 56%`;sc.style.setProperty('--fx',cx+'%');sc.classList.add('leave');void stg.offsetWidth;
+ dp.classList.add('knock');try{ctx();const t=AC.currentTime;thump(t,true);thump(t+.22,true)}catch(e){}
+ setTimeout(()=>{dp.classList.remove('knock');dp.classList.add('open');try{ctx();const t=AC.currentTime;noise(t,1.3,180,520,.12);noise(t+.2,.9,900,300,.05)}catch(e){};bell(s==='groom'?660:880,.05)},450);
+ setTimeout(()=>{stg.style.transform='translate(-50%,-50%) scale(3.4)';whoosh(true)},60);
+ setTimeout(()=>{show('mapS');renderMap();autoNext();setTimeout(()=>{sc.classList.remove('leave');dp.classList.remove('open');stg.style.transform='';stg.style.transformOrigin=''},1000)},2700)}
+$$('.leaf').forEach(d=>d.onclick=()=>chooseSide(d.dataset.side));$$('.door').forEach(d=>{d.onclick=()=>chooseSide(d.dataset.side);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseSide(d.dataset.side)}}});
 
 // 3 royal map
 const ST=[{k:'mulaqat',t:['Pehli Mulaqat','पहली मुलाक़ात'],bg:'bg03',line:'Watch the couple walk to each other through their memories.'},
