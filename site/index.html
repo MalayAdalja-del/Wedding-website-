@@ -184,6 +184,7 @@ footer{padding:50px max(20px,6vw);text-align:center;background:#2a0a10;color:#cd
  <div class="lw">
   <a class="lwc rv" href="safar/?to=Your%20Family" target="_blank" rel="noopener"><img loading="lazy" src="cards/safar/bg01.jpg" alt=""><span class="lwt"><small>New · interactive journey</small><b>Shaadi Ka Safar</b><i>Held in hand, choose your side, 4 film stations, light a lantern</i></span></a>
   <a class="lwc rv" href="goa/?to=Your%20Family" target="_blank" rel="noopener"><img loading="lazy" src="cards/goa/bg09.jpg" alt=""><span class="lwt"><small>New · destination</small><b>Saath Samundar</b><i>Goa beach: uncork the bottle, unroll the message, sunset pheras</i></span></a>
+  <a class="lwc rv" href="temple/?to=Your%20Family" target="_blank" rel="noopener"><img loading="lazy" src="cards/temple/bg09.jpg" alt=""><span class="lwt"><small>New · South Indian</small><b>Mangalyam</b><i>Temple gold: untie the jasmine, unfold the banana leaf, muhurtham</i></span></a>
   <a class="lwc rv" href="invite/?to=Your%20Family" target="_blank" rel="noopener"><img loading="lazy" src="cards/pichwai/01.jpg" alt=""><span class="lwt"><small>Gate-fold kankotri</small><b>Pichwai Shree Dwarka</b><i>Temple film, 24 swipe cards, rituals</i></span></a>
   <a class="lwc rv" href="vrindavan/?to=Your%20Family" target="_blank" rel="noopener"><img loading="lazy" src="vrindavan/cover.webp" alt=""><span class="lwt"><small>Animated · Radha Krishna</small><b>Vrindavan Dusk</b><i>Peacock seal, fireflies, painted scenes</i></span></a>
   <a class="lwc rv" href="maharaja/?to=Your%20Family" target="_blank" rel="noopener"><img loading="lazy" src="cards/maharaja/01.jpg" alt=""><span class="lwt"><small>Animated · Udaipur palace</small><b>Royal Maharaja</b><i>Palace gates, elephant baraat, fireworks</i></span></a>
@@ -227,6 +228,7 @@ footer{padding:50px max(20px,6vw);text-align:center;background:#2a0a10;color:#cd
      <label><input type="radio" name="tp" value="maharaja"><span style="background:linear-gradient(#0f1a45,#b8576a 70%,#120e2c 70%)"></span>Royal Maharaja (animated)</label>
      <label><input type="radio" name="tp" value="safar" checked><span style="background:url('cards/safar/bg02.jpg') center/cover"></span>Shaadi Ka Safar (journey)</label>
      <label><input type="radio" name="tp" value="goa"><span style="background:url('cards/goa/bg09.jpg') center/cover"></span>Saath Samundar (Goa beach)</label>
+     <label><input type="radio" name="tp" value="temple"><span style="background:url('cards/temple/bg09.jpg') center/cover"></span>Mangalyam (South Indian temple)</label>
     </div>
    </fieldset>
    <fieldset id="colFs"><legend>Colour</legend>
@@ -328,7 +330,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
   rsvpBy:rbd?`Kindly reply by ${rbd.getDate()} ${MON[rbd.getMonth()]} ${rbd.getFullYear()}`:'Kindly reply soon',whatsapp:v('wa').replace(/[^\d]/g,''),
   mp3:($('#mS').value==='own'&&/^https:\/\/\S+$/i.test(v('mU')))?v('mU'):undefined,
   theme:{velvet:PAL[($$('input[name=th]').find(i=>i.checked)||{}).value||'maroon']},events};
- const tp=({vrindavan:'vrindavan',maharaja:'maharaja',safar:'safar',goa:'goa'})[($$('input[name=tp]').find(i=>i.checked)||{}).value]||'invite';
+ const tp=({vrindavan:'vrindavan',maharaja:'maharaja',safar:'safar',goa:'goa',temple:'temple'})[($$('input[name=tp]').find(i=>i.checked)||{}).value]||'invite';
  base=new URL(location.protocol==='file:'?tp+'/index.html':tp+'/',location.href).href+'?c='+b64(JSON.stringify(cfg));
  $('#oLink').textContent=base;$('#oLink').hidden=false;$('#oActs').hidden=false;$('#oFam').hidden=false;
  $('#oMsg').textContent=`${gF} & ${bF}, your wedding website is ready.`;$('#oOpen').href=base;
