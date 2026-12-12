@@ -239,10 +239,14 @@ footer{padding:50px max(20px,6vw);text-align:center;background:#2a0a10;color:#cd
      <label><input type="radio" name="tp" value="goa"><span style="background:url('cards/goa/bg09.jpg') center/cover"></span>Saath Samundar (Goa beach)</label>
      <label><input type="radio" name="tp" value="temple"><span style="background:url('cards/temple/bg09.jpg') center/cover"></span>Mangalyam (South Indian temple)</label>
      <label><input type="radio" name="tp" value="minimal"><span style="background:url('cards/minimal/bg09.jpg') center/cover"></span>Ivory &amp; Sage (modern minimal)</label>
+     <label><input type="radio" name="tp" value="kk-maroon"><span style="background:url('cards/designs/maroon/01.jpg') center 30%/cover"></span>Maroon &amp; Gold Ganesh (kankotri website)</label>
+     <label><input type="radio" name="tp" value="kk-pinkgold"><span style="background:url('cards/designs/pinkgold/02.jpg') center 30%/cover"></span>Pink &amp; Gold Floral (kankotri website)</label>
+     <label><input type="radio" name="tp" value="kk-south"><span style="background:url('cards/designs/south/01.jpg') center 60%/cover"></span>South Indian Couple (kankotri website)</label>
+     <label><input type="radio" name="tp" value="kk-vintage"><span style="background:url('cards/designs/vintage/01.jpg') center 40%/cover"></span>Vintage Envelope (kankotri website)</label>
     </div>
    </fieldset>
    <fieldset id="kdFs"><legend>Printed kankotri design</legend>
-    <p class="note" style="margin-top:0">Premium ready-made designs. Pick one and fill in the form below: we set it with your names, dates and functions, and add it to your website as a swipeable kankotri. Tap "View pages" to see every page.</p>
+    <p class="note" style="margin-top:0">Premium ready-made designs that open as a full animated wedding website: the kankotri opens, your names and functions appear on the pages, guests get a countdown, maps and RSVP on WhatsApp. Pick one, fill in the form below, and tap "Live website" to try it.</p>
     <div class="kd" id="kd" role="radiogroup" aria-label="Printed kankotri design"></div>
    </fieldset>
    <fieldset id="colFs"><legend>Colour</legend>
@@ -309,9 +313,10 @@ $('#lbx').onclick=close;$('#lbp').onclick=()=>{li--;show()};$('#lbn').onclick=()
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'){li++;show()}if(e.key==='ArrowLeft'){li--;show()}});
 
 // printed kankotri designs (Canva templates, shown as they are)
-const KD=[{k:'maroon',name:'Maroon & Gold Ganesh',n:5,tag:'5 pages · North Indian'},{k:'pinkgold',name:'Pink & Gold Floral',n:5,tag:'5 pages · Pastel roses'},{k:'south',name:'South Indian Couple',n:1,tag:'1 page · Illustrated couple'},{k:'vintage',name:'Vintage Envelope',n:1,tag:'Save the date · Garden'},{k:'photo',name:'Floral Photo Card',n:1,tag:'1 page · Your couple photo',wide:1},{k:'elegant',name:'Elegant Photo',n:1,tag:'1 page · Your couple photo'}];
+const KD=[{k:'maroon',name:'Maroon & Gold Ganesh',n:5,tag:'5 pages · North Indian',web:1},{k:'pinkgold',name:'Pink & Gold Floral',n:5,tag:'5 pages · Pastel roses',web:1},{k:'south',name:'South Indian Couple',n:1,tag:'1 page · Illustrated couple',web:1},{k:'vintage',name:'Vintage Envelope',n:1,tag:'Save the date · Garden',web:1},{k:'photo',name:'Floral Photo Card',n:1,tag:'1 page · Your couple photo',wide:1},{k:'elegant',name:'Elegant Photo',n:1,tag:'1 page · Your couple photo'}];
 const KDP=['Cover','Invitation','Functions','RSVP','Save the date'];
-$('#kd').innerHTML=KD.map((d,i)=>`<label><input type="radio" name="kd" value="${d.k}"${i?'':' checked'}><span class="im" style="background-image:url('cards/designs/${d.k}/01.jpg')${d.wide?';background-size:contain':''}"></span>${d.name}<small>${d.tag}</small><button type="button" data-kd="${d.k}">View pages</button></label>`).join('');
+$('#kd').innerHTML=KD.map((d,i)=>`<label><input type="radio" name="kd" value="${d.k}"${i?'':' checked'}><span class="im" style="background-image:url('cards/designs/${d.k}/01.jpg')${d.wide?';background-size:contain':''}"></span>${d.name}<small>${d.tag}</small><button type="button" data-kd="${d.k}">View pages</button>${d.web?`<a href="kk/?d=${d.k}&amp;to=Your%20Family" target="_blank" rel="noopener" style="font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mr)">Live website ↗</a>`:''}</label>`).join('');
+$('#kd').addEventListener('change',e=>{const d=KD.find(x=>x.k===e.target.value);if(d&&d.web){const r=$$('input[name=tp]').find(i=>i.value==='kk-'+d.k);if(r){r.checked=true;syncTp()}}});
 $('#kd').addEventListener('click',e=>{const b=e.target.closest('button[data-kd]');if(!b)return;e.preventDefault();back=b;lk='kd:'+b.dataset.kd;li=0;show();lb.classList.add('on');$('#lbx').focus()});
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});$$('.rv').forEach(r=>io.observe(r));
@@ -350,8 +355,8 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
   rsvpBy:rbd?`Kindly reply by ${rbd.getDate()} ${MON[rbd.getMonth()]} ${rbd.getFullYear()}`:'Kindly reply soon',whatsapp:v('wa').replace(/[^\d]/g,''),
   mp3:($('#mS').value==='own'&&/^https:\/\/\S+$/i.test(v('mU')))?v('mU'):undefined,
   theme:{velvet:PAL[($$('input[name=th]').find(i=>i.checked)||{}).value||'maroon']},events};
- const tp=({vrindavan:'vrindavan',maharaja:'maharaja',safar:'safar',goa:'goa',temple:'temple',minimal:'minimal'})[($$('input[name=tp]').find(i=>i.checked)||{}).value]||'invite';
- base=new URL(location.protocol==='file:'?tp+'/index.html':tp+'/',location.href).href+'?c='+b64(JSON.stringify(cfg));
+ const tpv=($$('input[name=tp]').find(i=>i.checked)||{}).value||'';const kkd=tpv.startsWith('kk-')?tpv.slice(3):'';const tp=kkd?'kk':(({vrindavan:'vrindavan',maharaja:'maharaja',safar:'safar',goa:'goa',temple:'temple',minimal:'minimal'})[tpv]||'invite');
+ base=new URL(location.protocol==='file:'?tp+'/index.html':tp+'/',location.href).href+'?'+(kkd?'d='+kkd+'&':'')+'c='+b64(JSON.stringify(cfg));
  $('#oLink').textContent=base;$('#oLink').hidden=false;$('#oActs').hidden=false;$('#oFam').hidden=false;
  $('#oMsg').textContent=`${gF} & ${bF}, your wedding website is ready.`;$('#oOpen').href=base;
  $('#oWa').href='https://wa.me/?text='+encodeURIComponent(`With joy we invite you to the wedding of ${gF} & ${bF}. Open your kankotri: ${base}`);
