@@ -1,0 +1,40 @@
+# Kankotri Studio: animated kankotri websites
+
+Self-authored under explicit creative delegation. Malay asked for a pro designer, UI/UX and creative artist's work ("add creativity", "use this skill"). Evidence: his Canva kankotri templates (maroon, pink and gold, South Indian, vintage), the existing site, his rejection of the stacked-card version as "simple". Assumptions are marked.
+
+1. Vibe: sacred, festive, handmade, intimate. References (authored): a printed Gujarati kankotri tied with mauli thread; the folded-silk gift boxes of a shagun; a temple bell at dusk.
+2. Journey (authored): untie the invitation, see whose wedding it is, receive the family's blessing, walk through the days of celebration, learn the day and the place, reply, carry the couple's names away.
+3. Energy: quiet ceremony at the opening, warm and calm through the blessing, loudest through the celebrations, settled and practical for the date and place, intimate at the reply and close.
+4. Feeling, stage by stage, and the moment: curiosity, delight, reverence, festive anticipation (peak), certainty, belonging, tenderness. The moment: untying the thread, and then that same thread carrying you through every day of the wedding.
+5. What no site does: the guest unties a real-looking kalava thread to open the card, and the thread then strings the celebrations together and ties the couple's names at the end.
+6. Range: premium, not minimal. Rich colour grounds taken from each printed design, editorial type, real cultural material.
+7. One world or scenes: distinct chapters, like turning the pages of a kankotri.
+8. Assets: the user's Canva kankotri pages and their separated layers (lanterns, mandalas, Ganesh, couple, envelope). No generated assets.
+
+## Grammar
+Chaptered editorial. A kankotri is a printed booklet, so chapters (with a folio in the margin, Devanagari numerals) beat a film. Filmic one-shot and continuous world would hide the printed pages; live surface, gallery, split stage, typographic poster and rhythmic cutlist do not fit a guest reading an invitation once, in order.
+
+## Feeling curve
+- Opening (tied card): curiosity, because the card is closed and bound with thread.
+- Title page: delight, the couple's names land in script on silk.
+- I The invitation: reverence, the shloka and the parents' words beside the printed card.
+- II The celebrations: festive anticipation, the days hang from one thread and knot as they arrive. PEAK, largest span.
+- III The day and the place: certainty, a huge date, the days left counting up, the venue.
+- IV Your reply: belonging, a paper reply card in the guest's hand.
+- Colophon: tenderness, the thread draws across and ties the two names.
+
+Peak: "You scroll and each day of the wedding swings in on the thread and gets tied on." (Chapter II)
+Tell someone: "It's the invitation where you untie the thread to open it, and the same thread carries you through the whole wedding."
+Authored silence: none.
+
+## Score
+| Beat | Device | Why |
+|---|---|---|
+| Title page | flow, ink-written names | A title page on the silk ground, nothing to scroll through |
+| I Invitation | flow + parallax layers in the media column | The printed card breathes, the prose sits still beside it |
+| II Celebrations | pan (span = days + 2) | Days are breadth over time, read sideways |
+| III Day and place | reveal + count | The date wipes in, the countdown lands as a real number |
+| IV Reply | flow + in | A working form, nothing should move under the hand |
+| Colophon | pin, thread driven from --sc-p | The close holds while the thread ties the names |
+
+Signature move: the kalava thread. Untie it to open; it carries the days in chapter II, knotting each one as it reaches the guest; it ties the names in the colophon.
