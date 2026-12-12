@@ -361,6 +361,7 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
     <div class="row"><label><span data-t="fAtt">Attending</span><select id="rA"><option value="yes">Joyfully accept</option><option value="no">Regretfully decline</option></select></label><label><span data-t="fGuests">Guests</span><select id="rG"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
     <span class="caps" style="color:var(--mu);font-size:9.5px" data-t="fJoin">Joining us for</span><div class="chips" id="rE"></div>
     <label><span data-t="fMeal">Meal preference</span><select id="rM"><option>Vegetarian</option><option>Jain</option><option>Swaminarayan (no onion or garlic)</option><option>Non-vegetarian</option></select></label>
+    <label id="songL" hidden><span>One song that gets you on the dance floor</span><input id="rS" maxlength="80"></label>
     <label><span data-t="fBless">Your blessing for the couple</span><textarea id="rB" maxlength="300"></textarea></label>
     <button class="btn p" type="submit" style="width:100%" data-t="fSend">Light the lantern and send</button>
     <p class="caps" style="color:var(--mu);font-size:9px;text-align:center;margin-top:10px" id="rTo"></p>
@@ -627,13 +628,13 @@ function circleGame(el,need,onLap,thaliFollow){let acc=0,prev=null,laps=0;const 
  return{add(){if(laps>=need)return;laps++;place(-Math.PI/2+laps/need*Math.PI*2);onLap(laps)}}}
 
 // 5 finale: lantern RSVP + shagun card
-function openFinale(){flyTo(N,()=>{show('finS');const fm=fam();$('#rTo').textContent=`Goes to the ${fm.sur} family on WhatsApp · ${C.rsvpBy}`;$('#rE').innerHTML=myEvents().map(e=>`<label><input type="checkbox" value="${esc((EVN[e.k]||[e.k])[0])}" checked>${esc((EVN[e.k]||[e.k])[0])}</label>`).join('');if(guest&&!$('#rN').value)$('#rN').value=guest})}
+function openFinale(){if(C.songReq)$('#songL').hidden=false;flyTo(N,()=>{show('finS');const fm=fam();$('#rTo').textContent=`Goes to the ${fm.sur} family on WhatsApp · ${C.rsvpBy}`;$('#rE').innerHTML=myEvents().map(e=>`<label><input type="checkbox" value="${esc((EVN[e.k]||[e.k])[0])}" checked>${esc((EVN[e.k]||[e.k])[0])}</label>`).join('');if(guest&&!$('#rN').value)$('#rN').value=guest})}
 $('#back2').onclick=()=>{show('mapS');renderMap()};
 let waUrl='';
 $('#rN').addEventListener('input',()=>$('#eN').textContent='');
 $('#rf').addEventListener('submit',e=>{e.preventDefault();const n=$('#rN').value.trim();if(!n){$('#eN').textContent='Please enter your name first';$('#rN').focus();return}
  const a=$('#rA').value==='yes',evs=$$('#rE input:checked').map(i=>i.value),ph=$('#rP').value.trim(),bl=$('#rB').value.trim(),fm=fam();
- const msg=[`RSVP for ${g} & ${b}'s wedding (${side==='bride'?'bride':'groom'}'s side)`,`Name: ${n}`,ph?`Phone: ${ph}`:'',a?`Joyfully attending · Guests: ${$('#rG').value}`:'Regretfully cannot attend',a&&evs.length?`Joining: ${evs.join(', ')}`:'',a?`Meal: ${$('#rM').value}`:'',bl?`Blessing: ${bl}`:''].filter(Boolean).join('\n');
+ const song=C.songReq?($('#rS').value||'').trim():'';const msg=[`RSVP for ${g} & ${b}'s wedding (${side==='bride'?'bride':'groom'}'s side)`,`Name: ${n}`,ph?`Phone: ${ph}`:'',a?`Joyfully attending · Guests: ${$('#rG').value}`:'Regretfully cannot attend',a&&evs.length?`Joining: ${evs.join(', ')}`:'',a?`Meal: ${$('#rM').value}`:'',song?`Song request: ${song}`:'',bl?`Blessing: ${bl}`:''].filter(Boolean).join('\n');
  waUrl=`https://wa.me/${String(fm.wa||'').replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`;
  const ln=document.createElement('div');ln.className='lantern';ln.innerHTML=`<div class="lb"></div><p>${esc(bl||'Blessings to '+g+' & '+b)}</p>`;$('#app').appendChild(ln);requestAnimationFrame(()=>ln.classList.add('up'));whoosh(true);bell(990,.06);setTimeout(()=>ln.remove(),5200);
  drawShagun(n);$('#rf').style.display='none';$('#shagun').classList.add('on');openWA()});
@@ -660,6 +661,7 @@ function openDet(){const fm=fam(),evs=myEvents();const mp=C.venue.maps||('https:
  $('#detC').innerHTML=`<h3>${esc(g)} &amp; ${esc(b)}</h3><p>${esc(cap(C.wedding.day))}, ${esc(C.wedding.num)} ${esc(C.wedding.month)} · ${esc(C.wedding.time)}</p>
  <h4>With the blessings of</h4><p><b style="color:var(--side)">${esc(fm.host)}</b>${fm.other?`<br>and ${esc(fm.other)}`:''}</p>
  <h4>Venue</h4><p><b>${esc(C.venue.name)}</b><br>${esc(C.venue.addr)}${C.venue.travel?`<br><span style="color:var(--gd)">${esc(C.venue.travel)}</span>`:''}</p><p style="margin-top:8px"><a class="btn" href="${esc(mp)}" target="_blank" rel="noopener">Open in Maps</a></p>
+ ${Array.isArray(C.vibe)&&C.vibe.length?`<h4>Vibe check</h4>${C.vibe.map(v=>`<p><b style="color:var(--side)">${esc(v[0])}</b> · ${esc(v[1])}</p>`).join('')}`:''}
  <h4>Schedule · ${side==='bride'?'Ladkiwale':'Ladkewale'}</h4>${evs.map((e,i)=>{const n=EVN[e.k]||[e.k,e.k];return`<div class="ev"><div><b>${esc(n[0])}</b><span class="hi" lang="hi">${esc(n[1])}</span></div><span>${esc(e.day||'')}${e.time?' · '+esc(e.time):''}${e.place?' · '+esc(e.place):''}</span><span class="dress">Dress code · ${esc(e.dress||DRESS[e.k]||'Festive')}</span>${e.date?`<button class="btn cal" data-i="${i}">Calendar</button>`:''}</div>`}).join('')}
  <p style="margin-top:16px"><button class="btn w" id="allCal" style="width:100%">Add every function to my calendar</button></p>
  <h4>RSVP</h4><p>${esc(C.rsvpBy)}</p><p style="margin-top:8px"><button class="btn p" id="detR" style="width:100%">Send RSVP</button></p>`;
