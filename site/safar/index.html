@@ -217,6 +217,28 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
 @keyframes stampIn{60%{transform:scale(.92);opacity:1}100%{transform:scale(1);opacity:1}}
 #stamp p{position:absolute;top:calc(50% + 90px);left:0;right:0;text-align:center;font:clamp(30px,8vw,40px) var(--script);color:var(--mr)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}#fx{display:none}}
+
+/* film flow */
+.fbar{position:absolute;top:calc(env(safe-area-inset-top) + 6px);left:22px;right:22px;height:3px;border-radius:3px;background:rgba(255,255,255,.3);z-index:9;overflow:hidden}.fbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8b63a,#fff3c4)}
+.autofill{background-image:linear-gradient(90deg,rgba(255,255,255,.28) 50%,transparent 50%)!important;background-size:200% 100%!important;background-position:100% 0;animation:afill 1.5s linear forwards}@keyframes afill{to{background-position:0 0}}
+.uscene{position:absolute;inset:0}
+.uscene .pf{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 160px);width:min(62vw,280px);aspect-ratio:4/5;transform:translateX(-50%) rotate(-2deg);background:#fffdf8;padding:8px 8px 26px;box-shadow:0 20px 40px -12px rgba(0,0,0,.55);animation:pfin .8s cubic-bezier(.2,.9,.3,1.2)}
+.uscene .pf img{width:100%;height:100%;object-fit:cover;display:block}
+.uscene .pf.dancing{animation:pfin .8s cubic-bezier(.2,.9,.3,1.2),sway .5s ease-in-out .8s infinite alternate}
+@keyframes pfin{from{opacity:0;transform:translateX(-30%) rotate(-14deg) scale(.85)}}@keyframes sway{from{transform:translateX(-50%) rotate(-4deg)}to{transform:translateX(-50%) rotate(3deg) translateY(-6px)}}
+.ucap{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 118px);padding:12px 16px;border-radius:16px;text-align:center;animation:pfin .7s ease .15s both}
+.ucap .caps{color:var(--gd);font-size:9.5px}.ucap h3{font:600 26px/1.1 var(--serif);color:var(--side)}.ucap h3 .hi{font-size:17px;color:var(--gd)}.ucap p{font:italic 16px/1.4 var(--serif)}.ucap p b{font-style:normal;color:var(--side)}.ucap small{display:block;margin-top:4px;font:600 9.5px var(--cin);letter-spacing:.14em;color:var(--mu);text-transform:uppercase}
+.dots{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 96px);display:flex;justify-content:center;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}.dots i.on{background:#e8b63a}
+#stBg{transition:opacity .5s}
+/* invitation in hand */
+#app{border-radius:var(--rad,0);transform:perspective(1300px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--hs,1));transition:border-radius .6s}
+@media (max-width:520px){html.hand{--hs:.955;--rad:16px}html.hand #app{box-shadow:0 30px 50px -10px rgba(0,0,0,.7),0 0 0 1px rgba(217,189,132,.6)}}
+@media (min-width:521px){html.hand{--rad:16px}}
+#paper{position:absolute;inset:0;z-index:66;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 5px rgba(251,246,236,.95),inset 0 0 0 6px #d9bd84,inset 0 0 0 9px rgba(251,246,236,.6),inset 0 0 0 10px rgba(184,137,62,.8),inset 0 0 60px rgba(60,30,10,.28)}
+#paper::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .28 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#paper::after{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:soft-light;background:linear-gradient(115deg,transparent 35%,rgba(255,250,230,.38) 48%,rgba(255,255,255,.15) 52%,transparent 65%);background-size:260% 100%;background-position:var(--sx,50%) 0}
+.scr.turn{animation:turn .85s cubic-bezier(.2,.8,.2,1)}@keyframes turn{from{transform:perspective(1200px) rotateY(-24deg) translateX(-4%);transform-origin:0 50%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.scr.turn{animation:none}#app{transform:none}}
 </style>
 </head>
 <body>
@@ -259,7 +281,7 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
   <div class="shade"></div>
   <div class="shd"><button class="back" id="back" aria-label="Back to the map">‹</button></div>
   <div class="stt"><span class="caps" id="stK"></span><h2 id="stH"></h2><span class="hi" lang="hi" id="stHi"></span></div>
-  <div class="sbody" id="sbody"></div>
+  <div class="fbar" id="fbar"><i></i></div><div class="sbody" id="sbody"></div>
   <button class="btn p done-b" id="doneB">Collect your seal</button>
  </section>
 
@@ -287,6 +309,7 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
  <div id="det" role="dialog" aria-modal="true" aria-label="Wedding details"><div class="dp"><div class="grab"></div><button class="x" id="detX" aria-label="Close details">×</button><div id="detC"></div></div></div>
  <div id="stamp" aria-hidden="true"><div class="ws" id="ws"></div><p id="stampP">Seal collected</p></div>
  <canvas id="fx" aria-hidden="true"></canvas>
+ <div id="paper" aria-hidden="true"></div>
  <button class="fab" id="mus" aria-label="Play music" aria-pressed="false">♪</button>
  <button class="fab" id="detB" aria-label="Wedding details" data-t="details">Details</button>
 </div>
@@ -386,7 +409,7 @@ if(SONG){let au=null,fade=0;
 
 
 // ================= screens =================
-function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));const im=$('#'+id+' .bg');$('#blur').style.backgroundImage=im?`url("${im.getAttribute('src')}")`:'none'}
+function show(id){$$('.scr').forEach(s=>{const on=s.id===id;if(on&&!s.classList.contains('on')){s.classList.remove('turn');void s.offsetWidth;s.classList.add('turn');pageTurn()}s.classList.toggle('on',on)});const im=$('#'+id+' .bg');$('#blur').style.backgroundImage=im?`url("${im.getAttribute('src')}")`:'none'}
 const SEAL=`<svg viewBox="0 0 200 200"><defs><radialGradient id="wx" cx=".4" cy=".35"><stop offset="0" stop-color="#b8434e"/><stop offset=".7" stop-color="#7a1f2b"/><stop offset="1" stop-color="#5a121c"/></radialGradient></defs><path d="M100 8 C124 10 136 22 154 30 C172 40 190 58 190 84 C192 108 196 128 182 150 C168 172 146 188 120 192 C96 196 70 194 50 180 C28 166 10 142 10 114 C8 88 14 62 32 44 C50 24 74 6 100 8Z" fill="url(#wx)"/><circle cx="100" cy="100" r="64" fill="none" stroke="#f1dfb2" stroke-width="2" opacity=".75"/><circle cx="100" cy="100" r="56" fill="none" stroke="#f1dfb2" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/><path d="M78 56 L86 42 L94 52 L100 38 L106 52 L114 42 L122 56Z" fill="#f1dfb2"/><text x="100" y="124" text-anchor="middle" font-family="Cinzel,serif" font-weight="600" font-size="38" fill="#f6e7c1">${esc(ini)}</text></svg>`;
 $('#seal').innerHTML=SEAL;$('#ws').innerHTML=SEAL;$('#preI').textContent=ini;
 document.title=`${g} weds ${b} · Shaadi Ka Safar`;
@@ -398,105 +421,104 @@ $('#gFam').textContent=`The ${C.groom.name.split(' ').slice(-1)[0]} family`;$('#
 let opened=false;
 function openKk(){if(opened)return;opened=true;$('#kk').classList.add('open');paper();fanfare();setTimeout(()=>{const r=$('#kk').getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height*.35,60,true)},900)}
 $('#seal').onclick=e=>{e.stopPropagation();openKk()};$('#kk').onclick=()=>openKk();
-$('#begin').onclick=e=>{e.stopPropagation();whoosh(true);startMusic();show('sideS');document.documentElement.classList.add('go')};
+$('#begin').onclick=e=>{e.stopPropagation();askTilt();whoosh(true);startMusic();show('sideS');document.documentElement.classList.add('go')};
 
+
+// invitation in hand: tilt with phone / mouse, gentle sway otherwise
+let tx=0,ty=0,lastIn=0,base=null;const AP=document.documentElement;AP.classList.add('hand');
+function setT(rx,ry){tx+=(rx-tx)*.12;ty+=(ry-ty)*.12;AP.style.setProperty('--rx',tx.toFixed(2)+'deg');AP.style.setProperty('--ry',ty.toFixed(2)+'deg');AP.style.setProperty('--sx',(50-ty*14).toFixed(1)+'%')}
+function onOri(e){if(e.beta==null)return;if(!base)base=e.beta;lastIn=performance.now();const cl=v=>Math.max(-4,Math.min(4,v));tgt=[cl(-(e.beta-base)*.25),cl(e.gamma*.25)]}
+let tgt=[0,0];function askTilt(){try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',onOri)}).catch(()=>{})}catch(e){}}
+if(!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'))addEventListener('deviceorientation',onOri);
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;lastIn=performance.now();tgt=[-(e.clientY/innerHeight-.5)*5,(e.clientX/innerWidth-.5)*6]});
+if(!RM)(function tl(t){requestAnimationFrame(tl);const idle=performance.now()-lastIn>2500;const rx=idle?Math.sin(t/1900)*1.1:tgt[0],ry=idle?Math.sin(t/2600)*1.6:tgt[1];setT(rx,ry)})(0);
 // 2 choose side
 function chooseSide(s){side=s;document.documentElement.classList.remove('groom','bride');document.documentElement.classList.add(s);bell(s==='groom'?660:880,.06);
  const sc=$('#sideS'),bg=sc.querySelector('.bg');bg.style.transformOrigin=s==='groom'?'27% 52%':'73% 52%';sc.classList.add('leave');whoosh(true);
- setTimeout(()=>{show('mapS');renderMap();sc.classList.remove('leave');bg.style.transformOrigin=''},1300)}
+ setTimeout(()=>{show('mapS');renderMap();sc.classList.remove('leave');bg.style.transformOrigin='';autoNext()},1300)}
 $$('.door').forEach(d=>{d.onclick=()=>chooseSide(d.dataset.side);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseSide(d.dataset.side)}}});
 
 // 3 royal map
-const ST=[{k:'mulaqat',t:['Pehli Mulaqat','पहली मुलाक़ात'],bg:'bg03',line:'Walk the couple to each other through their memories.'},
- {k:'rishta',t:['Rishta Pakka','रिश्ता पक्का'],bg:'bg04',line:'Open the ring box and reveal the date sealed in gold.',ev:'wedding'},
- {k:'haldi',t:['Haldi','हल्दी'],bg:'bg05',line:'Rub haldi for the golden glow.',ev:'haldi'},
- {k:'mehendi',t:['Mehendi','मेहंदी'],bg:'bg06',line:'Find the name hidden in her mehendi.',ev:'mehendi'},
- {k:'sangeet',t:['Sangeet','संगीत'],bg:'bg07',line:'Play the dhol and get the couple dancing.',ev:'sangeet'},
- {k:'baraat',t:['The Baraat','बारात'],bg:'bg08',line:'',ev:'baraat'},
- {k:'pheras',t:['Saat Phere','सात फेरे'],bg:'bg09',line:'Circle the sacred fire seven times, one vow each.',ev:'pheras'}];
-const PTS=[[22,66],[60,61],[80,51],[38,45],[16,36],[58,31],[84,24]],FIN=[40,19];
+const ST=[{k:'mulaqat',t:['Pehli Mulaqat','पहली मुलाक़ात'],bg:'bg03',line:'Watch the couple walk to each other through their memories.'},
+ {k:'rishta',t:['Rishta Pakka','रिश्ता पक्का'],bg:'bg04',line:'The ring box opens and the date is sealed in gold.',ev:'wedding'},
+ {k:'utsav',t:['Shaadi ke Rang','शादी के रंग'],bg:'bg05',line:'Haldi, mehendi, sangeet and the baraat, in one celebration.'},
+ {k:'pheras',t:['Saat Phere','सात फेरे'],bg:'bg09',line:'Seven pheras around the sacred fire, one vow each.',ev:'pheras'}];
+const N=ST.length;
+const PTS=[[24,66],[72,56],[28,42],[70,30]],FIN=[42,18];
 function pathD(pts){let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[p0,p1]=[pts[i-1],pts[i]],mx=(p0[0]+p1[0])/2;d+=` C${mx} ${p0[1]} ${mx} ${p1[1]} ${p1[0]} ${p1[1]}`}return d}
 function nextIdx(){for(let i=0;i<ST.length;i++)if(!seals.has(ST[i].k))return i;return ST.length}
 let sel=null;
 function renderMap(){const ni=nextIdx(),all=[...PTS,FIN];
- $('#pathSvg').innerHTML=`<path d="${pathD(all)}" fill="none" stroke="#fff3cf" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".95"/>${ni>0?`<path d="${pathD(all.slice(0,Math.min(ni,7)+1))}" fill="none" stroke="#e8b63a" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`:''}`;
+ $('#pathSvg').innerHTML=`<path d="${pathD(all)}" fill="none" stroke="#fff3cf" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".95"/>${ni>0?`<path d="${pathD(all.slice(0,Math.min(ni,N)+1))}" fill="none" stroke="#e8b63a" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`:''}`;
  $('#pins').innerHTML=ST.map((s,i)=>{const st=seals.has(s.k)?'done':i===ni?'cur':'lock';return`<button class="pin ${st}" style="left:${PTS[i][0]}%;top:${PTS[i][1]}%" data-i="${i}" aria-label="Station ${i+1}: ${esc(s.t[0])}${st==='done'?', completed':''}">${i+1}</button><span class="plbl" style="left:${PTS[i][0]}%;top:${PTS[i][1]}%">${esc(s.t[0])}</span>`}).join('')+
-  `<button class="pin fin" style="left:${FIN[0]}%;top:${FIN[1]}%" data-i="7" aria-label="Finale: light a lantern and RSVP">✦</button><span class="plbl" style="left:${FIN[0]}%;top:${FIN[1]}%">${ni>=7?'Light a lantern':'RSVP lantern'}</span>`+
-  `<svg class="token" id="token" viewBox="0 0 30 36" style="left:${(PTS[Math.min(ni,6)]||FIN)[0]}%;top:${(PTS[Math.min(ni,6)]||FIN)[1]}%"><path d="M3 26 Q15 36 27 26 Q24 22 15 24 Q6 22 3 26Z" fill="#b8742c"/><path class="fl" d="M15 6 C20 13 21 19 15 24 C9 19 10 13 15 6Z" fill="#ffc247"/></svg>`;
+  `<button class="pin fin" style="left:${FIN[0]}%;top:${FIN[1]}%" data-i="${N}" aria-label="Finale: light a lantern and RSVP">✦</button><span class="plbl" style="left:${FIN[0]}%;top:${FIN[1]}%">${ni>=N?'Light a lantern':'RSVP lantern'}</span>`+
+  `<svg class="token" id="token" viewBox="0 0 30 36" style="left:${(PTS[Math.min(ni,N-1)]||FIN)[0]}%;top:${(PTS[Math.min(ni,N-1)]||FIN)[1]}%"><path d="M3 26 Q15 36 27 26 Q24 22 15 24 Q6 22 3 26Z" fill="#b8742c"/><path class="fl" d="M15 6 C20 13 21 19 15 24 C9 19 10 13 15 6Z" fill="#ffc247"/></svg>`;
  $('#seals').innerHTML=ST.map(s=>`<i class="${seals.has(s.k)?'on':''}"></i>`).join('');
  $('#mWho').textContent=`${side==='bride'?'Ladkiwale':'Ladkewale'}${guest?' · '+guest:''}`;
- $$('#pins .pin').forEach(p=>p.onclick=()=>{const i=+p.dataset.i;if(i===7){sheetFor(7);return}sheetFor(i)});
- sheetFor(sel==null?Math.min(ni,7):sel)}
+ $$('#pins .pin').forEach(p=>p.onclick=()=>{stopAuto();const i=+p.dataset.i;if(i===N){sheetFor(N);return}sheetFor(i)});
+ sheetFor(sel==null?Math.min(ni,N):sel)}
 function evLine(s){if(s.ev==='wedding')return`${cap(C.wedding.day)}, ${C.wedding.num} ${C.wedding.month} · ${C.wedding.time}`;const e=s.ev&&evOf(s.ev);return e?`${e.day||''}${e.time?' · '+e.time:''}`:''}
 function stLine(s){if(s.k==='baraat')return side==='bride'?'Welcome the baraat with an aarti for the groom.':'Beat the dhol and dance the baraat to the palace.';if(s.k==='haldi')return`Rub haldi on ${side==='bride'?b:g} for the golden glow.`;return s.line}
-function sheetFor(i){sel=i;const sh=$('#sheet');if(i===7){sh.innerHTML=`<span class="caps">Finale · ${esc(C.rsvpBy)}</span><h3>Light a lantern<span class="hi" lang="hi">आशीर्वाद</span></h3><p>Write your blessing and send your RSVP to the ${esc(fam().sur)} family.</p><div class="row"><button class="btn p" id="go">Open finale</button><button class="btn" id="d2">Details</button></div>`}
- else{const s=ST[i],done=seals.has(s.k),locked=i>nextIdx();sh.innerHTML=`<span class="caps">Station ${i+1} of 7${evLine(s)?' · '+esc(evLine(s)):''}</span><h3>${esc(s.t[0])}<span class="hi" lang="hi">${s.t[1]}</span></h3><p>${esc(stLine(s))}</p><div class="row"><button class="btn p" id="go">${done?'Visit again':locked?'Jump ahead':'Enter station'}</button><button class="btn" id="d2">Details</button></div>`}
- $('#go').onclick=()=>i===7?openFinale():enterStation(i);$('#d2').onclick=openDet;chime()}
-function flyTo(i,cb){const p=i===7?FIN:PTS[i],w=$('#world');w.style.transformOrigin=`${p[0]}% ${p[1]}%`;w.style.transform='scale(3.2)';w.classList.add('fly');whoosh(true);setTimeout(()=>{cb();w.style.transform='';w.classList.remove('fly')},1100)}
+let autoT=0,collectT=0;function stopAuto(){clearTimeout(autoT);clearTimeout(collectT);$$('.autofill').forEach(e=>e.classList.remove('autofill'))}
+function sheetFor(i){sel=i;const sh=$('#sheet');if(i===N){sh.innerHTML=`<span class="caps">Finale · ${esc(C.rsvpBy)}</span><h3>Light a lantern<span class="hi" lang="hi">आशीर्वाद</span></h3><p>Write your blessing and send your RSVP to the ${esc(fam().sur)} family.</p><div class="row"><button class="btn p" id="go">Open finale</button><button class="btn" id="d2">Details</button></div>`}
+ else{const s=ST[i],done=seals.has(s.k),locked=i>nextIdx();sh.innerHTML=`<span class="caps">Station ${i+1} of ${N}${evLine(s)?' · '+esc(evLine(s)):''}</span><h3>${esc(s.t[0])}<span class="hi" lang="hi">${s.t[1]}</span></h3><p>${esc(stLine(s))}</p><div class="row"><button class="btn p" id="go">${done?'Visit again':locked?'Jump ahead':'Enter station'}</button><button class="btn" id="d2">Details</button></div>`}
+ $('#go').onclick=()=>{stopAuto();i===N?openFinale():enterStation(i)};$('#d2').onclick=()=>{stopAuto();openDet()};chime()}
+function autoNext(){stopAuto();const ni=nextIdx();if(sel!==Math.min(ni,N))return;const go=$('#go');if(!go)return;go.textContent=ni>=N?'Opening finale':'Next stop';go.classList.add('autofill');autoT=setTimeout(()=>{if(!$('#mapS').classList.contains('on'))return;go.classList.remove('autofill');ni>=N?openFinale():enterStation(ni)},1500)}
+function flyTo(i,cb){const p=i===N?FIN:PTS[i],w=$('#world');w.style.transformOrigin=`${p[0]}% ${p[1]}%`;w.style.transform='scale(3.2)';w.classList.add('fly');whoosh(true);setTimeout(()=>{cb();w.style.transform='';w.classList.remove('fly')},1100)}
 
 // 4 stations
 let cur=-1;const sb=$('#sbody');
-function enterStation(i){flyTo(i,()=>{cur=i;const s=ST[i];$('#stBg').src=`../cards/safar/${s.bg}.jpg`;$('#stBg').alt='';$('#stK').textContent=`Station ${i+1} of 7${evLine(s)?' · '+evLine(s):''}`;$('#stH').textContent=s.k==='baraat'&&side==='bride'?'Baraat Swagat':s.t[0];$('#stHi').textContent=s.k==='baraat'&&side==='bride'?'बारात स्वागत':s.t[1];
- $('#doneB').classList.remove('on');sb.innerHTML='';show('stS');BUILD[s.k]();prepAll(sb);if(ST[i].ev&&ST[i].ev!=='wedding')setTimeout(()=>evSound(ST[i].ev),700)})}
-function ready(txt){const d=$('#doneB');d.textContent=txt||'Collect your seal';d.classList.add('on');bell(990,.05)}
-$('#doneB').onclick=()=>{const s=ST[cur];seals.add(s.k);saveSeals();stamp(`${s.t[0]} complete`,()=>{show('mapS');sel=null;renderMap();const t=$('#token');if(t){const ni=nextIdx(),p=ni>=7?FIN:PTS[ni];requestAnimationFrame(()=>{t.style.left=p[0]+'%';t.style.top=p[1]+'%'})}})};
-$('#back').onclick=()=>{show('mapS');renderMap()};
+function enterStation(i){flyTo(i,()=>{cur=i;const s=ST[i];$('#stBg').src=`../cards/safar/${s.bg}.jpg`;$('#stBg').alt='';$('#stK').textContent=`Station ${i+1} of ${N}${evLine(s)?' · '+evLine(s):''}`;$('#stH').textContent=s.k==='baraat'&&side==='bride'?'Baraat Swagat':s.t[0];$('#stHi').textContent=s.k==='baraat'&&side==='bride'?'बारात स्वागत':s.t[1];
+ stopAuto();$('#doneB').classList.remove('on');sb.innerHTML='';film(0);show('stS');BUILD[s.k]();prepAll(sb);if(ST[i].ev&&ST[i].ev!=='wedding')setTimeout(()=>evSound(ST[i].ev),700)})}
+function film(d){const f=$('#fbar i');f.style.transition='none';f.style.width='0';void f.offsetWidth;if(d){f.style.transition=`width ${d}ms linear`;f.style.width='100%'}}
+function ready(txt,wait){const d=$('#doneB');d.textContent=txt||'Collect your seal';d.classList.add('on','autofill');bell(990,.05);film(0);$('#fbar i').style.width='100%';clearTimeout(collectT);collectT=setTimeout(()=>{if($('#stS').classList.contains('on')&&d.classList.contains('on'))d.click()},wait||1800)}
+$('#doneB').onclick=()=>{const d=$('#doneB');if(!d.classList.contains('on'))return;stopAuto();d.classList.remove('on');const s=ST[cur];seals.add(s.k);saveSeals();stamp(`${s.t[0]} complete`,()=>{show('mapS');sel=null;renderMap();const t=$('#token');if(t){const ni=nextIdx(),p=ni>=N?FIN:PTS[ni];requestAnimationFrame(()=>{t.style.left=p[0]+'%';t.style.top=p[1]+'%'})}autoNext()})};
+$('#back').onclick=()=>{stopAuto();show('mapS');renderMap()};
 function stamp(txt,cb){$('#stampP').textContent=txt;const s=$('#stamp');s.classList.remove('on');void s.offsetWidth;s.classList.add('on');setTimeout(()=>{dhol(AC?AC.currentTime:0,true);const r=$('#ws').getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height/2,40,false)},330);setTimeout(()=>{s.classList.remove('on');cb()},1700)}
 function pos(c,e){const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 function fit(c){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return x}
 const BUILD={
  mulaqat(){const M=C.memories.slice(0,3);
   sb.innerHTML=`<svg class="string" viewBox="0 0 410 50" preserveAspectRatio="none"><path d="M0 8 Q205 46 410 8" fill="none" stroke="#f1dfb2" stroke-width="1.5"/></svg>${M.map((m,i)=>`<div class="pol" style="left:${4+i*32.5}%;top:${31.5+(i===1?2:0)}%;animation-delay:-${i*1.3}s" data-i="${i}"><span class="clip"></span><div class="ph" style="background-image:url('${esc(m.img)}')"></div><p>${esc(m.cap)}</p></div>`).join('')}
-  <div class="msg glass" id="mMsg" style="top:50%">Drag the heart and walk ${esc(g)} and ${esc(b)} to each other.</div>
+  <div class="msg glass" id="mMsg" style="top:50%">${esc(g)} and ${esc(b)}, walking toward each other…</div>
   <img class="chr trim" id="cB" src="../cards/safar/bride.jpg" alt="${esc(b)}" style="left:2%"><img class="chr trim" id="cG" src="../cards/safar/groom.jpg" alt="${esc(g)}" style="right:2%">
-  <input class="slide" id="walk" type="range" min="0" max="100" value="0" aria-label="Walk the couple together"><p class="shint caps">Drag the heart to walk them together</p>`;
-  const sl=$('#walk'),seen=new Set();let tm=0;
+  <input class="slide" id="walk" type="range" min="0" max="100" value="0" aria-label="Walk the couple together"><p class="shint caps">Drag the heart to walk faster</p>`;
+  const sl=$('#walk'),seen=new Set();let tm=0,man=false;
   sl.oninput=()=>{const p=+sl.value;sl.style.setProperty('--p',p+'%');$('#cB').style.left=(2+p*.3)+'%';$('#cG').style.right=(2+p*.3)+'%';[$('#cB'),$('#cG')].forEach(c=>c.classList.add('walk'));clearTimeout(tm);tm=setTimeout(()=>[$('#cB'),$('#cG')].forEach(c=>c&&c.classList.remove('walk')),300);
-   [25,55,85].forEach((th,i)=>{if(p>=th&&!seen.has(i)&&M[i]){seen.add(i);$$('.pol')[i].classList.add('seen');$('#mMsg').innerHTML=M[i].story;chime()}});
+   [20,48,76].forEach((th,i)=>{if(p>=th&&!seen.has(i)&&M[i]){seen.add(i);$$('.pol')[i].classList.add('seen');$('#mMsg').innerHTML=M[i].story;chime()}});
    if(p>=99&&!sl.dataset.done){sl.dataset.done=1;$('#mMsg').innerHTML=`<b>${esc(g)} &amp; ${esc(b)}</b>, together at last.`;const r=$('#cB').getBoundingClientRect();shower(r.right,r.top+r.height*.3,70,true,null);bell(660,.07);ready()}};
+  sl.addEventListener('pointerdown',()=>man=true);
+  const D=7000,t0=performance.now();film(D);(function step(){if(!document.body.contains(sl)||sl.dataset.done)return;if(!man){const v=Math.min(100,(performance.now()-t0)/D*100);if(v>+sl.value){sl.value=v;sl.oninput()}}requestAnimationFrame(step)})();
   $$('.pol').forEach(p=>p.onclick=()=>{const m=M[+p.dataset.i];if(m)$('#mMsg').innerHTML=m.story})},
- rishta(){sb.innerHTML=`<div class="msg glass" style="top:30%">Tap the ring box.</div><div class="rbox" id="rbox" role="button" tabindex="0" aria-label="Open the ring box"><div class="rbase"></div><svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="40" r="18" fill="none" stroke="#e9c77a" stroke-width="5"/><path d="M22 18 L32 8 L42 18 L32 26Z" fill="#f4fbff" stroke="#bfe6ff"/></svg><div class="rlid"></div></div>
+ rishta(){sb.innerHTML=`<div class="msg glass" style="top:30%">The ring box is opening…</div><div class="rbox" id="rbox" role="button" tabindex="0" aria-label="Open the ring box"><div class="rbase"></div><svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="40" r="18" fill="none" stroke="#e9c77a" stroke-width="5"/><path d="M22 18 L32 8 L42 18 L32 26Z" fill="#f4fbff" stroke="#bfe6ff"/></svg><div class="rlid"></div></div>
   <div class="sdc" id="sdc"><span class="dw">${esc(C.wedding.day)}</span><span class="dn gold">${esc(C.wedding.num)}</span><span class="dm">${esc(C.wedding.month.toUpperCase())}</span><span class="dt2">${esc(C.wedding.time)}</span><canvas id="gc" aria-label="Scratch the gold leaf to reveal the date"></canvas></div>
   <div style="position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 130px);text-align:center;display:none" id="calW"><button class="btn w" id="calB">Add to calendar</button></div>`;
-  const rb=$('#rbox'),msg=sb.querySelector('.msg');const open=()=>{if(rb.classList.contains('open'))return;rb.classList.add('open');bell(1320,.05);const r=rb.getBoundingClientRect();setTimeout(()=>shower(r.left+r.width/2,r.top,40,true,'#fff3c4'),700);
-   setTimeout(()=>{rb.style.transition='opacity .6s';rb.style.opacity=0;$('#sdc').classList.add('on');msg.textContent='Scratch the gold leaf to reveal the day.';paintGold()},1900)};rb.onclick=open;rb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+  film(6000);const rb=$('#rbox'),msg=sb.querySelector('.msg');const open=()=>{if(rb.classList.contains('open'))return;rb.classList.add('open');bell(1320,.05);const r=rb.getBoundingClientRect();setTimeout(()=>shower(r.left+r.width/2,r.top,40,true,'#fff3c4'),700);
+   setTimeout(()=>{rb.style.transition='opacity .6s';rb.style.opacity=0;$('#sdc').classList.add('on');msg.textContent='The gold leaf is lifting… scratch to help it.';paintGold();setTimeout(()=>{if(!done)melt()},2600)},1900)};rb.onclick=open;rb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};setTimeout(()=>{if(sb.contains(rb))open()},900);
   const gc=$('#gc');let gl=null,done=false;
   function paintGold(){const x=fit(gc),r=gc.getBoundingClientRect(),gr=x.createLinearGradient(0,0,r.width,r.height);gr.addColorStop(0,'#c99a45');gr.addColorStop(.3,'#f3dfa6');gr.addColorStop(.5,'#b8893e');gr.addColorStop(.72,'#efd79a');gr.addColorStop(1,'#a67a32');x.fillStyle=gr;x.fillRect(0,0,r.width,r.height);for(let i=0;i<700;i++){x.fillStyle=`rgba(${Math.random()<.5?'255,245,210':'120,80,30'},${Math.random()*.12})`;x.fillRect(Math.random()*r.width,Math.random()*r.height,2,2)}x.fillStyle='rgba(90,55,15,.75)';x.font='600 12px Cinzel, serif';x.textAlign='center';x.fillText('SCRATCH THE GOLD LEAF',r.width/2,r.height/2+4)}
+  function melt(){const x=gc.getContext('2d');let k=0;(function m(){if(done)return;x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-out';for(let i=0;i<14;i++){x.beginPath();x.arc(Math.random()*gc.width,Math.random()*gc.height,10+k*1.6,0,7);x.fill()}x.restore();if(++k<26)requestAnimationFrame(m);else rev()})()}
   const sc=p=>{const x=gc.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);const d=Math.min(2,devicePixelRatio||1);x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=40*d;x.beginPath();x.moveTo((gl||p).x*d,(gl||p).y*d);x.lineTo(p.x*d,p.y*d);x.stroke();x.restore();gl=p};
   const clr=()=>{const d=gc.getContext('2d').getImageData(0,0,gc.width,gc.height).data;let c=0,n=0;for(let i=3;i<d.length;i+=160){n++;if(d[i]<20)c++}return c/n};
-  const rev=()=>{if(done)return;done=true;gc.classList.add('gone');bell(880,.07);const r=$('#sdc').getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height*.4,70,true);msg.innerHTML=`<b>${esc(cap(C.wedding.day))}, ${esc(C.wedding.num)} ${esc(C.wedding.month)}</b> · save the date`;$('#calW').style.display='block';ready()};
+  const rev=()=>{if(done||!sb.contains(gc))return;done=true;gc.classList.add('gone');bell(880,.07);const r=$('#sdc').getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height*.4,70,true);msg.innerHTML=`<b>${esc(cap(C.wedding.day))}, ${esc(C.wedding.num)} ${esc(C.wedding.month)}</b> · save the date`;$('#calW').style.display='block';ready('Collect your seal',3200)};
   gc.addEventListener('pointerdown',e=>{e.preventDefault();gc.setPointerCapture(e.pointerId);gl=null;sc(pos(gc,e))});gc.addEventListener('pointermove',e=>{if(!gc.hasPointerCapture(e.pointerId))return;sc(pos(gc,e));if(Math.random()<.15&&clr()>.5)rev()});gc.addEventListener('pointerup',()=>{gl=null;if(clr()>.4)rev()});
-  $('#calB').onclick=()=>ics([{k:'wedding',name:`${g} & ${b} · The Wedding`,date:C.wedding.iso.slice(0,10),start:C.wedding.iso.slice(11,16),end:'',place:C.venue.name+', '+C.venue.addr}])},
- haldi(){const who=side==='bride'?b:g;sb.innerHTML=`<div class="gframe"><div class="in"><img src="../cards/ev/haldi.jpg" alt="The bride and groom at the haldi"><canvas id="hc" aria-label="Rub haldi"></canvas></div></div><div class="bar" style="top:calc(27% + min(82vw,394px)*1.03 + 26px)"><i id="hbar"></i></div><div class="msg glass" style="bottom:calc(env(safe-area-inset-bottom) + 130px)">Rub haldi on <b>${esc(who)}</b> with your finger.</div>`;
-  const hc=$('#hc');let last=null,dist=0,done=false,x=null;
-  hc.addEventListener('pointerdown',e=>{hc.setPointerCapture(e.pointerId);if(!x)x=fit(hc);last=pos(hc,e)});
-  hc.addEventListener('pointermove',e=>{if(!last)return;const p=pos(hc,e),d=Math.hypot(p.x-last.x,p.y-last.y),n=Math.max(1,d/6);for(let i=0;i<n;i++){const q={x:last.x+(p.x-last.x)*i/n,y:last.y+(p.y-last.y)*i/n},gr=x.createRadialGradient(q.x,q.y,0,q.x,q.y,22);gr.addColorStop(0,'rgba(255,190,20,.2)');gr.addColorStop(1,'rgba(255,190,20,0)');x.fillStyle=gr;x.beginPath();x.arc(q.x,q.y,22,0,7);x.fill()}
-   dist+=d;last=p;$('#hbar').style.width=Math.min(100,dist/22)+'%';if(Math.random()<.04)shower(e.clientX,e.clientY,3,false,'#f5c518');if(!done&&dist>2200){done=true;evSound('haldi');const r=hc.getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height*.3,60,true);sb.querySelector('.msg').innerHTML=`<b>Shagun complete!</b> ${esc(who)} is glowing.`;ready()}});
-  ['pointerup','pointercancel'].forEach(v=>hc.addEventListener(v,()=>last=null))},
- mehendi(){const L0=(g[0]||'A').toUpperCase();sb.innerHTML=`<div class="gframe"><div class="in" style="background:#fbf1e2"><canvas id="mc" aria-label="Find the hidden name in the mehendi"></canvas></div></div><div class="msg glass" id="mMsg2" style="bottom:calc(env(safe-area-inset-bottom) + 130px)">Somewhere in her mehendi is the letter <b>${esc(L0)}</b>, for ${esc(g)}. Find it and tap it.</div>`;
-  const mc=$('#mc');let x,hid,found=false,R;setTimeout(()=>{x=fit(mc);R=mc.getBoundingClientRect();draw()},60);
-  function draw(){const w=R.width,h=R.height,s=w/300,cxp=w/2;x.clearRect(0,0,w,h);const p=new Path2D();
-   p.moveTo(cxp-70*s,h*.97);p.bezierCurveTo(cxp-80*s,h*.75,cxp-96*s,h*.62,cxp-118*s,h*.5);p.bezierCurveTo(cxp-134*s,h*.42,cxp-118*s,h*.36,cxp-104*s,h*.42);p.lineTo(cxp-78*s,h*.5);p.lineTo(cxp-80*s,h*.2);p.bezierCurveTo(cxp-80*s,h*.15,cxp-56*s,h*.15,cxp-56*s,h*.2);p.lineTo(cxp-54*s,h*.4);p.lineTo(cxp-46*s,h*.12);p.bezierCurveTo(cxp-46*s,h*.06,cxp-20*s,h*.06,cxp-20*s,h*.12);p.lineTo(cxp-18*s,h*.39);p.lineTo(cxp-10*s,h*.09);p.bezierCurveTo(cxp-10*s,h*.03,cxp+18*s,h*.03,cxp+18*s,h*.09);p.lineTo(cxp+20*s,h*.4);p.lineTo(cxp+28*s,h*.15);p.bezierCurveTo(cxp+28*s,h*.1,cxp+54*s,h*.1,cxp+54*s,h*.15);p.lineTo(cxp+58*s,h*.5);p.bezierCurveTo(cxp+66*s,h*.66,cxp+70*s,h*.8,cxp+66*s,h*.97);
-   x.fillStyle='#f0cfb2';x.strokeStyle='#d6a183';x.lineWidth=1.5;x.fill(p);x.stroke(p);x.save();x.clip(p);x.strokeStyle='#8a3c12';x.fillStyle='#8a3c12';x.lineWidth=1.3;
-   const c0={x:cxp-6*s,y:h*.66};for(let ring=1;ring<=5;ring++){const Rr=ring*12*s,n=8+ring*4;for(let i=0;i<n;i++){const a=i/n*6.283;x.beginPath();if(ring%2)x.arc(c0.x+Math.cos(a)*Rr,c0.y+Math.sin(a)*Rr,2.4*s+ring*.4,0,7);else x.ellipse(c0.x+Math.cos(a)*Rr,c0.y+Math.sin(a)*Rr,4.6*s,2*s,a,0,7);x.stroke()}}
-   for(let i=0;i<220;i++){const px=cxp-110*s+Math.random()*190*s,py=h*.06+Math.random()*h*.92;x.beginPath();if(i%3)x.arc(px,py,1.2,0,7),x.fill();else{x.arc(px,py,4*s,0,Math.PI);x.stroke()}}
-   [-68,-33,4,41].forEach((fx,j)=>{for(let k=0;k<6;k++){x.beginPath();x.arc(cxp+fx*s,h*(.15+k*.04)-(j===1||j===2?h*.04:0),3*s,0,7);x.stroke()}});
-   hid={x:cxp+(Math.random()<.5?-40:30)*s,y:h*(.42+Math.random()*.06)};x.font=`italic 600 ${14*s}px Cormorant Garamond, Georgia, serif`;x.fillStyle='#7a3410';x.textAlign='center';x.fillText(L0,hid.x,hid.y);x.restore()}
-  mc.addEventListener('pointerdown',e=>{if(found||!hid)return;const p=pos(mc,e),d=Math.hypot(p.x-hid.x,p.y-hid.y+5);if(d<28){found=true;x.strokeStyle='#e8b63a';x.lineWidth=3;x.beginPath();x.arc(hid.x,hid.y-5,20,0,7);x.stroke();evSound('mehendi');shower(e.clientX,e.clientY,40,true);$('#mMsg2').innerHTML=`Found it! <b>${esc(g)}</b> is hidden in her hands, and in her heart.`;ready()}else{pl(AC?AC.currentTime:0,300,.03);$('#mMsg2').innerHTML=`Not there. Look closely, the <b>${esc(L0)}</b> is near the middle of her palm.`}});
-  setTimeout(()=>{if(!found&&hid&&x){x.strokeStyle='rgba(232,182,58,.7)';x.setLineDash([3,4]);x.beginPath();x.arc(hid.x,hid.y-5,34,0,7);x.stroke();x.setLineDash([])}},12000)},
- sangeet(){sb.innerHTML=`<img class="dance trim" id="dc" src="../cards/safar/couple.jpg" alt="The couple dancing"><div class="judge" id="jg"></div><div class="beat" id="bt"></div><button class="dhol" id="dh" aria-label="Play the dhol">DHOL</button><div class="bar" style="bottom:calc(env(safe-area-inset-bottom) + 100px)"><i id="sbar"></i></div><p class="shint caps">Tap the dhol when the gold ring meets it</p>`;
-  let hits=0,t0=performance.now(),per=900,done=false,combo=0,raf;const bt=$('#bt'),dc=$('#dc');
-  (function loop(){raf=requestAnimationFrame(loop);if(!document.body.contains(bt)){cancelAnimationFrame(raf);return}const ph=((performance.now()-t0)%per)/per,s=2.4-1.4*ph;bt.style.transform=`scale(${s})`;bt.style.opacity=.2+.8*ph;const amp=4+combo*2.2;dc.style.transform=`translateX(-50%) rotate(${Math.sin(performance.now()/180)*amp*.4}deg) translateY(${-Math.abs(Math.sin(performance.now()/180))*amp}px)`})();
-  $('#dh').onclick=()=>{const ph=((performance.now()-t0)%per)/per,off=Math.min(ph,1-ph);ctx();dhol(AC.currentTime,true);const jg=$('#jg');let w;if(off<.12){w='Perfect!';combo++;hits++}else if(off<.24){w='Good';combo++;hits+=.6}else{w='Off beat';combo=0}jg.textContent=w;jg.style.opacity=1;setTimeout(()=>jg.style.opacity=0,350);
-   $('#sbar').style.width=Math.min(100,hits/8*100)+'%';if(off<.24){const r=$('#dh').getBoundingClientRect();shower(r.left+r.width/2,r.top,6,true)}if(!done&&hits>=8){done=true;evSound('sangeet');const r=dc.getBoundingClientRect();shower(r.left+r.width/2,r.top,80,true);ready()}}},
- baraat(){if(side!=='bride'){sb.innerHTML=`<div class="road" id="road"><img id="bimg" src="../cards/ev/baraat.jpg" alt="The groom's baraat" style="left:-60%"></div><button class="dhol" id="dh" aria-label="Beat the dhol">DHOL</button><div class="bar" style="bottom:calc(env(safe-area-inset-bottom) + 100px)"><i id="bbar"></i></div><p class="shint caps">Beat the dhol to march the baraat to the gate</p>`;
-   let p=0,done=false;$('#dh').onclick=()=>{ctx();dhol(AC.currentTime,true);dhol(AC.currentTime+.14,false);p=Math.min(100,p+7);$('#bimg').style.left=(-60+p*.95)+'%';$('#bbar').style.width=p+'%';const r=$('#app').getBoundingClientRect();burst(r.left+W*(.2+Math.random()*.6),r.top+H*(.18+Math.random()*.2));if(!done&&p>=100){done=true;evSound('baraat');shower(r.left+W/2,r.top+H*.5,90,true);ready()}}}
-  else{sb.innerHTML=`<div class="circ" id="aw" aria-label="Circle your finger around the groom to do the aarti"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><g id="thali"><circle cx="0" cy="0" r="8" fill="#d9a441" stroke="#8a5c22"/><path d="M0 -10 C3 -6 3 -3 0 0 C-3 -3 -3 -6 0 -10Z" fill="#ffc247"/></g></svg><img class="trim" src="../cards/safar/groom.jpg" alt="${esc(g)}" style="position:absolute;left:50%;top:50%;height:62%;transform:translate(-50%,-50%)"></div><div class="vow glass" id="aMsg"><b>Aarti · आरती</b>Circle your finger around ${esc(g)} three times to welcome the baraat.</div>`;
-   circleGame($('#aw'),3,(n)=>{bell(880,.05);$('#aMsg').innerHTML=`<b>Aarti · round ${n} of 3</b>${n<3?'Keep circling with the thali.':'The baraat is welcomed!'}`;if(n===3){evSound('baraat');const r=$('#aw').getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height/2,90,true);ready()}},true)}},
+  $('#calB').onclick=()=>{clearTimeout(collectT);ics([{k:'wedding',name:`${g} & ${b} · The Wedding`,date:C.wedding.iso.slice(0,10),start:C.wedding.iso.slice(11,16),end:'',place:C.venue.name+', '+C.venue.addr}])}},
+ utsav(){const who=side==='bride'?b:g,SC=[
+   {k:'haldi',bg:'bg05',img:'../cards/ev/haldi.jpg',c:`Haldi for <b>${esc(who)}</b>, a golden glow of turmeric and blessings.`},
+   {k:'mehendi',bg:'bg06',img:'../cards/ev/mehendi.jpg',c:`Mehendi for ${esc(b)}, with <b>${esc(g)}</b>'s name hidden in her hands.`},
+   {k:'sangeet',bg:'bg07',img:'../cards/safar/couple.jpg',dance:1,c:`Sangeet night. The families dance and <b>${esc(g)} &amp; ${esc(b)}</b> take the floor.`},
+   {k:'baraat',bg:'bg08',img:'../cards/ev/baraat.jpg',c:side==='bride'?`The baraat arrives. Ladkiwale welcome <b>${esc(g)}</b> with an aarti.`:`The baraat dances to the palace gate with <b>${esc(g)}</b> on the ghodi.`}];
+  sb.innerHTML=`<div class="uscene" id="us"></div><div class="dots" id="udots">${SC.map(()=>'<i></i>').join('')}</div><p class="shint caps">Tap for the next celebration</p>`;
+  const D=2800,us0=$('#us');film(D*SC.length);let n=-1,t=0;
+  const go=()=>{clearTimeout(t);if(!sb.contains(us0))return;n++;if(n>=SC.length){sb.onclick=null;ready();return}const x=SC[n],e=evOf(x.k),nm=EVN[x.k]||[x.k,x.k];$('#stBg').src=`../cards/safar/${x.bg}.jpg`;$$('#udots i').forEach((d,i)=>d.classList.toggle('on',i<=n));
+   $('#us').innerHTML=`<div class="pf${x.dance?' dancing':''}"><img src="${x.img}" alt="${esc(nm[0])}"></div><div class="ucap glass"><span class="caps">${e?esc(e.day+' · '+e.time):''}</span><h3>${esc(nm[0])} <span class="hi" lang="hi">${esc(nm[1])}</span></h3><p>${x.c}</p>${DRESS[x.k]?`<small>Dress code · ${esc(DRESS[x.k])}</small>`:''}</div>`;
+   evSound(x.k);pageTurn();const r=$('#app').getBoundingClientRect();if(x.k==='baraat'){for(let i=0;i<4;i++)setTimeout(()=>burst(r.left+W*(.2+Math.random()*.6),r.top+H*(.15+Math.random()*.2)),i*350)}else shower(r.left+W/2,r.top+H*.35,30,true,x.k==='haldi'?'#f5c518':null);
+   t=setTimeout(go,D)};
+  sb.onclick=e=>{if(e.target.closest('button'))return;go()};go()},
  pheras(){const VH=['अन्न','बल','धन','सुख','परिवार','स्वास्थ्य','मित्रता'],VS=['For nourishment, and a home always full of food and love.','For strength of body, mind and spirit, side by side.','For prosperity, earned together with honesty.','For happiness, respect and harmony with both families.','For a loving family, and children who grow up in joy.','For health and togetherness through every season of life.','For lifelong friendship, loyalty and companionship.'];
-  sb.innerHTML=`<div class="circ" id="pw" aria-label="Circle your finger around the sacred fire"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/>${VH.map((_,i)=>{const a=-Math.PI/2+i/7*Math.PI*2;return`<circle class="dy" cx="${50+Math.cos(a)*44}" cy="${50+Math.sin(a)*44}" r="4"/>`}).join('')}<g id="thali"><circle cx="0" cy="0" r="5" fill="#fffbf2" stroke="#e8b63a" stroke-width="1.5"/></g></svg></div><div class="vow glass" id="pv"><b>Saptapadi · सप्तपदी</b>Trace a full circle around the fire for each phera.</div><div style="position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 150px);text-align:center"><button class="btn w" id="pbtn">Take a phera</button></div>`;
-  const step=n=>{$$('#pw .dy')[n-1].classList.add('lit');$('#pv').innerHTML=`<b>Phera ${n} · ${VH[n-1]}</b>${VS[n-1]}`;bell(n===7?660:880,.07);if(n===7){evSound('pheras');const r=$('#pw').getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height*.4,100,true);$('#pbtn').style.display='none';ready('Collect your seal')}};
-  const api=circleGame($('#pw'),7,step,false);$('#pbtn').onclick=()=>api.add()}
+  sb.innerHTML=`<div class="circ" id="pw" aria-label="Circle your finger around the sacred fire"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/>${VH.map((_,i)=>{const a=-Math.PI/2+i/7*Math.PI*2;return`<circle class="dy" cx="${50+Math.cos(a)*44}" cy="${50+Math.sin(a)*44}" r="4"/>`}).join('')}<g id="thali"><circle cx="0" cy="0" r="5" fill="#fffbf2" stroke="#e8b63a" stroke-width="1.5"/></g></svg></div><div class="vow glass" id="pv"><b>Saptapadi · सप्तपदी</b>The couple begins the seven pheras around the sacred fire.</div><p class="shint caps">Tap the fire to take a phera yourself</p>`;
+  let tk=0;const pw0=$('#pw');const step=n=>{if(!sb.contains(pw0))return;$$('#pw .dy')[n-1].classList.add('lit');$('#pv').innerHTML=`<b>Phera ${n} · ${VH[n-1]}</b>${VS[n-1]}`;bell(n===7?660:880,.07);clearTimeout(tk);if(n<7)tk=setTimeout(()=>api.add(),1100);else{evSound('pheras');const r=$('#pw').getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height*.4,100,true);ready('Collect your seal',2200)}};
+  const api=circleGame($('#pw'),7,step,false);film(1100*7);$('#pw').addEventListener('click',()=>api.add());tk=setTimeout(()=>api.add(),1200)}
 };
 function circleGame(el,need,onLap,thaliFollow){let acc=0,prev=null,laps=0;const th=el.querySelector('#thali'),svg=el.querySelector('svg');
  const place=a=>{th.setAttribute('transform',`translate(${50+Math.cos(a)*44} ${50+Math.sin(a)*44})`)};place(-Math.PI/2);
@@ -508,7 +530,7 @@ function circleGame(el,need,onLap,thaliFollow){let acc=0,prev=null,laps=0;const 
  return{add(){if(laps>=need)return;laps++;place(-Math.PI/2+laps/need*Math.PI*2);onLap(laps)}}}
 
 // 5 finale: lantern RSVP + shagun card
-function openFinale(){flyTo(7,()=>{show('finS');const fm=fam();$('#rTo').textContent=`Goes to the ${fm.sur} family on WhatsApp · ${C.rsvpBy}`;$('#rE').innerHTML=myEvents().map(e=>`<label><input type="checkbox" value="${esc((EVN[e.k]||[e.k])[0])}" checked>${esc((EVN[e.k]||[e.k])[0])}</label>`).join('');if(guest&&!$('#rN').value)$('#rN').value=guest})}
+function openFinale(){flyTo(N,()=>{show('finS');const fm=fam();$('#rTo').textContent=`Goes to the ${fm.sur} family on WhatsApp · ${C.rsvpBy}`;$('#rE').innerHTML=myEvents().map(e=>`<label><input type="checkbox" value="${esc((EVN[e.k]||[e.k])[0])}" checked>${esc((EVN[e.k]||[e.k])[0])}</label>`).join('');if(guest&&!$('#rN').value)$('#rN').value=guest})}
 $('#back2').onclick=()=>{show('mapS');renderMap()};
 let waUrl='';
 $('#rN').addEventListener('input',()=>$('#eN').textContent='');
@@ -525,8 +547,8 @@ function drawShagun(name){const c=$('#sc'),x=c.getContext('2d'),w=900,h=1200;x.f
  x.fillStyle='#7a1f2b';x.font='92px "Great Vibes", cursive';x.fillText(name.slice(0,26),w/2,330);x.fillStyle='#7d6352';x.font='600 24px Cinzel, serif';x.fillText('TO',w/2,400);
  const gr=x.createLinearGradient(200,0,700,0);gr.addColorStop(0,'#9a6b26');gr.addColorStop(.5,'#d9b25c');gr.addColorStop(1,'#9a6b26');x.fillStyle=gr;x.font='110px "Great Vibes", cursive';x.fillText(`${g} & ${b}`,w/2,530);
  x.fillStyle='#7a1f2b';x.font='600 28px Cinzel, serif';x.fillText(C.wedding.short,w/2,600);
- const done=ST.filter(s=>seals.has(s.k));x.fillStyle='#7d6352';x.font='italic 34px "Cormorant Garamond", serif';x.fillText(`${done.length} of 7 seals collected on the safar`,w/2,700);
- ST.forEach((s,i)=>{const px=w/2+(i-3)*100,py=800;x.beginPath();x.arc(px,py,38,0,7);if(seals.has(s.k)){const rg=x.createRadialGradient(px-10,py-12,4,px,py,40);rg.addColorStop(0,'#b8434e');rg.addColorStop(1,'#5a121c');x.fillStyle=rg;x.fill();x.fillStyle='#f6e7c1';x.font='600 26px Cinzel, serif';x.fillText(String(i+1),px,py+9)}else{x.strokeStyle='#d9bd84';x.setLineDash([4,6]);x.stroke();x.setLineDash([])}});
+ const done=ST.filter(s=>seals.has(s.k));x.fillStyle='#7d6352';x.font='italic 34px "Cormorant Garamond", serif';x.fillText(`${done.length} of ${N} seals collected on the safar`,w/2,700);
+ ST.forEach((s,i)=>{const px=w/2+(i-(N-1)/2)*130,py=800;x.beginPath();x.arc(px,py,38,0,7);if(seals.has(s.k)){const rg=x.createRadialGradient(px-10,py-12,4,px,py,40);rg.addColorStop(0,'#b8434e');rg.addColorStop(1,'#5a121c');x.fillStyle=rg;x.fill();x.fillStyle='#f6e7c1';x.font='600 26px Cinzel, serif';x.fillText(String(i+1),px,py+9)}else{x.strokeStyle='#d9bd84';x.setLineDash([4,6]);x.stroke();x.setLineDash([])}});
  x.fillStyle='#3b2418';x.font='italic 36px "Cormorant Garamond", serif';x.fillText(($('#rB').value.trim()||'With love and blessings').slice(0,46),w/2,940);
  x.fillStyle='#b8893e';x.font='600 26px Cinzel, serif';x.fillText((C.hashtag||'').toUpperCase(),w/2,1060);x.fillStyle='#7d6352';x.font='22px Cinzel, serif';x.fillText('SHAADI KA SAFAR',w/2,1110)}
 $('#dl').onclick=()=>{const a=document.createElement('a');a.download=`Shagun for ${g} and ${b}.png`;a.href=$('#sc').toDataURL('image/png');a.click()};
