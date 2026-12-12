@@ -309,6 +309,16 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
 .jasmine b{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:radial-gradient(circle,#fff 0 3px,transparent 4px) 0 0/10px 10px,radial-gradient(circle at 40% 35%,#fffdf2,#e9e2c4);box-shadow:0 4px 8px rgba(0,0,0,.35);animation:cr 2.4s ease-in-out infinite}
 .jasmine.off{transform:translate(120%,30%) rotate(18deg);opacity:0;pointer-events:none}
 .hcard.closed .kk{visibility:visible}
+.kk .inner>.bord{display:none!important}
+.kk .inner{background:radial-gradient(120% 80% at 50% 40%,#fffaf0,#f6ead2)!important}
+.kk .inner .zari{position:absolute!important;left:0;right:0;height:9%;pointer-events:none;background:linear-gradient(135deg,#e3bc5f 25%,transparent 25%) -9px 0/18px 18px,linear-gradient(225deg,#e3bc5f 25%,transparent 25%) -9px 0/18px 18px,linear-gradient(#7a0f1c,#7a0f1c);background-repeat:repeat-x;background-position:-9px 100%,-9px 100%,0 0;box-shadow:inset 0 -3px 0 #e3bc5f,inset 0 3px 0 #b88a2e}
+.kk .inner .zari.t{top:0}.kk .inner .zari.b{bottom:0;transform:scaleY(-1)}
+.kk .inner::before{content:"";position:absolute;top:9%;bottom:9%;left:4%;right:4%;border-left:2px solid #c9962f;border-right:2px solid #c9962f;box-shadow:inset 3px 0 0 #fffaf0,inset 4px 0 0 #7a0f1c,inset -3px 0 0 #fffaf0,inset -4px 0 0 #7a0f1c;pointer-events:none}
+.kk .inner .lamp{position:absolute!important;bottom:11%;width:7%;pointer-events:none}.kk .inner .lamp.l{left:9%}.kk .inner .lamp.r{right:9%}.kk .inner .lamp svg{display:block;width:100%}
+.kk .inner .nm{background:linear-gradient(100deg,#7a0f1c,#a3182b 40%,#b88a2e 70%,#7a0f1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.flap{background:radial-gradient(circle,#e3bc5f 1.1px,transparent 1.6px) 0 0/15px 15px,linear-gradient(160deg,#9b1424,#6e0b17 60%,#58070f)!important}
+.flap::before{content:"";position:absolute;left:0;right:0;top:0;height:10%;background:linear-gradient(135deg,#e3bc5f 25%,transparent 25%) -9px 100%/18px 18px repeat-x,linear-gradient(225deg,#e3bc5f 25%,transparent 25%) -9px 100%/18px 18px repeat-x,linear-gradient(#1f5a3c,#16472e);box-shadow:0 2px 0 #e3bc5f}
+.flap.l{box-shadow:inset 14px 0 0 #1f5a3c,inset 17px 0 0 #e3bc5f}.flap.r{box-shadow:inset -14px 0 0 #1f5a3c,inset -17px 0 0 #e3bc5f}
 </style>
 </head>
 <body>
@@ -323,7 +333,7 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
   <div class="hstage" id="hstage"><img class="bg hbg" src="../cards/temple/bg00.jpg" alt="Hands with mehendi holding your invitation">
   <div class="hcard" id="hcard">
   <div class="kk" id="kk">
-     <div class="inner"><img class="bord trim" src="../cards/kk/02.jpg" alt=""><img class="gan trim r2" src="../cards/kk/03.jpg" alt="Shri Ganesh"><span class="hi r2" lang="hi">॥ शुभ विवाह ॥</span><span class="caps r2" data-t="royalOf">The royal wedding of</span><span class="nm gold r2" id="iNames"></span><span class="dt r2" id="iDate"></span><span class="gn r2" id="iGuest"></span><button class="btn p r2" id="begin" data-t="begin">Begin the safar</button></div>
+     <div class="inner"><i class="zari t"></i><i class="zari b"></i><i class="lamp l"><svg viewBox="0 0 30 60"><path d="M15 4 C19 10 19 14 15 18 C11 14 11 10 15 4Z" fill="#f2b632"/><path d="M5 22 Q15 28 25 22 L22 26 Q15 30 8 26Z" fill="#c9962f"/><rect x="13.5" y="27" width="3" height="22" fill="#c9962f"/><path d="M6 56 Q15 46 24 56Z" fill="#c9962f"/></svg></i><i class="lamp r"><svg viewBox="0 0 30 60"><path d="M15 4 C19 10 19 14 15 18 C11 14 11 10 15 4Z" fill="#f2b632"/><path d="M5 22 Q15 28 25 22 L22 26 Q15 30 8 26Z" fill="#c9962f"/><rect x="13.5" y="27" width="3" height="22" fill="#c9962f"/><path d="M6 56 Q15 46 24 56Z" fill="#c9962f"/></svg></i><img class="bord trim" src="../cards/kk/02.jpg" alt=""><img class="gan trim r2" src="../cards/kk/03.jpg" alt="Shri Ganesh"><span class="hi r2" lang="hi">॥ शुभ विवाह ॥</span><span class="caps r2" data-t="royalOf">The royal wedding of</span><span class="nm gold r2" id="iNames"></span><span class="dt r2" id="iDate"></span><span class="gn r2" id="iGuest"></span><button class="btn p r2" id="begin" data-t="begin">Begin the safar</button></div>
      <div class="flap l"></div><div class="flap r"></div>
      <button id="seal" aria-label="Break the seal and open your kankotri"></button>
     </div>
