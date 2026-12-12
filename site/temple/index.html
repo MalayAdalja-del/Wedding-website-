@@ -293,6 +293,17 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
 /* touch ripple */
 .rip{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:1.5px solid rgba(232,182,58,.95);box-shadow:0 0 12px rgba(255,214,130,.8);pointer-events:none;z-index:69;animation:rip .7s ease-out forwards}@keyframes rip{to{transform:scale(5);opacity:0}}
 @media (max-height:760px){.pol{width:24%;top:28.5%!important}.pol p{font-size:11px}.chr{height:20%;bottom:calc(env(safe-area-inset-bottom) + 126px)}#mMsg{top:49%!important;font-size:14.5px;padding:9px 12px}.stt{top:calc(env(safe-area-inset-top) + 54px)}.stt h2{font-size:32px}}
+
+/* printed kankotri viewer */
+.fab[hidden]{display:none!important}html.kkopen #bookF:not([hidden]){display:grid}
+#bookF{left:50%;transform:translateX(-50%);width:auto;padding:0 16px;border-radius:999px;font:600 10px var(--cin);letter-spacing:.16em}
+#book{position:absolute;inset:0;z-index:85;background:rgba(20,12,8,.94);display:none;flex-direction:column;justify-content:center}
+#book.on{display:flex;animation:bk .5s ease}@keyframes bk{from{opacity:0}}
+#book .pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}#book .pages::-webkit-scrollbar{display:none}
+#book .pg{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 6%}
+#book img{width:100%;max-height:76svh;object-fit:contain;border-radius:4px;box-shadow:0 22px 44px rgba(0,0,0,.6)}
+#book .x{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:14px;width:42px;height:42px;border-radius:50%;border:1px solid #d9bd84;background:rgba(251,246,236,.95);font-size:22px;color:var(--side);z-index:2;cursor:pointer}
+#book .cnt{color:#f1dfb2;text-align:center;margin-top:14px;font:600 10.5px var(--cin);letter-spacing:.22em;text-transform:uppercase}
 .door.l{border-color:#9cc3a8}.door.r{border-color:#e7a3ac}.door.l .go{background:#1f5a3c}.door.r .go{background:#a3182b}
 
 /* banana-leaf parcel */
@@ -395,11 +406,13 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
   </div>
  </section>
 
+ <div id="book" role="dialog" aria-modal="true" aria-label="Printed kankotri"><button class="x" id="bookX" aria-label="Close the kankotri">×</button><div class="pages" id="bookP"></div><p class="cnt" id="bookN"></p></div>
  <div id="det" role="dialog" aria-modal="true" aria-label="Wedding details"><div class="dp"><div class="grab"></div><button class="x" id="detX" aria-label="Close details">×</button><div id="detC"></div></div></div>
  <div id="stamp" aria-hidden="true"><div class="ws" id="ws"></div><p id="stampP">Seal collected</p></div>
  <canvas id="fx" aria-hidden="true"></canvas>
  <div id="paper" aria-hidden="true"></div>
  <button class="fab" id="mus" aria-label="Play music" aria-pressed="false">♪</button>
+ <button class="fab" id="bookF" hidden aria-label="View the printed kankotri">Kankotri</button>
  <button class="fab" id="detB" aria-label="Wedding details" data-t="details">Details</button>
 </div>
 
@@ -419,6 +432,7 @@ let C={groom:{first:'Arjun',name:'Arjun Raghavan'},bride:{first:'Divya',name:'Di
 const Q=new URLSearchParams(location.search);let custom=false;
 try{const m=Q.get('c');if(m){custom=true;const o=JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g,'+').replace(/_/g,'/')))));delete o.__lite;delete o.theme;
  for(const k of Object.keys(o)){if(k==='__proto__'||k==='constructor')continue;if(['venue','events','memories'].includes(k)){C[k]=o[k];continue}C[k]=(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&C[k])?Object.assign({},C[k],o[k]):o[k]}
+ if(!o.book)C.book=[];
  if(!o.memories)C.memories=[{img:'../cards/ev/mehendi.jpg',cap:'Where it began',story:'<b>Two families, one story.</b> Every love story begins with a single hello.'},{img:'../cards/ev/sangeet.jpg',cap:'Growing closer',story:'<b>Laughter and long talks.</b> Little moments that became a lifetime.'},{img:'../cards/ev/haldi.jpg',cap:'Forever begins',story:'<b>And then, a yes.</b> Now the celebration begins with you.'}];
  if(!o.hashtag)C.hashtag='';if(!o.venue||!o.venue.travel)C.venue.travel=C.venue.travel&&o.venue?'':C.venue.travel}}catch(e){console.warn(e)}
 const guest=Q.get('to')?Q.get('to').slice(0,60):'';
@@ -510,7 +524,7 @@ $('#gFam').textContent=`The ${C.groom.name.split(' ').slice(-1)[0]} family`;$('#
 
 // 1 kankotri
 let opened=false;
-function openKk(){if(opened)return;opened=true;$('#kHint').textContent='';haptic(25);$('#kk').classList.add('open');paper();fanfare();setTimeout(()=>{const r=$('#kk').getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height*.35,60,true)},900)}
+function openKk(){if(opened)return;opened=true;document.documentElement.classList.add('kkopen');$('#kHint').textContent='';haptic(25);$('#kk').classList.add('open');paper();fanfare();setTimeout(()=>{const r=$('#kk').getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height*.35,60,true)},900)}
 $('#seal').onclick=e=>{e.stopPropagation();if(kstep>=4)openKk()};$('#kk').onclick=()=>{if(kstep>=4)openKk()};
 $('#begin').onclick=e=>{e.stopPropagation();askTilt();whoosh(true);startMusic();$('#hstage').classList.add('zoom');setTimeout(()=>{show('sideS');setTimeout(()=>$('#hstage').classList.remove('zoom'),1400)},1200);document.documentElement.classList.add('go')};
 
@@ -673,17 +687,26 @@ function hhmm(e){if(e.start)return e.start;const m=String(e.time||'').match(/(\d
 function ics(list){const pad=n=>String(n).padStart(2,'0'),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Kankotri Studio//Mangalyam//EN\r\n';
  list.forEach((e,i)=>{if(!e.date)return;const st=(e.start||'19:00').split(':'),d0=e.date.replace(/-/g,'');let en=e.end?e.end.split(':'):[pad((+st[0]+3)%24),st[1]];s+=`BEGIN:VEVENT\r\nUID:${d0}-${i}-${ini.replace(/\W/g,'')}@kankotri\r\nDTSTAMP:${stamp}\r\nDTSTART;TZID=${C.tz}:${d0}T${pad(st[0])}${pad(st[1])}00\r\nDTEND;TZID=${C.tz}:${d0}T${pad(en[0])}${pad(en[1])}00\r\nSUMMARY:${e.name}\r\nLOCATION:${String(e.place||'').replace(/,/g,'\\,')}\r\nEND:VEVENT\r\n`});s+='END:VCALENDAR\r\n';
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download=`${g}-${b}-wedding.ics`;a.click()}
+
+// printed kankotri: the couple's own Canva pages, swipeable
+let lastPg=-1,bkT=0;
+function bookUpd(){const P=$('#bookP'),n=Math.round(P.scrollLeft/Math.max(1,P.clientWidth));$('#bookN').textContent=`Page ${n+1} of ${C.book.length}${n===0?' · swipe':''}`;if(n!==lastPg){if(lastPg>=0)pageTurn();lastPg=n}}
+function openBook(){if(!Array.isArray(C.book)||!C.book.length)return;const P=$('#bookP');if(!P.children.length)P.innerHTML=C.book.map((u,k)=>`<div class="pg"><img src="${esc(u)}" alt="Kankotri page ${k+1}" loading="${k<2?'eager':'lazy'}"></div>`).join('');$('#book').classList.add('on');paper();P.scrollLeft=0;lastPg=-1;bookUpd()}
+function closeBook(){$('#book').classList.remove('on')}
+$('#bookP').addEventListener('scroll',()=>{clearTimeout(bkT);bkT=setTimeout(bookUpd,80)},{passive:true});
+$('#bookX').onclick=closeBook;$('#bookF').onclick=openBook;addEventListener('keydown',e=>{if(e.key==='Escape')closeBook()});
+if(Array.isArray(C.book)&&C.book.length)$('#bookF').hidden=false;
 function openDet(){const fm=fam(),evs=myEvents();const mp=C.venue.maps||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.venue.name+' '+C.venue.addr));
  $('#detC').innerHTML=`<h3>${esc(g)} &amp; ${esc(b)}</h3><p>${esc(cap(C.wedding.day))}, ${esc(C.wedding.num)} ${esc(C.wedding.month)} · ${esc(C.wedding.time)}</p>
  <h4>With the blessings of</h4><p><b style="color:var(--side)">${esc(fm.host)}</b>${fm.other?`<br>and ${esc(fm.other)}`:''}</p>
- <h4>Venue</h4><p><b>${esc(C.venue.name)}</b><br>${esc(C.venue.addr)}${C.venue.travel?`<br><span style="color:var(--gd)">${esc(C.venue.travel)}</span>`:''}</p><p style="margin-top:8px"><a class="btn" href="${esc(mp)}" target="_blank" rel="noopener">Open in Maps</a></p>
+ <h4>Venue</h4><p><b>${esc(C.venue.name)}</b><br>${esc(C.venue.addr)}${C.venue.travel?`<br><span style="color:var(--gd)">${esc(C.venue.travel)}</span>`:''}</p><p style="margin-top:8px"><a class="btn" href="${esc(mp)}" target="_blank" rel="noopener">Open in Maps</a></p>${Array.isArray(C.book)&&C.book.length?'<p style="margin-top:8px"><button class="btn w" id="detK" style="width:100%">View the printed kankotri</button></p>':''}
  ${Array.isArray(C.vibe)&&C.vibe.length?`<h4>Vibe check</h4>${C.vibe.map(v=>`<p><b style="color:var(--side)">${esc(v[0])}</b> · ${esc(v[1])}</p>`).join('')}`:''}
  <h4>Schedule · ${side==='bride'?'Ladkiwale':'Ladkewale'}</h4>${evs.map((e,i)=>{const n=EVN[e.k]||[e.k,e.k];return`<div class="ev"><div><b>${esc(n[0])}</b><span class="hi" lang="hi">${esc(n[1])}</span></div><span>${esc(e.day||'')}${e.time?' · '+esc(e.time):''}${e.place?' · '+esc(e.place):''}</span><span class="dress">Dress code · ${esc(e.dress||DRESS[e.k]||'Festive')}</span>${e.date?`<button class="btn cal" data-i="${i}">Calendar</button>`:''}</div>`}).join('')}
  <p style="margin-top:16px"><button class="btn w" id="allCal" style="width:100%">Add every function to my calendar</button></p>
  <h4>RSVP</h4><p>${esc(C.rsvpBy)}</p><p style="margin-top:8px"><button class="btn p" id="detR" style="width:100%">Send RSVP</button></p>`;
  const toEv=e=>({name:`${(EVN[e.k]||[e.k])[0]} · ${g} & ${b}`,date:e.date,start:hhmm(e),end:e.end||'',place:(e.place||C.venue.name)+', '+C.venue.addr});
  $$('#detC .cal').forEach(bt=>bt.onclick=()=>ics([toEv(evs[+bt.dataset.i])]));$('#allCal').onclick=()=>ics(evs.filter(e=>e.date).map(toEv));
- $('#detR').onclick=()=>{closeDet();openFinale()};$('#det').classList.add('on')}
+ $('#detR').onclick=()=>{closeDet();openFinale()};if($('#detK'))$('#detK').onclick=()=>{closeDet();openBook()};$('#det').classList.add('on')}
 function closeDet(){$('#det').classList.remove('on')}
 $('#detB').onclick=()=>{if(!side){side='groom';document.documentElement.classList.add('groom')}openDet()};$('#detX').onclick=closeDet;$('#det').onclick=e=>{if(e.target.id==='det')closeDet()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeDet()});
