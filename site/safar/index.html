@@ -336,8 +336,8 @@ const g=C.groom.first,b=C.bride.first,ini=(g[0]||'')+'·'+(b[0]||''),dt=new Date
 const EVN={ganesh:['Ganesh Sthapana','गणेश स्थापना','ગણેશ સ્થાપના'],haldi:['Haldi','हल्दी','પીઠી'],mehendi:['Mehendi','मेहंदी','મહેંદી'],mameru:['Mameru','मामेरु','મામેરું'],sangeet:['Sangeet','संगीत संध्या','સંગીત સંધ્યા'],baraat:['The Baraat','बारात','જાન'],pheras:['The Pheras','फेरे','ફેરા'],reception:['Royal Reception','स्वागत समारोह','સ્વાગત સમારંભ']};
 const DRESS={ganesh:'Traditional pastels',haldi:'Shades of yellow',mehendi:'Shades of green',mameru:'Bandhani and gharchola',sangeet:'Indo-western glamour',baraat:'Safa and bright colours',pheras:'Traditional Indian',reception:'Black-tie Indian'};
 let side=null,L=0;const LC=['en','hi','gu'];
-let seals=new Set();try{seals=new Set(JSON.parse(localStorage.getItem('safar-seals-'+ini)||'[]'))}catch(e){}
-const saveSeals=()=>{try{localStorage.setItem('safar-seals-'+ini,JSON.stringify([...seals]))}catch(e){}};
+let seals=new Set();try{Object.keys(localStorage).filter(k=>k.startsWith('safar-seals-')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+const saveSeals=()=>{};
 const evOf=k=>C.events.find(e=>e.k===k);
 const myEvents=()=>C.events.filter(e=>!e.side||e.side==='both'||e.side===side);
 const fam=()=>side==='bride'?{host:C.brideParents,other:C.groomParents,sur:C.bride.name.split(' ').slice(-1)[0],wa:(C.brideFamily&&C.brideFamily.whatsapp)||C.whatsapp}:{host:C.groomParents,other:C.brideParents,sur:C.groom.name.split(' ').slice(-1)[0],wa:(C.groomFamily&&C.groomFamily.whatsapp)||C.whatsapp};
