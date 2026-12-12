@@ -257,6 +257,42 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
 #sideS.leave .stage{animation:none;transition:transform 1.5s cubic-bezier(.6,0,.25,1) .9s}
 #sideS.leave .flood{opacity:1;transition-delay:1.6s}
 @media (prefers-reduced-motion:reduce){.leaf,#sideS.leave .stage{transition:none}.seam{animation:none}}
+
+/* opening in hand */
+#kkS{display:block;padding:0;background:#3a0d12}
+#kkS .top{position:absolute;top:calc(env(safe-area-inset-top) + 58px);left:0;right:0;z-index:6;color:#f6e2a8;text-shadow:0 2px 10px rgba(0,0,0,.7)}#kkS .top .hi{color:#f6e2a8}#kkS .top .caps{color:#e8c77a}
+#kkS .hint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;padding:9px 16px;border-radius:999px;background:rgba(40,8,12,.72);border:1px solid rgba(217,189,132,.6);bottom:calc(env(safe-area-inset-bottom) + 82px);z-index:6;color:#fff3cf;text-shadow:0 1px 8px rgba(0,0,0,.8);animation:hp 1.8s ease-in-out infinite}@keyframes hp{50%{opacity:.55}}
+.hstage{position:absolute;left:50%;top:50%;width:max(100%,56.25svh);aspect-ratio:9/16;transform:translate(-50%,-50%);transition:transform 1.3s cubic-bezier(.6,0,.2,1)}
+.hstage .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;animation:none}
+.hcard{position:absolute;left:18%;top:22.6%;width:64.6%;height:47.6%;perspective:1600px}
+.hcard .kk{position:absolute;inset:0;width:auto;aspect-ratio:auto;filter:none;transition:transform 1s cubic-bezier(.3,.9,.3,1)}
+.thumbs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.hcard .kk{transform:translateY(0)}.hcard.closed .kk{visibility:hidden}
+.env{position:absolute;inset:-1%;z-index:3;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .8s}
+.eback,.epocket,.eflap{position:absolute;inset:0}
+.eback{background:#5e1119;border-radius:3px}
+.epocket{background:linear-gradient(160deg,#8a1f2b,#6a1420 60%,#5a0f19);border-radius:3px;box-shadow:inset 0 0 0 5px #6a1420,inset 0 0 0 6px #d9bd84,inset 0 0 0 9px #6a1420,inset 0 0 0 10px rgba(217,189,132,.6);clip-path:polygon(0 30%,50% 58%,100% 30%,100% 100%,0 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:13%;text-align:center}
+.epocket .caps{color:#e8c77a;font-size:8.5px}.epocket b{font:clamp(26px,8vw,40px)/1.1 var(--script);background:linear-gradient(100deg,#c99a45,#f6e6b9 50%,#b8893e);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 8px}.epocket small{color:#e8c77a;font-size:13px}
+.eflap{background:linear-gradient(#7a1a26,#62121c);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:50% 0;transition:transform .9s cubic-bezier(.5,0,.3,1);z-index:2;border-top:1px solid #d9bd84}
+.eflap::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.25))}
+.mauli{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none}
+.mauli g{transition:transform 1s cubic-bezier(.5,0,.6,1),opacity 1s;transform-box:fill-box}
+.knot{position:absolute;left:50%;top:58%;width:54px;height:54px;transform:translate(-50%,-50%);z-index:4;cursor:pointer;touch-action:none}
+.knot i{position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3b31b,#c8202b 60%,#7a1010);box-shadow:0 3px 8px rgba(0,0,0,.5);animation:cr 2.4s ease-in-out infinite}
+.knot b{position:absolute;left:50%;top:52%;width:3px;height:28px;background:repeating-linear-gradient(#c8202b 0 3px,#f3b31b 3px 5px);transform-origin:50% 0;transform:rotate(18deg)}.knot b+b{transform:rotate(-14deg)}
+.env.untied .mh.l{transform:translate(-30%,40%) rotate(-25deg);opacity:0}.env.untied .mh.r{transform:translate(30%,50%) rotate(25deg);opacity:0}.env.untied .mv.t{transform:translate(-20%,-20%) rotate(12deg);opacity:0}.env.untied .mv.b{transform:translate(20%,40%) rotate(-12deg);opacity:0}
+.env.untied .knot{transition:transform .9s,opacity .9s;transform:translate(-50%,180%) rotate(140deg);opacity:0;pointer-events:none}
+.env.fopen .eflap{transform:perspective(900px) rotateX(178deg)}.env.fopen{z-index:1}
+.hcard.slide .kk{transform:translateY(-62%);z-index:2}
+.hcard.slide .env{transform:translateY(8%)}
+.hcard.out .env{transform:translateY(130%) rotate(6deg);opacity:0}.hcard.out .kk{transform:none}
+.tissue{position:absolute;inset:0;z-index:2;background:rgba(255,253,246,.62);-webkit-backdrop-filter:blur(3px) saturate(.8);backdrop-filter:blur(3px) saturate(.8);display:grid;place-items:center;cursor:pointer;touch-action:none;transition:transform 1s cubic-bezier(.5,0,.3,1),opacity 1s;box-shadow:0 1px 0 rgba(255,255,255,.8) inset}
+.tissue .hi{font-size:22px;color:#b8893e;opacity:.8}.tissue svg{position:absolute;inset:0;width:100%;height:100%}
+.hcard.closed .tissue,.hcard.slide .tissue{opacity:0;pointer-events:none}
+.tissue.lift{transform:translateY(-140%) rotate(-10deg);opacity:0;pointer-events:none}
+.hstage.zoom{transform:translate(-50%,-50%) scale(1.9)}
+/* touch ripple */
+.rip{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:1.5px solid rgba(232,182,58,.95);box-shadow:0 0 12px rgba(255,214,130,.8);pointer-events:none;z-index:69;animation:rip .7s ease-out forwards}@keyframes rip{to{transform:scale(5);opacity:0}}
 </style>
 </head>
 <body>
@@ -268,12 +304,21 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
  <!-- 1 kankotri -->
  <section class="scr on" id="kkS" aria-label="Your kankotri">
   <div class="top"><span class="hi" lang="hi">॥ श्री गणेशाय नमः ॥</span><span class="caps" data-t="forYou">A royal kankotri for you</span></div>
+  <div class="hstage" id="hstage"><img class="bg hbg" src="../cards/safar/hands.jpg" alt="Hands with mehendi holding your invitation">
+  <div class="hcard" id="hcard">
   <div class="kk" id="kk">
-   <div class="inner"><img class="bord trim" src="../cards/kk/02.jpg" alt=""><img class="gan trim r2" src="../cards/kk/03.jpg" alt="Shri Ganesh"><span class="hi r2" lang="hi">॥ शुभ विवाह ॥</span><span class="caps r2" data-t="royalOf">The royal wedding of</span><span class="nm gold r2" id="iNames"></span><span class="dt r2" id="iDate"></span><span class="gn r2" id="iGuest"></span><button class="btn p r2" id="begin" data-t="begin">Begin the safar</button></div>
-   <div class="flap l"></div><div class="flap r"></div>
-   <button id="seal" aria-label="Break the seal and open your kankotri"></button>
+     <div class="inner"><img class="bord trim" src="../cards/kk/02.jpg" alt=""><img class="gan trim r2" src="../cards/kk/03.jpg" alt="Shri Ganesh"><span class="hi r2" lang="hi">॥ शुभ विवाह ॥</span><span class="caps r2" data-t="royalOf">The royal wedding of</span><span class="nm gold r2" id="iNames"></span><span class="dt r2" id="iDate"></span><span class="gn r2" id="iGuest"></span><button class="btn p r2" id="begin" data-t="begin">Begin the safar</button></div>
+     <div class="flap l"></div><div class="flap r"></div>
+     <button id="seal" aria-label="Break the seal and open your kankotri"></button>
+    </div>
+     <div class="tissue" id="tissue" role="button" tabindex="0" aria-label="Lift the tissue"><span class="hi" lang="hi">॥ शुभ विवाह ॥</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M10 10H90V90H10Z M14 14H86V86H14Z" fill="none" stroke="#b8893e" stroke-width=".5" vector-effect="non-scaling-stroke"/></svg></div>
+   <div class="env" id="env"><div class="eback"></div><div class="eflap" id="eflap"></div><div class="epocket"><span class="caps">Specially for</span><b id="eName"></b><small class="hi" lang="hi">सादर आमंत्रण</small></div><svg class="mauli" id="mauli" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="tw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#c8202b"/><rect width="2" height="6" fill="#f3b31b"/></pattern></defs>
+<g class="mh l"><path d="M0 58 L50 58" stroke="url(#tw)" stroke-width="3.2" vector-effect="non-scaling-stroke" style="stroke-width:7px"/></g><g class="mh r"><path d="M50 58 L100 58" stroke="url(#tw)" style="stroke-width:7px" vector-effect="non-scaling-stroke"/></g>
+<g class="mv t"><path d="M50 0 L50 58" stroke="url(#tw)" style="stroke-width:7px" vector-effect="non-scaling-stroke"/></g><g class="mv b"><path d="M50 58 L50 100" stroke="url(#tw)" style="stroke-width:7px" vector-effect="non-scaling-stroke"/></g></svg>
+<div class="knot" id="knot" role="button" tabindex="0" aria-label="Untie the mauli thread"><i></i><b></b><b></b></div></div>
   </div>
-  <p class="hint caps" data-t="tapSeal">Tap the seal to open</p>
+  <canvas class="thumbs" id="thumbs" aria-hidden="true"></canvas></div>
+  <p class="hint caps" id="kHint">Swipe across the thread to untie it</p>
  </section>
 
  <!-- 2 choose side -->
@@ -437,9 +482,9 @@ $('#gFam').textContent=`The ${C.groom.name.split(' ').slice(-1)[0]} family`;$('#
 
 // 1 kankotri
 let opened=false;
-function openKk(){if(opened)return;opened=true;$('#kk').classList.add('open');paper();fanfare();setTimeout(()=>{const r=$('#kk').getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height*.35,60,true)},900)}
-$('#seal').onclick=e=>{e.stopPropagation();openKk()};$('#kk').onclick=()=>openKk();
-$('#begin').onclick=e=>{e.stopPropagation();askTilt();whoosh(true);startMusic();show('sideS');document.documentElement.classList.add('go')};
+function openKk(){if(opened)return;opened=true;$('#kHint').textContent='';haptic(25);$('#kk').classList.add('open');paper();fanfare();setTimeout(()=>{const r=$('#kk').getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height*.35,60,true)},900)}
+$('#seal').onclick=e=>{e.stopPropagation();if(kstep>=4)openKk()};$('#kk').onclick=()=>{if(kstep>=4)openKk()};
+$('#begin').onclick=e=>{e.stopPropagation();askTilt();whoosh(true);startMusic();$('#hstage').classList.add('zoom');setTimeout(()=>{show('sideS');setTimeout(()=>$('#hstage').classList.remove('zoom'),1000)},650);document.documentElement.classList.add('go')};
 
 
 // invitation in hand: tilt with phone / mouse, gentle sway otherwise
@@ -450,6 +495,34 @@ let tgt=[0,0];function askTilt(){try{if(window.DeviceOrientationEvent&&typeof De
 if(!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'))addEventListener('deviceorientation',onOri);
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;lastIn=performance.now();tgt=[-(e.clientY/innerHeight-.5)*5,(e.clientX/innerWidth-.5)*6]});
 if(!RM)(function tl(t){requestAnimationFrame(tl);const idle=performance.now()-lastIn>2500;const rx=idle?Math.sin(t/1900)*1.1:tgt[0],ry=idle?Math.sin(t/2600)*1.6:tgt[1];setT(rx,ry)})(0);
+
+// opening in hand: envelope, mauli, card, tissue
+const hc=$('#hcard'),env=$('#env');hc.classList.add('closed');$('#eName').textContent=guest||'You & Family';
+let kstep=0,kT=0;const KH=['Swipe across the thread to untie it','Tap the flap to open the envelope','Pull the card up','Lift the tissue','Tap the seal to open'];
+let kAt=0;function kh(n){kstep=n;kAt=performance.now();$('#kHint').textContent=KH[n]||'';clearTimeout(kT);if(n<4)kT=setTimeout(()=>STEPS[n](),9000)}
+function swipe(el,fn){let p0=null;el.addEventListener('pointerdown',e=>{p0={x:e.clientX,y:e.clientY};try{el.setPointerCapture(e.pointerId)}catch(_){}});el.addEventListener('pointermove',e=>{if(!p0)return;if(Math.hypot(e.clientX-p0.x,e.clientY-p0.y)>36){p0=null;fn()}});el.addEventListener('pointerup',()=>{if(p0){p0=null;fn()}});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
+const STEPS=[
+ ()=>{if(kstep!==0)return;env.classList.add('untied');try{ctx();const t=AC.currentTime;noise(t,.12,3000,800,.12);noise(t+.05,.4,900,300,.06)}catch(e){}haptic(20);kh(1)},
+ ()=>{if(kstep!==1)return;env.classList.add('fopen');paper();kh(2)},
+ ()=>{if(kstep!==2)return;hc.classList.remove('closed');hc.classList.add('slide');pageTurn();setTimeout(()=>{hc.classList.add('out');hc.classList.remove('slide');haptic(12)},900);kh(3)},
+ ()=>{if(kstep!==3)return;$('#tissue').classList.add('lift');whoosh(false);kh(4)}];
+swipe($('#knot'),STEPS[0]);env.addEventListener('click',e=>{if(performance.now()-kAt<600)return;if(kstep===1)STEPS[1]();else if(kstep===2)STEPS[2]()});
+let py0=null;env.addEventListener('pointerdown',e=>{py0=e.clientY});env.addEventListener('pointermove',e=>{if(py0!=null&&py0-e.clientY>30&&performance.now()-kAt>600){py0=null;if(kstep===1)STEPS[1]();else if(kstep===2)STEPS[2]()}});
+swipe($('#tissue'),STEPS[3]);kh(0);
+// thumbs drawn over the card: a soft mask cut from the photo itself (thin gold lines are ignored)
+(function(){const im=new Image();im.onload=()=>{try{const W0=im.naturalWidth,H0=im.naturalHeight,k=4,w=Math.ceil(W0/k),h=Math.ceil(H0/k);
+ const sm=document.createElement('canvas');sm.width=w;sm.height=h;const sx=sm.getContext('2d');sx.drawImage(im,0,0,w,h);const d=sx.getImageData(0,0,w,h),a=d.data;
+ const ref=sx.getImageData(Math.floor(w*.5),Math.floor(h*.4),1,1).data,m=new Float32Array(w*h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const fy=y/h,fx=x/w;if(fy<.52||fy>.75||fx<.12||fx>.88)continue;const i=(y*w+x)*4,dist=Math.abs(a[i]-ref[0])+Math.abs(a[i+1]-ref[1])+Math.abs(a[i+2]-ref[2]);m[y*w+x]=dist>95?1:0}
+ const r=3,o=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let t=0,n=0;for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const yy=y+dy,xx=x+dx;if(yy<0||xx<0||yy>=h||xx>=w)continue;t+=m[yy*w+xx];n++}o[y*w+x]=t/n}
+ for(let q=0;q<w*h;q++){const v=o[q];a[q*4+3]=v<.45?0:v>.62?255:Math.round((v-.45)/.17*255)}sx.putImageData(d,0,0);
+ const c=$('#thumbs');c.width=W0;c.height=H0;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.drawImage(sm,0,0,W0,H0);x.globalCompositeOperation='source-in';x.drawImage(im,0,0)}catch(e){}};im.src=$('.hbg').getAttribute('src')})();
+function haptic(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+// touch reactions everywhere
+$('#app').addEventListener('pointerdown',e=>{if(e.target.closest('input,textarea,select,label'))return;const[x,y]=appXY(e.clientX,e.clientY),r=document.createElement('i');r.className='rip';r.style.left=x+'px';r.style.top=y+'px';$('#app').appendChild(r);setTimeout(()=>r.remove(),750);shower(e.clientX,e.clientY,4,false,'#f3d27a');haptic(6)},{passive:true});
+// shake the phone for a petal shower
+let shk=0;addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity||e.acceleration;if(!a)return;const m=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);const now=performance.now();if(m>34&&now-shk>1600){shk=now;const r=$('#app').getBoundingClientRect();shower(r.left+r.width/2,r.top+r.height*.2,70,false);chime();haptic(30)}});
+$('#kkS').addEventListener('click',()=>{askTilt();try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function')DeviceMotionEvent.requestPermission().catch(()=>{})}catch(e){}},{once:true});
 // 2 choose side
 function chooseSide(s){side=s;document.documentElement.classList.remove('groom','bride');document.documentElement.classList.add(s);bell(s==='groom'?660:880,.06);
  const sc=$('#sideS'),stg=$('#stage'),dp=$('#dp-'+s),cx=s==='groom'?28:71.6;if(sc.classList.contains('leave'))return;
