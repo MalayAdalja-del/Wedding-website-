@@ -319,6 +319,8 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
 .flap{background:radial-gradient(circle,#e3bc5f 1.1px,transparent 1.6px) 0 0/15px 15px,linear-gradient(160deg,#9b1424,#6e0b17 60%,#58070f)!important}
 .flap::before{content:"";position:absolute;left:0;right:0;top:0;height:10%;background:linear-gradient(135deg,#e3bc5f 25%,transparent 25%) -9px 100%/18px 18px repeat-x,linear-gradient(225deg,#e3bc5f 25%,transparent 25%) -9px 100%/18px 18px repeat-x,linear-gradient(#1f5a3c,#16472e);box-shadow:0 2px 0 #e3bc5f}
 .flap.l{box-shadow:inset 14px 0 0 #1f5a3c,inset 17px 0 0 #e3bc5f}.flap.r{box-shadow:inset -14px 0 0 #1f5a3c,inset -17px 0 0 #e3bc5f}
+.flap::after{background:none!important;border:1.5px solid rgba(227,188,95,.85);outline:1px solid rgba(227,188,95,.45);outline-offset:4px;top:15%;bottom:6%}.flap.l::after{left:16%;right:-1px;border-right:0}.flap.r::after{right:16%;left:-1px;border-left:0}
+.kk:not(.open) #seal{filter:drop-shadow(0 0 0 6px #e3bc5f) drop-shadow(0 8px 14px rgba(60,20,10,.5))}
 </style>
 </head>
 <body>
