@@ -219,6 +219,16 @@ footer .s{display:block;font:clamp(36px,10vw,56px)/1.15 var(--script);margin-bot
 footer .wax{width:96px;margin:22px auto 10px}
 footer .hl{font:22px var(--hi);color:var(--mr);display:block;margin:6px 0}
 footer .tag{display:block;font:600 12px var(--cin);letter-spacing:.24em;color:var(--gd);margin-top:14px}
+
+/* printed kankotri viewer */
+#kbF{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:65;height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--gd2);background:rgba(251,246,236,.94);color:var(--mr);font:600 10px var(--cin);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 16px rgba(120,80,30,.15)}
+#kbV{position:fixed;inset:0;z-index:95;background:rgba(30,10,18,.95);display:none;flex-direction:column;justify-content:center}
+#kbV.on{display:flex;animation:kbi .5s ease}@keyframes kbi{from{opacity:0}}
+#kbP{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}#kbP::-webkit-scrollbar{display:none}
+#kbP>div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 6%}
+#kbP img{width:100%;max-width:520px;max-height:76svh;object-fit:contain;border-radius:4px;box-shadow:0 22px 44px rgba(0,0,0,.6)}
+#kbX{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--gd2);background:rgba(251,246,236,.95);font-size:22px;color:var(--mr);cursor:pointer;z-index:2}
+#kbN{color:#f1dfb2;text-align:center;margin-top:14px;font:600 10.5px var(--cin);letter-spacing:.22em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -336,6 +346,8 @@ footer .tag{display:block;font:600 12px var(--cin);letter-spacing:.24em;color:va
  </div></section>
 </main>
 <footer><img class="ep trim" src="../cards/kk/06.jpg" alt="" loading="lazy"><div class="wax" id="wax" aria-hidden="true"></div><span class="hl" lang="hi">आपकी उपस्थिति हमारा सौभाग्य होगी</span><span class="s gold" id="fS">We await your gracious presence</span><span id="fF"></span><span class="tag" id="fTag"></span></footer>
+<button id="kbF" hidden aria-label="View the printed kankotri">Kankotri</button>
+<div id="kbV" role="dialog" aria-modal="true" aria-label="Printed kankotri"><button id="kbX" aria-label="Close the kankotri">×</button><div id="kbP"></div><p id="kbN"></p></div>
 <button class="music" id="mus" aria-label="Play music" aria-pressed="false">♪</button>
 
 <script>
@@ -345,9 +357,10 @@ let C={groom:{first:'Aarav',name:'Aarav Mehta'},bride:{first:'Ananya',name:'Anan
  wedding:{iso:'2027-02-14T20:15:00+05:30',day:'SUNDAY',num:'14',month:'February 2027',short:'14 · 02 · 2027',time:'Pheras at 8:15 PM',city:'AHMEDABAD, GUJARAT'},
  venue:{name:'Shubh Vatika Lawns',addr:'SG Highway, Thaltej, Ahmedabad',travel:'Ahmedabad Airport (AMD) · about 25 minutes',maps:'https://www.google.com/maps/search/?api=1&query=Shubh+Vatika+Lawns+SG+Highway+Ahmedabad'},
  rsvpBy:'Kindly reply by 20 January 2027',whatsapp:'',
+  book:[1,2,3,4,5].map(n=>`../cards/maharaja/kk0${n}.jpg`),
  events:[{k:'ganesh',day:'Friday, 12 Feb',time:'9:00 AM'},{k:'haldi',day:'Friday, 12 Feb',time:'10:30 AM'},{k:'mehendi',day:'Friday, 12 Feb',time:'4:00 PM'},{k:'sangeet',day:'Saturday, 13 Feb',time:'7:30 PM'},{k:'pheras',day:'Sunday, 14 Feb',time:'8:15 PM'},{k:'reception',day:'Monday, 15 Feb',time:'7:30 PM'}]};
 const Q=new URLSearchParams(location.search);
-try{const m=Q.get('c');if(m){const o=JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g,'+').replace(/_/g,'/')))));delete o.__lite;delete o.theme;
+try{const m=Q.get('c');if(m){const o=JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g,'+').replace(/_/g,'/')))));delete o.__lite;delete o.theme;if(!o.book)C.book=[];
  for(const k of Object.keys(o)){if(k==='__proto__'||k==='constructor')continue;if(k==='venue'){C.venue=o.venue;continue}C[k]=(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&C[k])?Object.assign({},C[k],o[k]):o[k]}}}catch(e){console.warn(e)}
 const guest=Q.get('to')?Q.get('to').slice(0,60):'',evOnly=(Q.get('ev')||'').split(',').filter(Boolean);
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -566,7 +579,13 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.t
 addEventListener('resize',()=>{const m=mc.getBoundingClientRect();if(m.width&&mc.width!==Math.round(m.width*Math.min(2,devicePixelRatio||1))){fit(mc);drawPalm()}});
 
 setLang(L);
+(()=>{const B=C.book;if(!Array.isArray(B)||!B.length)return;const F=document.getElementById('kbF'),V=document.getElementById('kbV'),P=document.getElementById('kbP'),N=document.getElementById('kbN');F.hidden=false;
+const upd=()=>{const n=Math.round(P.scrollLeft/Math.max(1,P.clientWidth));N.textContent=`Page ${n+1} of ${B.length}${n===0?' · swipe':''}`};let t;
+P.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,80)},{passive:true});
+F.onclick=()=>{if(!P.children.length)P.innerHTML=B.map((u,k)=>`<div><img src="${esc(u)}" alt="Kankotri page ${k+1}" loading="${k<2?'eager':'lazy'}"></div>`).join('');V.classList.add('on');P.scrollLeft=0;upd()};
+const close=()=>V.classList.remove('on');document.getElementById('kbX').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
 })();
+
 </script>
 </body>
 </html>

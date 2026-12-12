@@ -702,7 +702,7 @@ function ics(list){const pad=n=>String(n).padStart(2,'0'),stamp=new Date().toISO
 
 // printed kankotri: the couple's own Canva pages, swipeable
 let lastPg=-1,bkT=0;
-function bookUpd(){const P=$('#bookP'),n=Math.round(P.scrollLeft/Math.max(1,P.clientWidth));$('#bookN').textContent=`Page ${n+1} of ${C.book.length}${n===0?' · swipe':''}`;if(n!==lastPg){if(lastPg>=0)pageTurn();lastPg=n}}
+function bookUpd(){const P=$('#bookP'),n=Math.round(P.scrollLeft/Math.max(1,P.clientWidth));$('#bookN').textContent=`Page ${n+1} of ${C.book.length}${n===0&&C.book.length>1?' · swipe':''}`;if(n!==lastPg){if(lastPg>=0)pageTurn();lastPg=n}}
 function openBook(){if(!Array.isArray(C.book)||!C.book.length)return;const P=$('#bookP');if(!P.children.length)P.innerHTML=C.book.map((u,k)=>`<div class="pg"><img src="${esc(u)}" alt="Kankotri page ${k+1}" loading="${k<2?'eager':'lazy'}"></div>`).join('');$('#book').classList.add('on');paper();P.scrollLeft=0;lastPg=-1;bookUpd()}
 function closeBook(){$('#book').classList.remove('on')}
 $('#bookP').addEventListener('scroll',()=>{clearTimeout(bkT);bkT=setTimeout(bookUpd,80)},{passive:true});

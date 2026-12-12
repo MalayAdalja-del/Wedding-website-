@@ -426,6 +426,7 @@ let C={groom:{first:'Arjun',name:'Arjun Raghavan'},bride:{first:'Divya',name:'Di
  wedding:{iso:'2027-06-10T09:00:00+05:30',day:'THURSDAY',num:'10',month:'June 2027',short:'10 · 06 · 2027',time:'Muhurtham at 9:00 AM',city:'CHENNAI'},
  venue:{name:'Sri Lakshmi Kalyana Mandapam',addr:'T. Nagar, Chennai',maps:'https://www.google.com/maps/search/?api=1&query=T+Nagar+Chennai+kalyana+mandapam',travel:'Chennai Airport (MAA) · about 35 minutes'},
  rsvpBy:'Kindly reply by 10 May 2027',hashtag:'#ArjunDivyaKalyanam',
+ book:[`../cards/temple/kk01.jpg`],
  vibe:[['Muhurtham','9:00 to 10:30 AM, please be seated by 8:30'],['Wear','Silks and traditional wear, jasmine for the ladies at the entrance'],['Sapadu','A traditional lunch on banana leaf after the muhurtham'],['Stay','Rooms are held at a hotel nearby, just ask the family']],
  memories:[{img:'../cards/temple/bg03.jpg',cap:'Filter coffee',story:'<b>Chennai, 2020.</b> Two strangers, one office canteen, and an argument about the best filter coffee in town.'},{img:'../cards/temple/bg07.jpg',cap:'Margazhi',story:'<b>Margazhi, 2022.</b> A December kutcheri, a shared shawl, and both mothers quietly taking notes.'},{img:'../cards/temple/bg04.jpg',cap:'The yes',story:'<b>Pondicherry, 2026.</b> A walk on the promenade, a ring, and a very quick yes.'}],
  events:[{k:'mehendi',date:'2027-06-08',day:'Tuesday, 8 Jun',start:'16:00',end:'19:00',time:'4:00 PM',place:'Bride\'s home',dress:'Green and pink silks'},{k:'sangeet',date:'2027-06-08',day:'Tuesday, 8 Jun',start:'19:30',end:'22:30',time:'7:30 PM',place:'Mandapam courtyard',dress:'Festive, dance-ready'},{k:'baraat',date:'2027-06-09',day:'Wednesday, 9 Jun',start:'18:00',end:'20:00',time:'6:00 PM',place:'Temple street to the mandapam',dress:'Veshti and silk'},{k:'haldi',date:'2027-06-10',day:'Thursday, 10 Jun',start:'06:30',end:'07:30',time:'6:30 AM',place:'Mandapam',dress:'Yellow cotton'},{k:'pheras',date:'2027-06-10',day:'Thursday, 10 Jun',start:'09:00',end:'10:30',time:'9:00 AM',place:'Main mandapam',dress:'Kanjeevaram silk and veshti'},{k:'reception',date:'2027-06-10',day:'Thursday, 10 Jun',start:'19:00',end:'22:00',time:'7:00 PM',place:'Mandapam hall',dress:'Evening festive'}]};
@@ -690,7 +691,7 @@ function ics(list){const pad=n=>String(n).padStart(2,'0'),stamp=new Date().toISO
 
 // printed kankotri: the couple's own Canva pages, swipeable
 let lastPg=-1,bkT=0;
-function bookUpd(){const P=$('#bookP'),n=Math.round(P.scrollLeft/Math.max(1,P.clientWidth));$('#bookN').textContent=`Page ${n+1} of ${C.book.length}${n===0?' · swipe':''}`;if(n!==lastPg){if(lastPg>=0)pageTurn();lastPg=n}}
+function bookUpd(){const P=$('#bookP'),n=Math.round(P.scrollLeft/Math.max(1,P.clientWidth));$('#bookN').textContent=`Page ${n+1} of ${C.book.length}${n===0&&C.book.length>1?' · swipe':''}`;if(n!==lastPg){if(lastPg>=0)pageTurn();lastPg=n}}
 function openBook(){if(!Array.isArray(C.book)||!C.book.length)return;const P=$('#bookP');if(!P.children.length)P.innerHTML=C.book.map((u,k)=>`<div class="pg"><img src="${esc(u)}" alt="Kankotri page ${k+1}" loading="${k<2?'eager':'lazy'}"></div>`).join('');$('#book').classList.add('on');paper();P.scrollLeft=0;lastPg=-1;bookUpd()}
 function closeBook(){$('#book').classList.remove('on')}
 $('#bookP').addEventListener('scroll',()=>{clearTimeout(bkT);bkT=setTimeout(bookUpd,80)},{passive:true});
