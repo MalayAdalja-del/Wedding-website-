@@ -304,6 +304,18 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
 #book img{width:100%;max-height:76svh;object-fit:contain;border-radius:4px;box-shadow:0 22px 44px rgba(0,0,0,.6)}
 #book .x{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:14px;width:42px;height:42px;border-radius:50%;border:1px solid #d9bd84;background:rgba(251,246,236,.95);font-size:22px;color:var(--side);z-index:2;cursor:pointer}
 #book .cnt{color:#f1dfb2;text-align:center;margin-top:14px;font:600 10.5px var(--cin);letter-spacing:.22em;text-transform:uppercase}
+
+/* welcome: the couple from the Canva kankotri */
+#cpl{position:absolute;inset:0;z-index:92;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 20px calc(env(safe-area-inset-bottom) + 22px);background:radial-gradient(120% 80% at 50% 38%,#fffdf8,var(--paper2));transition:opacity .9s ease,visibility 0s .9s}
+#cpl.on{display:flex}#cpl.out{opacity:0;visibility:hidden}
+#cpl .k{font:600 10px var(--cin);letter-spacing:.28em;color:var(--gd);text-transform:uppercase;animation:cplIn 1.4s both}
+#cpl img{width:min(80vw,360px);height:min(52svh,500px);object-fit:contain;margin:.6svh 0 0;filter:drop-shadow(0 16px 18px rgba(90,50,20,.16));animation:cplIn 1.8s .15s cubic-bezier(.2,.7,.2,1) both}
+#cpl h1{font:400 clamp(42px,12.5vw,60px)/1.05 var(--script);color:var(--mr);margin-top:-1svh;animation:cplIn 1.6s .45s both}
+#cpl .d{font:600 11px var(--cin);letter-spacing:.22em;color:var(--mu);margin-top:.8svh;animation:cplIn 1.6s .6s both}
+#cpl .g{font:italic 18px var(--serif);color:var(--ink);margin-top:1.2svh;animation:cplIn 1.6s .7s both}
+#cpl button{margin-top:2.4svh;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--gd);background:var(--mr);color:#fbf1dc;font:600 11px var(--cin);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 22px -10px rgba(122,31,43,.6);animation:cplIn 1.6s .85s both}
+@keyframes cplIn{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){#cpl *{animation:none!important}}
 .door.l{border-color:#9cc3a8}.door.r{border-color:#e7a3ac}.door.l .go{background:#1f5a3c}.door.r .go{background:#a3182b}
 
 /* banana-leaf parcel */
@@ -406,7 +418,8 @@ img.trim{opacity:0;transition:opacity .6s}img.trim.ok{opacity:1}
   </div>
  </section>
 
- <div id="book" role="dialog" aria-modal="true" aria-label="Printed kankotri"><button class="x" id="bookX" aria-label="Close the kankotri">×</button><div class="pages" id="bookP"></div><p class="cnt" id="bookN"></p></div>
+ <div id="cpl" role="dialog" aria-label="Welcome"><span class="k">Together with their families</span><img alt="The bride and groom"><h1></h1><span class="d"></span><span class="g"></span><button type="button">Open your invitation</button></div>
+<div id="book" role="dialog" aria-modal="true" aria-label="Printed kankotri"><button class="x" id="bookX" aria-label="Close the kankotri">×</button><div class="pages" id="bookP"></div><p class="cnt" id="bookN"></p></div>
  <div id="det" role="dialog" aria-modal="true" aria-label="Wedding details"><div class="dp"><div class="grab"></div><button class="x" id="detX" aria-label="Close details">×</button><div id="detC"></div></div></div>
  <div id="stamp" aria-hidden="true"><div class="ws" id="ws"></div><p id="stampP">Seal collected</p></div>
  <canvas id="fx" aria-hidden="true"></canvas>
@@ -426,7 +439,7 @@ let C={groom:{first:'Arjun',name:'Arjun Raghavan'},bride:{first:'Divya',name:'Di
  wedding:{iso:'2027-06-10T09:00:00+05:30',day:'THURSDAY',num:'10',month:'June 2027',short:'10 · 06 · 2027',time:'Muhurtham at 9:00 AM',city:'CHENNAI'},
  venue:{name:'Sri Lakshmi Kalyana Mandapam',addr:'T. Nagar, Chennai',maps:'https://www.google.com/maps/search/?api=1&query=T+Nagar+Chennai+kalyana+mandapam',travel:'Chennai Airport (MAA) · about 35 minutes'},
  rsvpBy:'Kindly reply by 10 May 2027',hashtag:'#ArjunDivyaKalyanam',
- book:[`../cards/temple/kk01.jpg`],
+ book:[`../cards/temple/kk01.jpg`],couple:'../cards/couples/south.png',
  vibe:[['Muhurtham','9:00 to 10:30 AM, please be seated by 8:30'],['Wear','Silks and traditional wear, jasmine for the ladies at the entrance'],['Sapadu','A traditional lunch on banana leaf after the muhurtham'],['Stay','Rooms are held at a hotel nearby, just ask the family']],
  memories:[{img:'../cards/temple/bg03.jpg',cap:'Filter coffee',story:'<b>Chennai, 2020.</b> Two strangers, one office canteen, and an argument about the best filter coffee in town.'},{img:'../cards/temple/bg07.jpg',cap:'Margazhi',story:'<b>Margazhi, 2022.</b> A December kutcheri, a shared shawl, and both mothers quietly taking notes.'},{img:'../cards/temple/bg04.jpg',cap:'The yes',story:'<b>Pondicherry, 2026.</b> A walk on the promenade, a ring, and a very quick yes.'}],
  events:[{k:'mehendi',date:'2027-06-08',day:'Tuesday, 8 Jun',start:'16:00',end:'19:00',time:'4:00 PM',place:'Bride\'s home',dress:'Green and pink silks'},{k:'sangeet',date:'2027-06-08',day:'Tuesday, 8 Jun',start:'19:30',end:'22:30',time:'7:30 PM',place:'Mandapam courtyard',dress:'Festive, dance-ready'},{k:'baraat',date:'2027-06-09',day:'Wednesday, 9 Jun',start:'18:00',end:'20:00',time:'6:00 PM',place:'Temple street to the mandapam',dress:'Veshti and silk'},{k:'haldi',date:'2027-06-10',day:'Thursday, 10 Jun',start:'06:30',end:'07:30',time:'6:30 AM',place:'Mandapam',dress:'Yellow cotton'},{k:'pheras',date:'2027-06-10',day:'Thursday, 10 Jun',start:'09:00',end:'10:30',time:'9:00 AM',place:'Main mandapam',dress:'Kanjeevaram silk and veshti'},{k:'reception',date:'2027-06-10',day:'Thursday, 10 Jun',start:'19:00',end:'22:00',time:'7:00 PM',place:'Mandapam hall',dress:'Evening festive'}]};
@@ -697,6 +710,8 @@ function closeBook(){$('#book').classList.remove('on')}
 $('#bookP').addEventListener('scroll',()=>{clearTimeout(bkT);bkT=setTimeout(bookUpd,80)},{passive:true});
 $('#bookX').onclick=closeBook;$('#bookF').onclick=openBook;addEventListener('keydown',e=>{if(e.key==='Escape')closeBook()});
 if(Array.isArray(C.book)&&C.book.length)$('#bookF').hidden=false;
+(()=>{if(!C.couple)return;const o=document.getElementById('cpl');if(!o)return;o.querySelector('img').src=C.couple;o.querySelector('h1').textContent=`${C.groom.first} & ${C.bride.first}`;const w=C.wedding;o.querySelector('.d').textContent=w&&w.num?`${w.num} ${w.month}`:'';const to=new URLSearchParams(location.search).get('to');o.querySelector('.g').textContent=to?`Dear ${to.slice(0,60)}, you are invited`:'request the pleasure of your company';o.classList.add('on');o.querySelector('button').onclick=()=>{o.classList.add('out');setTimeout(()=>o.remove(),1000)}})();
+
 function openDet(){const fm=fam(),evs=myEvents();const mp=C.venue.maps||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.venue.name+' '+C.venue.addr));
  $('#detC').innerHTML=`<h3>${esc(g)} &amp; ${esc(b)}</h3><p>${esc(cap(C.wedding.day))}, ${esc(C.wedding.num)} ${esc(C.wedding.month)} · ${esc(C.wedding.time)}</p>
  <h4>With the blessings of</h4><p><b style="color:var(--side)">${esc(fm.host)}</b>${fm.other?`<br>and ${esc(fm.other)}`:''}</p>

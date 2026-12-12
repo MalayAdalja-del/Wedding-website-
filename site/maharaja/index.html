@@ -229,6 +229,18 @@ footer .tag{display:block;font:600 12px var(--cin);letter-spacing:.24em;color:va
 #kbP img{width:100%;max-width:520px;max-height:76svh;object-fit:contain;border-radius:4px;box-shadow:0 22px 44px rgba(0,0,0,.6)}
 #kbX{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--gd2);background:rgba(251,246,236,.95);font-size:22px;color:var(--mr);cursor:pointer;z-index:2}
 #kbN{color:#f1dfb2;text-align:center;margin-top:14px;font:600 10.5px var(--cin);letter-spacing:.22em;text-transform:uppercase}
+
+/* welcome: the couple from the Canva kankotri */
+#cpl{position:fixed;inset:0;z-index:95;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 20px calc(env(safe-area-inset-bottom) + 22px);background:radial-gradient(120% 80% at 50% 38%,#fffdf8,var(--paper2));transition:opacity .9s ease,visibility 0s .9s}
+#cpl.on{display:flex}#cpl.out{opacity:0;visibility:hidden}
+#cpl .k{font:600 10px var(--cin);letter-spacing:.28em;color:var(--gd);text-transform:uppercase;animation:cplIn 1.4s both}
+#cpl img{width:min(80vw,360px);height:min(52svh,500px);object-fit:contain;margin:.6svh 0 0;filter:drop-shadow(0 16px 18px rgba(90,50,20,.16));animation:cplIn 1.8s .15s cubic-bezier(.2,.7,.2,1) both}
+#cpl h1{font:400 clamp(42px,12.5vw,60px)/1.05 var(--script);color:var(--mr);margin-top:-1svh;animation:cplIn 1.6s .45s both}
+#cpl .d{font:600 11px var(--cin);letter-spacing:.22em;color:var(--mu);margin-top:.8svh;animation:cplIn 1.6s .6s both}
+#cpl .g{font:italic 18px var(--serif);color:var(--ink);margin-top:1.2svh;animation:cplIn 1.6s .7s both}
+#cpl button{margin-top:2.4svh;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--gd);background:var(--mr);color:#fbf1dc;font:600 11px var(--cin);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 22px -10px rgba(122,31,43,.6);animation:cplIn 1.6s .85s both}
+@keyframes cplIn{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){#cpl *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -346,6 +358,7 @@ footer .tag{display:block;font:600 12px var(--cin);letter-spacing:.24em;color:va
  </div></section>
 </main>
 <footer><img class="ep trim" src="../cards/kk/06.jpg" alt="" loading="lazy"><div class="wax" id="wax" aria-hidden="true"></div><span class="hl" lang="hi">आपकी उपस्थिति हमारा सौभाग्य होगी</span><span class="s gold" id="fS">We await your gracious presence</span><span id="fF"></span><span class="tag" id="fTag"></span></footer>
+<div id="cpl" role="dialog" aria-label="Welcome"><span class="k">Together with their families</span><img alt="The bride and groom"><h1></h1><span class="d"></span><span class="g"></span><button type="button">Open your invitation</button></div>
 <button id="kbF" hidden aria-label="View the printed kankotri">Kankotri</button>
 <div id="kbV" role="dialog" aria-modal="true" aria-label="Printed kankotri"><button id="kbX" aria-label="Close the kankotri">×</button><div id="kbP"></div><p id="kbN"></p></div>
 <button class="music" id="mus" aria-label="Play music" aria-pressed="false">♪</button>
@@ -357,7 +370,8 @@ let C={groom:{first:'Aarav',name:'Aarav Mehta'},bride:{first:'Ananya',name:'Anan
  wedding:{iso:'2027-02-14T20:15:00+05:30',day:'SUNDAY',num:'14',month:'February 2027',short:'14 · 02 · 2027',time:'Pheras at 8:15 PM',city:'AHMEDABAD, GUJARAT'},
  venue:{name:'Shubh Vatika Lawns',addr:'SG Highway, Thaltej, Ahmedabad',travel:'Ahmedabad Airport (AMD) · about 25 minutes',maps:'https://www.google.com/maps/search/?api=1&query=Shubh+Vatika+Lawns+SG+Highway+Ahmedabad'},
  rsvpBy:'Kindly reply by 20 January 2027',whatsapp:'',
-  book:[1,2,3,4,5].map(n=>`../cards/maharaja/kk0${n}.jpg`),
+  couple:'../cards/couples/north.png',
+ book:[1,2,3,4,5].map(n=>`../cards/maharaja/kk0${n}.jpg`),
  events:[{k:'ganesh',day:'Friday, 12 Feb',time:'9:00 AM'},{k:'haldi',day:'Friday, 12 Feb',time:'10:30 AM'},{k:'mehendi',day:'Friday, 12 Feb',time:'4:00 PM'},{k:'sangeet',day:'Saturday, 13 Feb',time:'7:30 PM'},{k:'pheras',day:'Sunday, 14 Feb',time:'8:15 PM'},{k:'reception',day:'Monday, 15 Feb',time:'7:30 PM'}]};
 const Q=new URLSearchParams(location.search);
 try{const m=Q.get('c');if(m){const o=JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g,'+').replace(/_/g,'/')))));delete o.__lite;delete o.theme;if(!o.book)C.book=[];
@@ -579,6 +593,7 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.t
 addEventListener('resize',()=>{const m=mc.getBoundingClientRect();if(m.width&&mc.width!==Math.round(m.width*Math.min(2,devicePixelRatio||1))){fit(mc);drawPalm()}});
 
 setLang(L);
+(()=>{if(!C.couple)return;const o=document.getElementById('cpl');if(!o)return;o.querySelector('img').src=C.couple;o.querySelector('h1').textContent=`${C.groom.first} & ${C.bride.first}`;const w=C.wedding;o.querySelector('.d').textContent=w&&w.num?`${w.num} ${w.month}`:'';const to=new URLSearchParams(location.search).get('to');o.querySelector('.g').textContent=to?`Dear ${to.slice(0,60)}, you are invited`:'request the pleasure of your company';o.classList.add('on');o.querySelector('button').onclick=()=>{o.classList.add('out');setTimeout(()=>o.remove(),1000)}})();
 (()=>{const B=C.book;if(!Array.isArray(B)||!B.length)return;const F=document.getElementById('kbF'),V=document.getElementById('kbV'),P=document.getElementById('kbP'),N=document.getElementById('kbN');F.hidden=false;
 const upd=()=>{const n=Math.round(P.scrollLeft/Math.max(1,P.clientWidth));N.textContent=`Page ${n+1} of ${B.length}${n===0?' · swipe':''}`};let t;
 P.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,80)},{passive:true});
