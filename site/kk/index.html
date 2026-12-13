@@ -121,7 +121,7 @@ figure.media figcaption{margin-top:14px;font:italic 300 15px/1.4 var(--txt);colo
 /* II celebrations (pan) */
 .cel{color:var(--onDeep)}
 .cel [data-sc-stage]{height:100svh;display:flex;align-items:center;overflow:hidden}
-.rail{--rt:max(12svh,calc(50svh - 250px));position:relative;display:flex;align-items:flex-start;gap:0;padding-left:calc(var(--fol) + 4vw);padding-right:10vw;height:100%;padding-top:var(--rt)}
+.rail{--rt:max(9svh,calc(50svh - 310px));position:relative;display:flex;align-items:flex-start;gap:0;padding-left:calc(var(--fol) + 4vw);padding-right:10vw;height:100%;padding-top:var(--rt)}
 .rail .thr{position:absolute;left:0;top:calc(var(--rt) + 26px);height:8px;width:100%;overflow:visible;pointer-events:none}
 .rail .thr path{stroke-width:3.6}
 .r-lead{flex:0 0 min(78vw,380px);padding-top:70px;padding-right:8vw}
@@ -205,6 +205,34 @@ figure.media figcaption{margin-top:14px;font:italic 300 15px/1.4 var(--txt);colo
 .day.tied .tag{animation:settle 1.8s cubic-bezier(.3,0,.3,1)}
 @keyframes settle{0%{transform:rotate(10deg)}28%{transform:rotate(-6deg)}52%{transform:rotate(3.5deg)}76%{transform:rotate(-1.4deg)}100%{transform:rotate(var(--r))}}
 .rail{width:max-content}
+
+/* photographic hero */
+.title.hero{padding:0;display:block;min-height:0}
+.hero .h-stage{height:100svh;overflow:hidden;background:var(--deep2)}
+.h-back{position:absolute;inset:-12% 0;will-change:transform}
+.h-plate{width:100%;height:100%;object-fit:cover;display:block;transform:scale(calc(1.14 - .1*var(--sc-p,0)));transform-origin:50% 60%}
+.h-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,4,4,.5) 0%,rgba(10,4,4,.05) 28%,rgba(10,4,4,.18) 45%,rgba(10,4,4,.66) 66%,rgba(10,4,4,.88) 100%)}
+.h-copy{position:absolute;left:0;right:0;bottom:9svh;color:#fbf2e2;z-index:2}
+.h-copy .with{font:italic 300 18px/1.4 var(--txt);color:rgba(251,242,226,.82)}
+.h-copy h1{font:400 clamp(62px,20vw,150px)/.95 var(--hand);color:#f6d895;margin:14px 0 6px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.h-copy h1 span{display:block}.h-copy h1 .amp{font:italic 300 .3em/1 var(--txt);color:#fbf2e2;margin:.1em 0 .1em .6em}.h-copy h1 .g2{padding-left:16vw}
+.h-two{position:absolute;left:0;right:0;bottom:0;padding:inherit}
+.h-two .inv{font:300 clamp(26px,7vw,44px)/1.2 var(--txt);max-width:16ch;letter-spacing:-.01em}
+.h-two .when{margin-top:20px;font:400 17px/1.5 var(--txt);color:rgba(251,242,226,.8)}.h-two .when b{display:block;font:400 20px var(--txt);color:#fbf2e2}
+.h-front{position:absolute;inset:-10% -4%;width:108%;height:120%;pointer-events:none;filter:blur(3px);z-index:3}
+#op::before{background:linear-gradient(180deg,rgba(10,4,4,.62),rgba(10,4,4,.2) 28%,rgba(10,4,4,.3) 70%,rgba(10,4,4,.78)),var(--plate) center/cover,var(--deep2)!important}
+/* celebrations over the softened scene */
+.cel-bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(18px) brightness(.34) saturate(1.25);pointer-events:none}
+.rail{z-index:1}
+.tag .ph{display:block;width:calc(100% + 44px);max-width:none;margin:-26px -22px 18px;aspect-ratio:4/3;object-fit:cover;position:relative;z-index:1}
+/* photographic chapters */
+.g-photo{position:relative;overflow:hidden;background:var(--deep2);color:#fbf2e2;--soft:rgba(251,242,226,.78);--line:var(--gold);--pa:var(--gold)}
+.g-photo>*:not(.bgw){position:relative;z-index:2}
+.bgw{position:absolute;inset:-10% 0;z-index:0}
+.bgp{width:100%;height:100%;object-fit:cover;display:block}
+.g-photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,4,4,.78),rgba(10,4,4,.5) 45%,rgba(10,4,4,.72));pointer-events:none}
+.g-photo .reply,.g-photo .card{--pa:var(--pa2)}
+.hands{margin:0 0 26px}.hands img{display:block;height:min(34svh,360px);aspect-ratio:4/5;object-fit:cover;box-shadow:0 1px 1px rgba(0,0,0,.15),0 24px 40px -18px rgba(0,0,0,.45)}
 @media (min-width:860px){
  :root{--fol:56px}
  .inv-grid{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:7vw}
@@ -276,7 +304,7 @@ const PAL={maroon:{deep:'#3d0b20',deep2:'#1f0510',paper:'#f5e8d3',onDeep:'#f6e7c
  pinkgold:{deep:'#5c2128',deep2:'#36111a',paper:'#f7e9e0',onDeep:'#f9e9e0',onDeepSoft:'rgba(249,233,224,.72)',onPaper:'#4b2317',onPaperSoft:'#86594a',gold:'#e7b26a',pa:'#93591f',tA:'#c8102e',tB:'#e7b553'},
  south:{deep:'#6e1217',deep2:'#3a070a',paper:'#fbf0dc',onDeep:'#fbeed6',onDeepSoft:'rgba(251,238,214,.72)',onPaper:'#4a0e10',onPaperSoft:'#87584a',gold:'#eab452',pa:'#8e1a1d',tA:'#eab452',tB:'#fff3d6'},
  vintage:{deep:'#2f3a24',deep2:'#172012',paper:'#efe8d6',onDeep:'#efe8d6',onDeepSoft:'rgba(239,232,214,.68)',onPaper:'#2c3622',onPaperSoft:'#66694f',gold:'#dccb9c',pa:'#4b5a3c',tA:'#b3343c',tB:'#efe8d6'}}[key];
-for(const k in PAL)R.setProperty('--'+k,PAL[k]);
+for(const k in PAL)R.setProperty('--'+k,PAL[k]);R.setProperty('--pa2',PAL.pa);
 R.setProperty('--sc-canvas',PAL.deep);R.setProperty('--sc-surface',PAL.deep2);R.setProperty('--sc-ink',PAL.onDeep);R.setProperty('--sc-ink-soft',PAL.onDeepSoft);R.setProperty('--sc-accent',PAL.gold);R.setProperty('--sc-accent-ink',PAL.deep);
 document.querySelector('meta[name=theme-color]').content=PAL.deep;
 document.title=`${b.first} & ${g.first}, you are invited`;
@@ -284,6 +312,10 @@ const rope=dd=>`<path class="ra" d="${dd}"/><path class="rb" d="${dd}"/>`;
 const knotG=`<g>${rope('M12 20c0-8 16-8 16 0s-16 8-16 0')}<circle cx="20" cy="20" r="4.4" fill="var(--tA)" stroke="var(--tB)" stroke-width="1.5"/></g>`;
 const sur=n=>{const p=String(n||'').trim().split(/\s+/);return p.length>1?p[p.length-1]:''};
 const famB=sur(b.name),famG=sur(g.name);
+const abs=u=>new URL(u,location.href).href;const PLATE=abs(`../cards/photos/plate-${key}.jpg`);
+const PHE={haldi:'ev-haldi',mehendi:'ev-mehendi',sangeet:'ev-sangeet',pheras:'ev-pheras',wedding:'ev-pheras',reception:'ev-reception'};
+const phEv=k=>PHE[k]?abs(`../cards/photos/${PHE[k]}.jpg`):'';const VENUE=abs('../cards/photos/venue.jpg'),HANDS=abs('../cards/photos/hands.jpg');
+R.setProperty('--plate',`url("${PLATE}")`);
 const city=String(W.city||'').split(',')[0].trim().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())||String(V.addr||'').split(',').pop().trim();
 const list=(C.events||[]).filter(e=>e&&e.k);
 const SM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -294,15 +326,15 @@ const it=(n,t)=>`<div class="it-t"><span data-sc-reveal="up" data-sc-reveal-at="
 const par=[C.brideParents,C.groomParents].filter(Boolean);
 const H=[];
 // title page
-H.push(`<section class="title g-deep pad" id="s-title" data-sc-act="flow" aria-label="${esc(b.first)} and ${esc(g.first)}"><p class="with">Together with their families</p><h1><span class="write">${esc(b.first)}</span><span class="amp">and</span><span class="g2"><span class="write" style="animation-delay:1.1s">${esc(g.first)}</span></span></h1><p class="inv">invite you to celebrate their wedding</p><p class="when"><b>${dateLong}</b>${esc(city)}</p></section>`);
+H.push(`<section class="title hero" id="s-title" data-sc-act="pin" data-sc-span="2.4" aria-label="${esc(b.first)} and ${esc(g.first)}"><div data-sc-stage class="h-stage"><div class="h-back" data-sc-parallax="-1.6"><img class="h-plate" src="${PLATE}" alt="" fetchpriority="high"></div><div class="h-scrim" aria-hidden="true"></div><div class="h-copy pad"><div data-sc-cue="0 0.5 0"><p class="with">together with their families</p><h1><span class="write">${esc(b.first)}</span><span class="amp">and</span><span class="g2"><span class="write" style="animation-delay:1.1s">${esc(g.first)}</span></span></h1></div><div class="h-two" data-sc-cue="0.42 0.97 0.14 0.08"><p class="inv">invite you to celebrate their wedding</p><p class="when"><b>${dateLong}</b>${esc(city)}</p></div></div><canvas class="h-front" data-sc-parallax="1.5" aria-hidden="true"></canvas></div></section>`);
 // I invitation
-H.push(`<section class="ch g-paper pad" data-sc-act="flow" data-ch="१" data-fol="The invitation" aria-labelledby="h1i">${it('१','<span id="h1i">The invitation</span>')}<div class="inv-grid"><div class="prose"><p class="shl" lang="sa">॥ श्री गणेशाय नमः ॥</p><p>With the blessings of our elders, ${par.length?par.map(p=>`<span class="pn">${esc(p)}</span>`).join(' and '):'our families'} invite you to the wedding of their children, ${esc(b.name)} and ${esc(g.name)}.</p><p>Your presence is the blessing we hope for most.</p></div><figure class="media">${card(d.single?1:2,d.invite())}<figcaption>The printed kankotri</figcaption></figure></div></section>`);
+H.push(`<section class="ch g-paper pad" data-sc-act="flow" data-ch="१" data-fol="the invitation" aria-labelledby="h1i">${it('१','<span id="h1i">the invitation</span>')}<div class="inv-grid"><div class="prose"><p class="shl" lang="sa">॥ श्री गणेशाय नमः ॥</p><p>With the blessings of our elders, ${par.length?par.map(p=>`<span class="pn">${esc(p)}</span>`).join(' and '):'our families'} invite you to the wedding of their children, ${esc(b.name)} and ${esc(g.name)}.</p><p>Your presence is the blessing we hope for most.</p></div><figure class="media">${card(d.single?1:2,d.invite())}<figcaption>the printed kankotri</figcaption></figure></div></section>`);
 // II celebrations: the peak, a rail of days hanging from the thread
-if(list.length)H.push(`<section class="cel g-deep" id="s-cel" data-sc-act="pan" data-sc-span="${list.length+2}" data-ch="२" data-fol="The celebrations" aria-labelledby="h2c"><div data-sc-stage><div class="rail" data-sc-pan="0.04"><svg class="thr" aria-hidden="true"></svg><div class="r-lead"><div class="it-t"><span class="n" aria-hidden="true">२</span><h2 id="h2c">The celebrations</h2></div><p>${list.length>1?`${list.length} celebrations, strung on one thread.`:'One celebration, and you are in it.'}</p></div>${list.map((e,i)=>{const q=evDate(e);return`<div class="day" style="--r:${[-2.2,1.6,-1.2,2,-1.6,1.2][i%6]}deg"><svg class="kn" viewBox="0 0 40 40" aria-hidden="true">${knotG}</svg><span class="str" aria-hidden="true"></span><button class="tag" type="button" data-ev="${i}"><span class="d"><b>${q.n}</b><span>${q.ml}<br>${esc(q.w)}</span></span><h3>${esc(evName(e))}</h3><p>${esc(e.time||'')}<br><i>${esc(e.place||V.name||'')}</i></p><u>Directions and calendar</u></button></div>`}).join('')}<p class="r-end">Tap any day for directions, or to add it to your calendar.</p></div></div></section>`);
+if(list.length)H.push(`<section class="cel g-deep" id="s-cel" data-sc-act="pan" data-sc-span="${list.length+2}" data-ch="२" data-fol="the celebrations" aria-labelledby="h2c"><div data-sc-stage><img class="cel-bg" src="${PLATE}" alt="" aria-hidden="true"><div class="rail" data-sc-pan="0.04"><svg class="thr" aria-hidden="true"></svg><div class="r-lead"><div class="it-t"><span class="n" aria-hidden="true">२</span><h2 id="h2c">the celebrations</h2></div><p>${list.length>1?`${list.length} celebrations, strung on one thread.`:'One celebration, and you are in it.'}</p></div>${list.map((e,i)=>{const q=evDate(e);return`<div class="day" style="--r:${[-2.2,1.6,-1.2,2,-1.6,1.2][i%6]}deg"><svg class="kn" viewBox="0 0 40 40" aria-hidden="true">${knotG}</svg><span class="str" aria-hidden="true"></span><button class="tag" type="button" data-ev="${i}">${phEv(e.k)?`<img class="ph" src="${phEv(e.k)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="d"><b>${q.n}</b><span>${q.ml}<br>${esc(q.w)}</span></span><h3>${esc(evName(e))}</h3><p>${esc(e.time||'')}<br><i>${esc(e.place||V.name||'')}</i></p><u>Directions and calendar</u></button></div>`}).join('')}<p class="r-end">Tap any day for directions, or to add it to your calendar.</p></div></div></section>`);
 // III day and place
-H.push(`<section class="ch g-paper pad" data-sc-act="flow" data-ch="३" data-fol="The day and the place" aria-labelledby="h3d">${it('३','<span id="h3d">The day and the place</span>')}<div class="day-grid">${d.single?'':`<figure class="media">${card(5,d.sdZone())}<figcaption>Save the date</figcaption></figure>`}<div class="dtext"><div class="big" data-sc-reveal="up" data-sc-reveal-at="0.1 0.32"><b>${dt.getDate()}</b></div><p class="dayline">${MON[dt.getMonth()]} ${dt.getFullYear()}<i>${DAYS[dt.getDay()]}, ${esc(tm)}</i></p>${daysLeft>0?`<p class="togo"><span data-sc-count="0 ${daysLeft}" data-sc-count-at="0.18 0.5">${daysLeft}</span> ${daysLeft===1?'day':'days'} to go</p>`:''}<a class="lnk" data-act="cal" href="#">Add it to your calendar</a><div class="place"><p class="k">At</p><h3>${esc(V.name||'')}</h3><p class="a">${esc(V.addr||'')}</p><a class="lnk" data-act="map" href="#">Get directions</a></div></div></div></section>`);
+H.push(`<section class="ch g-photo pad" data-sc-act="flow" data-ch="३" data-fol="the day and the place" aria-labelledby="h3d"><div class="bgw" data-sc-parallax="1.4" aria-hidden="true"><img class="bgp" src="${VENUE}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${PLATE}'"></div>${it('३','<span id="h3d">the day and the place</span>')}<div class="day-grid">${d.single?'':`<figure class="media">${card(5,d.sdZone())}<figcaption>save the date</figcaption></figure>`}<div class="dtext"><div class="big" data-sc-reveal="up" data-sc-reveal-at="0.1 0.32"><b>${dt.getDate()}</b></div><p class="dayline">${MON[dt.getMonth()]} ${dt.getFullYear()}<i>${DAYS[dt.getDay()]}, ${esc(tm)}</i></p>${daysLeft>0?`<p class="togo"><span data-sc-count="0 ${daysLeft}" data-sc-count-at="0.18 0.5">${daysLeft}</span> ${daysLeft===1?'day':'days'} to go</p>`:''}<a class="lnk" data-act="cal" href="#">Add it to your calendar</a><div class="place"><p class="k">At</p><h3>${esc(V.name||'')}</h3><p class="a">${esc(V.addr||'')}</p><a class="lnk" data-act="map" href="#">Get directions</a></div></div></div></section>`);
 // IV reply
-H.push(`<section class="ch g-deep pad rs" id="reply" data-sc-act="flow" data-ch="४" data-fol="Your reply" aria-labelledby="h4r">${it('४','<span id="h4r">Your reply</span>')}<div class="rep-grid">${d.single?'':`<figure class="media">${card(4,d.rsZone())}<figcaption>A blessing from the families</figcaption></figure>`}<form class="reply" id="rf" novalidate><h3>Will you join us?</h3><p class="by">${esc(C.rsvpBy||'')}</p>
+H.push(`<section class="ch g-photo pad rs" id="reply" data-sc-act="flow" data-ch="४" data-fol="your reply" aria-labelledby="h4r"><div class="bgw" data-sc-parallax="1.4" aria-hidden="true"><img class="bgp" src="${PLATE}" alt="" loading="lazy"></div>${it('४','<span id="h4r">your reply</span>')}<div class="rep-grid">${d.single?'':`<figure class="media">${card(4,d.rsZone())}<figcaption>a blessing from the families</figcaption></figure>`}<form class="reply" id="rf" novalidate><h3>Will you join us?</h3><p class="by">${esc(C.rsvpBy||'')}</p>
 <label class="f">Your name<input id="rN" required autocomplete="name" value="${esc(guest)}"></label>
 <span class="f" id="rcL">How many of you?</span><div class="step" role="group" aria-labelledby="rcL"><button type="button" data-st="-1" aria-label="One less">−</button><output id="rC" aria-live="polite">2</output><button type="button" data-st="1" aria-label="One more">+</button></div>
 ${list.length?`<span class="f" id="chL">Which celebrations?</span><div class="chips" role="group" aria-labelledby="chL">${list.map((x,i)=>`<button type="button" aria-pressed="true" data-ch="${i}">${esc(evName(x))}</button>`).join('')}</div>`:''}
@@ -310,7 +342,7 @@ ${list.length?`<span class="f" id="chL">Which celebrations?</span><div class="ch
 <button class="btn" type="submit">Send reply on WhatsApp</button><button class="no" type="button" id="rNo">We can't make it</button></form>
 <div class="thanks" role="status"><b>Thank you</b><p>WhatsApp is opening with your reply ready to send.</p></div></div></section>`);
 // colophon: the thread ties the names
-H.push(`<section class="colo g-paper" id="s-colo" data-sc-act="pin" data-sc-span="1.5" aria-label="With love"><div data-sc-stage><div class="tie"><svg aria-hidden="true"></svg><span>${esc(b.first)}</span><span>${esc(g.first)}</span></div><p>${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}${city?', '+esc(city):''}</p><p class="s">With love, ${famB&&famG&&famB!==famG?`the ${esc(famB)} and ${esc(famG)} families`:'our families'}</p><p class="fine">If you have not replied yet, <a href="#reply">send your reply here</a>.<br>Invitation by <a href="../" target="_blank" rel="noopener">Kankotri Studio</a></p></div></section>`);
+H.push(`<section class="colo g-paper" id="s-colo" data-sc-act="pin" data-sc-span="1.5" aria-label="With love"><div data-sc-stage><figure class="hands"><img src="${HANDS}" alt="The couple's hands tied with a red and gold thread" loading="lazy" onerror="this.parentNode.remove()"></figure><div class="tie"><svg aria-hidden="true"></svg><span>${esc(b.first)}</span><span>${esc(g.first)}</span></div><p>${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}${city?', '+esc(city):''}</p><p class="s">With love, ${famB&&famG&&famB!==famG?`the ${esc(famB)} and ${esc(famG)} families`:'our families'}</p><p class="fine">If you have not replied yet, <a href="#reply">send your reply here</a>.<br>Invitation by <a href="../" target="_blank" rel="noopener">Kankotri Studio</a></p></div></section>`);
 const story=$('#story');story.innerHTML=H.join('');
 // cards and names come alive when their chapter arrives
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.2});
@@ -377,6 +409,11 @@ let live=0;const watch=()=>{if(!live)return;frame();requestAnimationFrame(watch)
 let rz=0;const relay=()=>{clearTimeout(rz);rz=setTimeout(()=>{layRail();layTie();frame()},150)};addEventListener('resize',relay);
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=(e.clientX/innerWidth-.5)*-8;ty=(e.clientY/innerHeight-.5)*-6;req()},{passive:true});
 addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tx=Math.max(-8,Math.min(8,-e.gamma/4));ty=Math.max(-6,Math.min(6,-(e.beta-45)/5));req()},{passive:true});
+// hero front plane: large soft petals that pass in front of the scene
+(()=>{const cv=document.querySelector('.h-front');if(!cv)return;const PC=key==='maroon'?['#f2a541','#e0622a','#b3122e','#f6cf7a']:key==='pinkgold'?['#f4b6c2','#e78fa5','#f9dfe4','#d6a45a']:key==='south'?['#ffffff','#f6f1e1','#e08a2e','#f2c14e']:['#ffffff','#f3e9d2','#c9d6b4','#f7d6e0'];
+ const paint=()=>{const w=cv.width=Math.round(cv.offsetWidth*devicePixelRatio),h=cv.height=Math.round(cv.offsetHeight*devicePixelRatio);const g=cv.getContext('2d');let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let i=0;i<9;i++){const side=i%2;const x=side?w-r()*w*.22:r()*w*.22,y=h*.08+r()*h*.95,rr=(16+r()*22)*devicePixelRatio;g.save();g.translate(x,y);g.rotate(r()*6.28);g.globalAlpha=.9;g.fillStyle=PC[i%PC.length];g.beginPath();g.ellipse(0,0,rr,rr*.56,0,0,6.29);g.fill();g.restore()}};
+ paint();addEventListener('resize',paint)})();
 const SC=window.ScrollCraft?ScrollCraft.mount(document.body):null;
 layRail();layTie();frame();(document.fonts&&document.fonts.ready||Promise.resolve()).then(relay);
 const cdTick=()=>{let s=Math.max(0,Math.floor((dt-Date.now())/1000));const dd=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600);s%=3600;const mm=Math.floor(s/60);const el=document.getElementById('cd1');if(el)el.innerHTML=[[dd,'Days'],[hh,'Hours'],[mm,'Mins']].map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')};cdTick();setInterval(cdTick,30000);
@@ -433,7 +470,7 @@ function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.y<cv.height
   for(let i=0;i<n;i++){let x=rnd()*w,y=rnd()*h;if(!edge&&(y<h*.17||y>h*.86)&&x>w*.2&&x<w*.8)continue;if(edge){const sd=i%4;x=sd<2?(sd?w-rnd()*w*.16:rnd()*w*.16):rnd()*w;y=sd<2?rnd()*h:(sd===2?rnd()*h*.12:h-rnd()*h*.14)}
    const r=(big?14+rnd()*12:4+rnd()*6)*devicePixelRatio;g.save();g.translate(x,y);g.rotate(rnd()*6.28);g.globalAlpha=big?.85:.38+rnd()*.3;g.fillStyle=COL[i%COL.length];
    g.beginPath();g.ellipse(0,0,r,r*.56,0,0,Math.PI*2);g.fill();g.globalAlpha*=.35;g.fillStyle='#000';g.beginPath();g.ellipse(r*.15,r*.2,r*.7,r*.3,0,0,Math.PI*2);g.fill();g.restore()}};
- const paint=()=>{draw(far,52,false,false);draw(near,7,true,true)};paint();addEventListener('resize',paint);
+ const paint=()=>{draw(far,14,false,false);draw(near,7,true,true)};paint();addEventListener('resize',paint);
  let ix=0,iy=0,ox=0,oy=0;
  addEventListener('pointermove',e=>{ix=(e.clientX/innerWidth-.5)*2;iy=(e.clientY/innerHeight-.5)*2},{passive:true});
  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;ix=Math.max(-1,Math.min(1,e.gamma/25));iy=Math.max(-1,Math.min(1,(e.beta-45)/25))},{passive:true});

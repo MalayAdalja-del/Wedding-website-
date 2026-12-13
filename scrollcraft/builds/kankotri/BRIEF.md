@@ -46,3 +46,12 @@ Signature move: the kalava thread. Untie it to open; it carries the days in chap
 - Found and fixed: day tags stayed untied when the rail coasted to a stop after the last scroll event (now watched every frame while the act is on screen); the colophon knot landed on a letter (now placed in the measured gap between the names); under reduced motion the rail became a sideways strip that was easy to miss (now stacked).
 - Feel check, cold: title warm, I calm, II festive and playful (largest change, most scroll room), III certain, IV involved, colophon tender and settled. Matches the intended curve.
 - Not verified: a real iPhone or Android device; web fonts (blocked in the test machine).
+
+## Round 3: interviewed brief (supersedes the self-authored parts above)
+Asked Malay directly. Not premium: flat colour backgrounds, the opening, template feel, celebrations and reply, scroll craft overall. World: cinematic photography. Reference: Vuristudio (lowercase, handcrafted, "a beautiful beginning"). Assets: AI generation (Vercel AI Gateway refused the connection with 401, so Canva AI per his choice).
+- Grammar: chaptered, but every chapter now lands on a photographic ground instead of flat colour (the interview overrides the title-page-without-media rule).
+- Hero: pinned, three planes. Back: the design's own generated scene (haveli courtyard, rose pavilion, temple mandapam, misty garden), slow zoom and parallax. Mid: names at 1x over a scrim. Front: large blurred petals at a faster rate. Two beats: names, then the invitation line and date.
+- Opening: the tied printed card sits inside the same photograph, so untying it lands in the scene.
+- Celebrations: the scene softened behind the rail; each tag carries its event photograph.
+- Day and place: over the venue photograph. Reply: over the design's scene. Colophon: photograph of the couple's hands tied with the kalava above the tied names.
+- Lowercase chapter titles, per the reference.
