@@ -107,6 +107,14 @@ body.lock{overflow:hidden;height:100svh}
 .title .when b{display:block;font:400 19px var(--txt);color:var(--onDeep)}
 /* chapter openings */
 .ch{padding-top:14svh;padding-bottom:12svh}
+.c3d [data-sc-stage]{height:100svh;overflow:hidden;background:#1b0d16}
+.c3v{position:absolute;inset:0}.c3v canvas{display:block}
+.c3h{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 9svh);z-index:2;text-align:center;padding:0 7%;color:#fff8ec;text-shadow:0 2px 18px rgba(60,20,10,.55);transition:opacity .3s}
+.c3h h2{font:400 clamp(40px,11vw,72px)/1 var(--hand,Georgia,serif)}.c3h p{display:inline-block;font:400 15px/1.5 var(--txt,system-ui);margin-top:12px;padding:6px 14px;border-radius:20px;background:rgba(30,12,24,.4);text-shadow:none}
+.c3c{position:absolute;left:6%;right:6%;bottom:calc(env(safe-area-inset-bottom) + 6svh);z-index:2;text-align:center;padding:16px 18px;border-radius:20px;background:rgba(30,12,24,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff4e2;font:italic 400 19px/1.4 var(--serif,Georgia,serif);opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s}
+.c3c.on{opacity:1;transform:none}
+@media (min-width:900px){.c3c{left:30%;right:30%}}
+
 .w3d{padding-top:10svh;padding-bottom:10svh}
 .w3c{position:relative;display:block;max-width:520px;margin:0 auto;border-radius:22px;overflow:hidden;color:#fbf3e4;text-decoration:none;box-shadow:0 30px 60px -30px rgba(0,0,0,.7),0 0 0 1px color-mix(in oklab,var(--gold) 55%,transparent)}
 .w3c img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
@@ -403,6 +411,10 @@ const PH=(Array.isArray(C.photos)?C.photos:[]).filter(u=>typeof u==='string'&&/^
 const DEMO=!Q.get('c');const SLIDES=PH.length?PH.map(u=>({u,c:''})):DEMO?[{u:HANDS,c:'the thread that ties us'},{u:phEv('pheras'),c:'seven promises'},{u:phEv('sangeet'),c:'a night of music'},{u:phEv('mehendi'),c:'henna and laughter'}].filter(x=>x.u):[];
 if(SLIDES.length&&!H.some(x=>/our story|our moments/.test(x))){const ri=H.findIndex(x=>x.includes('id="reply"'));
  H.splice(ri<0?H.length:ri,0,`<section class="ch g-deep pad sld" data-sc-act="flow" data-ch="❀" data-fol="our moments" aria-labelledby="hSl"><h2 id="hSl" class="sl-h">our moments</h2><div class="sl" role="region" aria-roledescription="slideshow" aria-label="Photos of the couple"><div class="sl-v">${SLIDES.map((x,i)=>`<figure class="sl-f${i?'':' on'}" aria-hidden="${i?'true':'false'}"><img src="${esc(x.u)}" alt="${esc(x.c||'Photo of '+b.first+' and '+g.first)}" loading="lazy">${x.c?`<figcaption>${esc(x.c)}</figcaption>`:''}</figure>`).join('')}</div><div class="sl-c"><button type="button" class="sl-p" aria-label="Previous photo">‹</button><div class="sl-d">${SLIDES.map((x,i)=>`<button type="button" aria-label="Photo ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><button type="button" class="sl-n" aria-label="Next photo">›</button></div></div></section>`)}
+// 3D showpiece per design: a pinned scene section, mounted lazily from kits/<module>.js
+const C3D={goa:{m:'beach3d',fol:'the sangeet',h:'a sangeet by the sea',sub:'Keep scrolling: the sun sets, the lights come on.',cap:`${esc(b.first)} and ${esc(g.first)} under the stars, and the whole beach dancing`}};
+const C3=C3D[key];
+if(C3){const ri=H.findIndex(x=>x.includes('id="reply"'));H.splice(ri<0?H.length:ri,0,`<section class="c3d" id="c3d" data-sc-act="pin" data-sc-span="2.8" data-ch="✦" data-fol="${C3.fol}" aria-labelledby="c3h"><div data-sc-stage><div class="c3v" role="img" aria-label="${C3.h}"></div><div class="c3h"><h2 id="c3h">${C3.h}</h2><p>${C3.sub}</p></div><p class="c3c">${C3.cap}</p></div></section>`)}
 const story=$('#story');story.innerHTML=H.join('');
 {const sl=story.querySelector('.sl');if(sl){const F=[...sl.querySelectorAll('.sl-f')],Dd=[...sl.querySelectorAll('.sl-d button')];let n=0,tm=0,vis=false;const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const go=k=>{n=(k+F.length)%F.length;F.forEach((f,i)=>{f.classList.toggle('on',i===n);f.setAttribute('aria-hidden',i!==n)});Dd.forEach((d,i)=>d.setAttribute('aria-current',i===n))};
@@ -410,6 +422,9 @@ const story=$('#story');story.innerHTML=H.join('');
  sl.querySelector('.sl-p').onclick=()=>{go(n-1);auto()};sl.querySelector('.sl-n').onclick=()=>{go(n+1);auto()};Dd.forEach((d,i)=>d.onclick=()=>{go(i);auto()});
  let sx=null;sl.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});sl.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(n+(dx<0?1:-1));auto()}sx=null});
  new IntersectionObserver(es=>{vis=es[0].isIntersecting;auto()}).observe(sl)}}if(KIT&&KIT.after)KIT.after(story,CTX);
+if(C3){const sec=story.querySelector('#c3d');if(sec){let gl=false;try{const t=document.createElement('canvas');gl=!!(t.getContext('webgl2')||t.getContext('webgl'))}catch(e){}
+ if(!gl)sec.remove();else new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();import(`/kk/kits/${C3.m}.js`).then(m=>m.mount(sec.querySelector('.c3v'),sec,{onProgress:p=>{sec.querySelector('.c3c').classList.toggle('on',p>.82);sec.querySelector('.c3h').style.opacity=String(1-Math.min(1,Math.max(0,(p-.3)/.2)))}})).catch(()=>sec.remove())},{rootMargin:'700px'}).observe(sec)}}
+
 // cards and names come alive when their chapter arrives
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.2});
 story.querySelectorAll('section').forEach(s=>io.observe(s));

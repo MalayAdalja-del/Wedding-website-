@@ -2,7 +2,7 @@
    revealing a gold couple in lamplight. Built entirely in code with three.js. */
 import * as THREE from '/vendor/three/three.module.js';
 
-function cutout(src) {
+export function cutout(src) {
   return new Promise((ok, no) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onerror = no; im.onload = () => {
     const W = im.naturalWidth, H = im.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); const D = x.getImageData(0, 0, W, H), d = D.data;
