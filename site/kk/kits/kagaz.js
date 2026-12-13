@@ -20,7 +20,7 @@ KITS.kagaz = (() => {
     const ld = document.createElement('div'); ld.className = 'kg-ld'; ld.setAttribute('role', 'status');
     ld.innerHTML = `<div class="kg-fold" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="kg-lt">Folding the palace</p><p class="kg-pc"><b>0</b>%</p>`;
     op.appendChild(ld); w.classList.add('wait');
-    const srcs = [c.d.scene.plate, '../cards/kagaz/court.jpg', '../cards/kagaz/ganesh.jpg', '../cards/kagaz/mandap.jpg'];
+    const srcs = [c.d.scene.plate, '../cards/kagaz/court.jpg', '../cards/kagaz/ganesh.jpg', '../cards/kagaz/mandap.jpg', '../cards/kagaz/couple.jpg'];
     let done = 0, shown = 0; const t0 = performance.now(), pc = ld.querySelector('b');
     srcs.forEach(u => { const im = new Image(); im.onload = im.onerror = () => done++; im.src = u; });
     const step = () => { const real = done / srcs.length * 100, time = Math.min(100, (performance.now() - t0) / 16);
@@ -41,13 +41,14 @@ KITS.kagaz = (() => {
   function sections(H, c) {
     const { esc, b, g, dt, MON, city, list, evName, evDate, V, par } = c;
     const ti = H.findIndex(x => x.includes('id="s-title"'));
-    if (ti > -1) H[ti] = `<section class="kg-hero" id="s-title" data-sc-act="pin" data-sc-span="5" aria-label="${esc(b.first)} and ${esc(g.first)}"><div data-sc-stage>
+    if (ti > -1) H[ti] = `<section class="kg-hero" id="s-title" data-sc-act="pin" data-sc-span="6" aria-label="${esc(b.first)} and ${esc(g.first)}"><div data-sc-stage>
       <span class="kg-pill">${esc(ini(c))}</span>
-      <div class="kg-view"><img class="kg-world" src="${c.d.scene.plate}" alt="A royal wedding made of folded paper: a palace, the mandap and a baraat with elephants"><img class="kg-close kg-c" src="../cards/kagaz/court.jpg" alt="The paper palace courtyard, with a lotus pond and a decorated elephant" loading="lazy"><img class="kg-close kg-g" src="../cards/kagaz/ganesh.jpg" alt="A paper Ganesh shrine with diyas and lotuses" loading="lazy"><img class="kg-close kg-m" src="../cards/kagaz/mandap.jpg" alt="The paper bride and groom at the sacred fire in the mandap" loading="lazy"></div>
+      <div class="kg-view"><img class="kg-world" src="${c.d.scene.plate}" alt="A royal wedding made of folded paper: a palace, the mandap and a baraat with elephants"><img class="kg-close kg-c" src="../cards/kagaz/court.jpg" alt="The paper palace courtyard, with a lotus pond and a decorated elephant" loading="lazy"><img class="kg-close kg-g" src="../cards/kagaz/ganesh.jpg" alt="A paper Ganesh shrine with diyas and lotuses" loading="lazy"><img class="kg-close kg-m" src="../cards/kagaz/mandap.jpg" alt="The paper bride and groom at the sacred fire in the mandap" loading="lazy"><img class="kg-close kg-k" src="../cards/kagaz/couple.jpg" alt="A close-up of the paper bride and groom, garlanded, with a diya glowing between them" loading="lazy"></div>
       <div class="kg-cap" data-at="0"><p class="sh" lang="sa">॥ शुभ विवाह ॥</p><h1><span>${esc(b.first)}</span><i aria-hidden="true">♥</i><span>${esc(g.first)}</span></h1><p>two souls, seven vows, one forever</p><p class="cue">scroll to walk in</p></div>
       <div class="kg-cap sm" data-at="1"><p class="sh" lang="sa">॥ श्री गणेशाय नमः ॥</p><p>with the blessings of Shri Ganesh and our elders${par.length ? `, ${par.map(esc).join(' and ')}` : ''}</p></div>
       <div class="kg-cap sm" data-at="2"><p>invite you to the wedding of ${esc(b.first)} and ${esc(g.first)}</p><p class="d">${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}${city ? ', ' + esc(city) : ''}</p></div>
       <div class="kg-cap sm" data-at="3"><p>seven vows around the sacred fire, and a seat kept for you</p></div>
+      <div class="kg-cap sm" data-at="4"><p class="sh" lang="sa">॥ शुभ मंगलम् ॥</p><p>${esc(b.first)} and ${esc(g.first)}, together for this life and the next</p></div>
     </div></section>`;
     const ci = H.findIndex(x => x.includes('id="s-cel"'));
     if (ci > -1) H[ci] = `<section class="ch g-paper pad kg-cel" data-sc-act="flow" data-ch="२" data-fol="the celebrations" aria-labelledby="kgC">
@@ -64,7 +65,7 @@ KITS.kagaz = (() => {
     const yt = u => { const m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m && m[1]; };
     const film = C.film ? (yt(C.film) ? `<button type="button" class="kg-play" data-yt="${yt(C.film)}" aria-label="Play our film"><img src="https://i.ytimg.com/vi/${yt(C.film)}/hqdefault.jpg" alt="" loading="lazy"><span class="kg-pb" aria-hidden="true"></span></button>`
       : `<video src="${esc(C.film)}" controls playsinline preload="metadata"></video>`)
-      : `<div class="kg-reel" aria-label="A short film of the paper palace"><img src="${c.d.scene.plate}" alt=""><img src="../cards/kagaz/ganesh.jpg" alt=""><img src="../cards/kagaz/mandap.jpg" alt=""></div><p class="kg-note">Your pre-wedding film plays here. Send us a video file or a YouTube link.</p>`;
+      : `<div class="kg-reel" aria-label="A short film of the paper palace"><img src="${c.d.scene.plate}" alt=""><img src="../cards/kagaz/ganesh.jpg" alt=""><img src="../cards/kagaz/mandap.jpg" alt=""><img src="../cards/kagaz/couple.jpg" alt=""></div><p class="kg-note">Your pre-wedding film plays here. Send us a video file or a YouTube link.</p>`;
     const blessing = C.blessing || `May the two of you walk together like the seven steps around the fire: in step, in faith, and always toward home.`;
     const photo = (C.photos && C.photos[0]) || HANDS;
     const place = [V.name, V.addr].filter(Boolean).join(', ') || city || '';
@@ -92,7 +93,7 @@ KITS.kagaz = (() => {
   function after(story, c) {
     afterExtras(story, c);
     const hero = story.querySelector('.kg-hero'), img = story.querySelector('.kg-world'), caps = [...story.querySelectorAll('.kg-cap')];
-    const crt = story.querySelector('.kg-c'), gan = story.querySelector('.kg-g'), man = story.querySelector('.kg-m');
+    const crt = story.querySelector('.kg-c'), gan = story.querySelector('.kg-g'), man = story.querySelector('.kg-m'), cpl = story.querySelector('.kg-k');
     if (hero && img) {
       const cl = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a))), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
       const set = (el, o, s, ox) => { if (!el) return; el.style.opacity = o.toFixed(3); el.style.transformOrigin = ox; el.style.transform = `scale(${s.toFixed(3)})`; };
@@ -100,15 +101,16 @@ KITS.kagaz = (() => {
       const tick = () => {
         const p = RM ? 0 : parseFloat(getComputedStyle(hero).getPropertyValue('--sc-p')) || 0;
         if (p !== last) { last = p;
-          // 1 dive into the diorama, 2 dissolve into Ganesh and drift closer, 3 dissolve into the mandap and glide to the fire
-          // diorama dive, then courtyard, Ganesh, mandap, each dissolving in and drifting closer
-          const dive = ease(cl(p, 0, .24));
+                    // diorama dive, then courtyard, Ganesh, mandap, each dissolving in and drifting closer
+          const dive = ease(cl(p, 0, .2));
           img.style.transformOrigin = '50% 42%'; img.style.transform = `scale(${(1 + dive * 1.9).toFixed(3)})`;
-          const c1 = ease(cl(p, .15, .27)), g1 = ease(cl(p, .42, .54)), m1 = ease(cl(p, .68, .8));
-          set(crt, c1, 1.25 - .25 * c1 + .22 * cl(p, .27, .54), '50% 38%');
-          set(gan, g1, 1.25 - .25 * g1 + .12 * cl(p, .54, .8), '50% 45%');
-          set(man, m1, 1.25 - .25 * m1 + .16 * cl(p, .8, 1), '50% 72%');
-          const k = p < .12 ? 0 : p < .46 ? 1 : p < .72 ? 2 : 3;
+          const c1 = ease(cl(p, .12, .22)), g1 = ease(cl(p, .34, .44)), m1 = ease(cl(p, .55, .65)), k1 = ease(cl(p, .76, .86));
+          set(crt, c1, 1.25 - .25 * c1 + .22 * cl(p, .22, .44), '50% 38%');
+          set(gan, g1, 1.25 - .25 * g1 + .12 * cl(p, .44, .65), '50% 45%');
+          set(man, m1, 1.25 - .25 * m1 + .16 * cl(p, .65, .86), '50% 72%');
+          // 5th stop: the couple close-up, a slow push in toward their faces
+          set(cpl, k1, 1.25 - .25 * k1 + .14 * cl(p, .86, 1), '50% 34%');
+          const k = p < .1 ? 0 : p < .4 ? 1 : p < .6 ? 2 : p < .8 ? 3 : 4;
           caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); }
         requestAnimationFrame(tick);
       };

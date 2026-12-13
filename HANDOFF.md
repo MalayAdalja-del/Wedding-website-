@@ -20,7 +20,7 @@ Live: https://kankotri-studio-nine.vercel.app  ·  Repo: MalayAdalja-del/Wedding
 - Guest inbox (api/rsvp.js + site/inbox/, Vercel Blob), SEO design pages (site/designs/), sitemap.
 
 ## To do (in order)
-1. Kagaz opening: generate papercraft couple close-up -> site/cards/kagaz/couple.jpg, add as 5th journey stop in kagaz.js.
+1. DONE (14 Dec): Kagaz couple close-up (cards/kagaz/couple.jpg, Canva page 24 of DAHdlr8KHe4) is the 5th journey stop; hero span 6, also in the film reel.
 2. 3D showpieces via the C3D hook (one module each, same quality as beach3d.js):
    south = temple gopuram with kolam and lamps; vrindavan = Krishna kunj with a flower swing; pichwai = haveli lotus pond with cows;
    pinkgold = mirror-work palace hall; maharaja = jewel box opening; maroon = palace courtyard with fireworks;
