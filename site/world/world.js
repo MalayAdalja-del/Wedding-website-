@@ -183,6 +183,7 @@ const flames = [];
   const mgMats = [M(0xff9f1c, { emissive: 0x401800 }), M(0xffc83f, { emissive: 0x402800 })];
   const balls = [[], []];
   for (let i = 1; i < N; i++) {
+    if (i / N > .9) break;
     const u = i / N, p = at(u), t = tanAt(u), ang = Math.atan2(t.x, t.z);
     const a = new THREE.Group(); a.position.copy(p); a.rotation.y = ang; scene.add(a);
     [-3.6, 3.6].forEach(x => { mesh(new THREE.CylinderGeometry(.16, .2, 5.2, 6), archMat, x, 2.6, 0, a); mesh(new THREE.ConeGeometry(.32, .7, 6), GOLD, x, 5.5, 0, a); });
@@ -281,6 +282,37 @@ const lakeDiyas = [];
 }
 setPc(65);
 
+function cutout(src) {
+  return new Promise((ok, no) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onerror = no; im.onload = () => {
+    const W = im.naturalWidth, H = im.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); const D = x.getImageData(0, 0, W, H), d = D.data;
+    // backdrop colour from the four corners
+    let br = 0, bg = 0, bb = 0; [[2, 2], [W - 3, 2], [2, H - 3], [W - 3, H - 3]].forEach(([a, b]) => { const k = (b * W + a) * 4; br += d[k]; bg += d[k + 1]; bb += d[k + 2]; }); br /= 4; bg /= 4; bb /= 4;
+    const dist = k => Math.hypot(d[k] - br, d[k + 1] - bg, d[k + 2] - bb);
+    const isBg = k => { const r = d[k], g = d[k + 1], b = d[k + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); return dist(k) < 38 || (mx - mn < 34 && mx > 165 && Math.abs((r - g) - (br - bg)) < 18); };
+    const seen = new Uint8Array(W * H), q = new Int32Array(W * H); let h = 0, t = 0;
+    for (let a = 0; a < W; a++) { q[t++] = a; q[t++] = (H - 1) * W + a; } for (let b = 0; b < H; b++) { q[t++] = b * W; q[t++] = b * W + W - 1; }
+    while (h < t) { const p = q[h++]; if (seen[p]) continue; if (!isBg(p * 4)) continue; seen[p] = 1; d[p * 4 + 3] = 0;
+      const a = p % W, b = (p / W) | 0; if (a > 0) q[t++] = p - 1; if (a < W - 1) q[t++] = p + 1; if (b > 0) q[t++] = p - W; if (b < H - 1) q[t++] = p + W; if (t > q.length - 8) { q.copyWithin(0, h, t); t -= h; h = 0; } }
+    // soften the edge one pixel deep
+    for (let b = 1; b < H - 1; b++) for (let a = 1; a < W - 1; a++) { const p = b * W + a; if (seen[p]) continue; if (seen[p - 1] || seen[p + 1] || seen[p - W] || seen[p + W]) d[p * 4 + 3] = Math.min(255, 90 + dist(p * 4) * 2.5); }
+    x.putImageData(D, 0, 0); ok(c); }; im.src = src; });
+}
+
+const DOLLS = cutout('../cards/kagaz/dolls.png');
+/* the bride and groom dolls wait on a stage at the palace gate */
+{
+  const st = new THREE.Group(); st.position.set(PALACE.x, 0, PALACE.z + 31); scene.add(st);
+  mesh(new THREE.CylinderGeometry(4.2, 4.6, .9, 32), M(TH.accent), 0, .45, 0, st); mesh(new THREE.CylinderGeometry(4.25, 4.25, .14, 32), GOLD, 0, .95, 0, st);
+  mesh(new THREE.CylinderGeometry(3.4, 3.6, .5, 32), M(TH.palace), 0, 1.25, 0, st);
+  for (let k = 0; k < 4; k++) { const a = -Math.PI / 2 + (k - 1.5) * .5, x = Math.cos(a) * 4.3, z = -Math.sin(a) * 4.3;
+    mesh(new THREE.CylinderGeometry(.14, .18, 5.6, 8), GOLD, x * .82, 3.8, -1.6, st); }
+  const can = mesh(new THREE.SphereGeometry(3.9, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), M(TH.carpet, { side: THREE.DoubleSide }), 0, 6.6, -1.4, st); can.scale.set(.9, .4, .75);
+  const sm = new THREE.SpriteMaterial({ transparent: true, alphaTest: .08, fog: false }); const sp = new THREE.Sprite(sm); sp.center.set(.5, 0); sp.scale.set(3.3, 4.4, 1); sp.position.set(0, 1.5, 0); sp.visible = false; st.add(sp);
+  DOLLS.then(cv => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; sm.map = t; sm.needsUpdate = true; sp.visible = true; }).catch(() => {});
+  [-3, 3].forEach(x => flames.push(PALACE.x + x, 2.2, PALACE.z + 33.5));
+}
+
 /* all static flames in one glow cloud */
 const flameGeo = new THREE.BufferGeometry(); flameGeo.setAttribute('position', new THREE.Float32BufferAttribute(flames, 3));
 const flameMat = glowMat(1.9); const flamePts = new THREE.Points(flameGeo, flameMat); scene.add(flamePts);
@@ -364,6 +396,9 @@ add(elephant(), 28, 0, 'ele');
 const hr = add(horse(), 36, 0, 'horse');
 const groom = person({ cloth: 0xf6e3b4, skin: 0xc68a5e, safa: 0xd9a74a, scale: 1 }); groom.position.set(0, 1.55, -.05); hr.add(groom);
 groom.userData.legL.rotation.z = .9; groom.userData.legR.rotation.z = -.9; groom.userData.armL.rotation.x = -.6; groom.userData.armR.rotation.x = -.6;
+groom.visible = false;
+{ const gm = new THREE.SpriteMaterial({ transparent: true, alphaTest: .08 }); const rider = new THREE.Sprite(gm); rider.center.set(.5, 0); rider.scale.set(1.25, 2.05, 1); rider.position.set(0, 2.0, -.1); rider.visible = false; hr.add(rider);
+  DOLLS.then(cv => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(.42, .64); t.offset.set(.5, .36); gm.map = t; gm.needsUpdate = true; rider.visible = true; }).catch(() => { groom.visible = true; }); }
 const sehra = new THREE.Group(); groom.userData.body.add(sehra); for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; mesh(new THREE.CylinderGeometry(.018, .018, .5, 3), M(0xfff6dc, { emissive: 0x332200 }), Math.cos(a) * .27, 2.05, Math.sin(a) * .27, sehra); }
 const ch = chhatri(); const bearer = add(person({ cloth: 0xd62828, skin: skin(), safa: 0xf2a531 }), 36, 1.6, 'walk'); ch.position.set(-.55, 1.6, 0); bearer.userData.body.add(ch); bearer.userData.armL.rotation.set(-2.6, 0, .3);
 // family and friends behind
@@ -417,7 +452,7 @@ let capI = -1, capT;
 function caption(i) { const c = $('#cap'); c.classList.remove('on'); clearTimeout(capT); setTimeout(() => { c.textContent = CAPS[i][1]; c.classList.add('on'); capT = setTimeout(() => c.classList.remove('on'), 4200); }, 250); }
 
 /* ---------- loop ---------- */
-const START = 48 / LEN, END = 1 - 4 / LEN;   // head starts 48 m in, so the whole procession is on the carpet
+const START = 48 / LEN, END = 1 - 24 / LEN;   // head starts 48 m in, so the whole procession is on the carpet
 let headU = START, started = false, arrived = false, fwT = 0, introSpin = 0;
 let last = performance.now(), elapsed = 0;
 const tmpV = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), o3 = new THREE.Object3D();
@@ -458,7 +493,7 @@ function frame() {
   const heading = Math.atan2(tg.x, tg.z);
   let target, yaw, pitch, dist;
   if (!started) { introSpin += dt * .06; target = at(headU - 18 / LEN).setY(3); yaw = heading + Math.PI + .9 + Math.sin(introSpin) * .5 + yawU; pitch = .32 + pitchU; dist = 34 * zoom; }
-  else if (view === 'palace') { target = tmpV.copy(PALACE).add(new THREE.Vector3(0, 8, 10)); yaw = Math.PI * .15 + yawU + Math.sin(t * .05) * .2; pitch = .28 + pitchU; dist = 78 * zoom; }
+  else if (view === 'palace') { target = tmpV.copy(PALACE).add(new THREE.Vector3(0, arrived ? 3.6 : 8, arrived ? 31 : 10)); yaw = (arrived ? 0 : Math.PI * .08) + yawU + Math.sin(t * .05) * .12; pitch = (arrived ? .14 : .28) + pitchU; dist = (arrived ? 17 : 78) * zoom; }
   else if (view === 'sky') { target = at(headU - 20 / LEN).setY(0); yaw = heading + Math.PI + yawU; pitch = 1.05 + pitchU * .3; dist = 95 * zoom; }
   else { const hu = headU - 36 / LEN, ht = tanAt(hu); target = at(hu).setY(3.4); yaw = Math.atan2(ht.x, ht.z) + Math.PI + .75 + yawU; pitch = .26 + pitchU; dist = 17 * zoom; }
   const want = new THREE.Vector3(target.x + Math.sin(yaw) * Math.cos(pitch) * dist, target.y + Math.sin(pitch) * dist, target.z + Math.cos(yaw) * Math.cos(pitch) * dist);

@@ -2,6 +2,23 @@
    revealing a gold couple in lamplight. Built entirely in code with three.js. */
 import * as THREE from '/vendor/three/three.module.js';
 
+function cutout(src) {
+  return new Promise((ok, no) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onerror = no; im.onload = () => {
+    const W = im.naturalWidth, H = im.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); const D = x.getImageData(0, 0, W, H), d = D.data;
+    // backdrop colour from the four corners
+    let br = 0, bg = 0, bb = 0; [[2, 2], [W - 3, 2], [2, H - 3], [W - 3, H - 3]].forEach(([a, b]) => { const k = (b * W + a) * 4; br += d[k]; bg += d[k + 1]; bb += d[k + 2]; }); br /= 4; bg /= 4; bb /= 4;
+    const dist = k => Math.hypot(d[k] - br, d[k + 1] - bg, d[k + 2] - bb);
+    const isBg = k => { const r = d[k], g = d[k + 1], b = d[k + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); return dist(k) < 38 || (mx - mn < 34 && mx > 165 && Math.abs((r - g) - (br - bg)) < 18); };
+    const seen = new Uint8Array(W * H), q = new Int32Array(W * H); let h = 0, t = 0;
+    for (let a = 0; a < W; a++) { q[t++] = a; q[t++] = (H - 1) * W + a; } for (let b = 0; b < H; b++) { q[t++] = b * W; q[t++] = b * W + W - 1; }
+    while (h < t) { const p = q[h++]; if (seen[p]) continue; if (!isBg(p * 4)) continue; seen[p] = 1; d[p * 4 + 3] = 0;
+      const a = p % W, b = (p / W) | 0; if (a > 0) q[t++] = p - 1; if (a < W - 1) q[t++] = p + 1; if (b > 0) q[t++] = p - W; if (b < H - 1) q[t++] = p + W; if (t > q.length - 8) { q.copyWithin(0, h, t); t -= h; h = 0; } }
+    // soften the edge one pixel deep
+    for (let b = 1; b < H - 1; b++) for (let a = 1; a < W - 1; a++) { const p = b * W + a; if (seen[p]) continue; if (seen[p - 1] || seen[p + 1] || seen[p - W] || seen[p + W]) d[p * 4 + 3] = Math.min(255, 90 + dist(p * 4) * 2.5); }
+    x.putImageData(D, 0, 0); ok(c); }; im.src = src; });
+}
+
 export function mount(host, section, opt = {}) {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const maroon = opt.maroon ?? 0x6a1530, gold = opt.gold ?? 0xd4a54a, ivory = opt.ivory ?? 0xf6efe4;
@@ -68,19 +85,11 @@ export function mount(host, section, opt = {}) {
     const d = add(new THREE.BoxGeometry(1.32, 2.75, .08), doorMat, -s * .66, 1.375, 0, hinge);
     add(new THREE.SphereGeometry(.06, 8, 6), GOLD, -s * 1.2, 1.4, .07, hinge); return hinge; });
 
-  // the gold couple inside, holding a garland between them
-  const COUPLE = new THREE.Group(); COUPLE.position.set(0, .78, -.05); S.add(COUPLE);
-  const fig = (x, bride) => { const g = new THREE.Group(); g.position.x = x; g.rotation.y = bride ? .5 : -.5; COUPLE.add(g);
-    if (bride) { add(lathe([[0, 0], [.48, 0], [.38, .5], [.2, .95], [.16, 1.2], [0, 1.22]]), GOLD, 0, 0, 0, g); add(new THREE.SphereGeometry(.15, 14, 10), GOLD, 0, 1.38, 0, g); const dp = add(new THREE.SphereGeometry(.2, 14, 8, 0, Math.PI * 2, 0, Math.PI * .62), GOLD, 0, 1.4, -.02, g); dp.scale.set(1, 1.15, 1.1); }
-    else { add(lathe([[0, 0], [.34, 0], [.3, .6], [.24, 1.05], [.16, 1.22], [0, 1.24]]), GOLD, 0, 0, 0, g); add(new THREE.SphereGeometry(.15, 14, 10), GOLD, 0, 1.4, 0, g); add(lathe([[0, 0], [.19, .02], [.2, .14], [.12, .27], [0, .3]]), GOLD, 0, 1.44, 0, g); add(new THREE.ConeGeometry(.04, .2, 6), GOLD, -.05, 1.78, -.05, g).rotation.z = .5; }
-    const RED = M(0xb3123a, { roughness: .3, metalness: .2 }), PRL = M(0xfff6e6, { roughness: .2 });
-    const nk = add(new THREE.TorusGeometry(bride ? .17 : .15, .025, 6, 20), bride ? RED : PRL, 0, 1.2, .04, g); nk.rotation.x = 1.25;
-    if (bride) { add(new THREE.SphereGeometry(.035, 8, 6), RED, 0, 1.5, .14, g); add(new THREE.TorusGeometry(.42, .02, 6, 24), RED, 0, .25, 0, g).rotation.x = Math.PI / 2; add(new THREE.TorusGeometry(.3, .02, 6, 24), RED, 0, .6, 0, g).rotation.x = Math.PI / 2; }
-    else { for (let k = 0; k < 10; k++) { const a = -1.2 + k / 9 * 2.4; add(new THREE.CylinderGeometry(.008, .008, .26, 3), PRL, Math.sin(a) * .17, 1.36, Math.cos(a) * .17, g); } add(new THREE.SphereGeometry(.05, 8, 6), RED, 0, 1.62, .17, g); }
-    const arm = add(new THREE.CylinderGeometry(.05, .045, .55, 8), GOLD, bride ? -.2 : .2, .95, .12, g); arm.rotation.set(1.1, 0, bride ? .6 : -.6); return g; };
-  fig(-.42, false); fig(.42, true);
-  { const pts = []; for (let k = 0; k <= 14; k++) { const f = k / 14; pts.push(new THREE.Vector3(-.2 + f * .4, .78 - Math.sin(f * Math.PI) * .18, .38)); }
-    pts.forEach(p => add(new THREE.SphereGeometry(.035, 6, 5), M(0xff9f1c, { roughness: .6 }), p.x, p.y + .78, p.z + -.05, S)); }
+  // the bride and groom dolls: a real doll photograph, its cream backdrop removed in the browser
+  const dollBase = add(new THREE.CylinderGeometry(.95, 1.05, .12, 32), GOLD, 0, .84, -.05, S);
+  const dollMat = new THREE.MeshStandardMaterial({ transparent: true, alphaTest: .08, roughness: .85, metalness: 0, side: THREE.DoubleSide });
+  const doll = new THREE.Mesh(new THREE.PlaneGeometry(1.95, 2.6), dollMat); doll.position.set(0, .9 + 1.3, -.05); doll.visible = false; S.add(doll);
+  cutout(opt.dolls || '/cards/kagaz/dolls.png').then(cv => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; dollMat.map = t; dollMat.needsUpdate = true; doll.visible = true; }).catch(() => {});
   // lamps: flame sprites and a light that grows as the doors open
   const tex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,250,225,1)'); r.addColorStop(.3, 'rgba(255,190,90,.8)'); r.addColorStop(1, 'rgba(255,120,30,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
   const flames = [[-1.75, 1.2, 1.0, .5], [1.75, 1.2, 1.0, .5], [-.95, 1.05, .2, .35], [.95, 1.05, .2, .35]].map(([x, y, z, s]) => { add(new THREE.CylinderGeometry(.1, .06, .08, 10), GOLD, x, y - .1, z); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sp.position.set(x, y + .05, z); sp.scale.setScalar(s); scene.add(sp); return sp; });
