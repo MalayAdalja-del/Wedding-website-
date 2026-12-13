@@ -492,7 +492,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
  $('#oLink').textContent=base;$('#oLink').hidden=false;$('#oActs').hidden=false;$('#oFam').hidden=false;
  $('#oMsg').textContent=`${gF} & ${bF}, your wedding website is ready.`;$('#oOpen').href=base;
  $('#oWa').href='https://wa.me/?text='+encodeURIComponent(`With joy we invite you to the wedding of ${gF} & ${bF}. Open your kankotri: ${base}`);
- {const d=KD.find(x=>x.k===(($$('input[name=kd]').find(i=>i.checked)||{}).value))||KD[0];const L=[`Kankotri order: ${d.name}`,`Couple: ${gF} ${gL} & ${bF} ${bL}`,gP&&`Groom's parents: ${gP}`,bP&&`Bride's parents: ${bP}`,`Wedding: ${DAYS[dt.getDay()]}, ${dt.getDate()} ${MON[dt.getMonth()]} ${yy}, pheras ${fmt12(wt)}`,addr&&`Venue: ${addr}`,city&&`City: ${city}`,events.length&&('Functions:\n'+events.map(x=>`- ${(EV.find(e=>e.k===x.k)||{}).name}: ${x.day}, ${x.time}, ${x.place}`).join('\n')),`Website: ${base}`].filter(Boolean).join('\n');$('#oKk').href='https://wa.me/?text='+encodeURIComponent(L);$('#oMsg').textContent=`${gF} & ${bF}, your wedding website is ready. Your kankotri design: ${d.name}.`}
+ {const d=KD.find(x=>x.k===(($$('input[name=kd]').find(i=>i.checked)||{}).value))||KD[0];const L=[`Kankotri order: ${d.name}`,`Couple: ${gF} ${gL} & ${bF} ${bL}`,gP&&`Groom's parents: ${gP}`,bP&&`Bride's parents: ${bP}`,`Wedding: ${DAYS[dt.getDay()]}, ${dt.getDate()} ${MON[dt.getMonth()]} ${yy}, pheras ${fmt12(wt)}`,addr&&`Venue: ${addr}`,city&&`City: ${city}`,events.length&&('Functions:\n'+events.map(x=>`- ${(EV.find(e=>e.k===x.k)||{}).name}: ${x.day}, ${x.time}, ${x.place}`).join('\n')),`Website: ${base}`].filter(Boolean).join('\n');$('#oKk').href='https://wa.me/917567551119?text='+encodeURIComponent(L);$('#oMsg').textContent=`${gF} & ${bF}, your wedding website is ready. Your kankotri design: ${d.name}.`}
  if(innerWidth<1000)$('.out').scrollIntoView({behavior:'smooth',block:'start'});toast('Your website is ready')});
 const copy=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Link copied'),()=>{prompt('Copy this link',t)})};
 $('#oCopy').onclick=()=>base&&copy(base);
@@ -505,7 +505,7 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 <script>
 (()=>{
 // Business WhatsApp number in international format without +, e.g. '919876543210'. Empty opens WhatsApp's share sheet.
-const WA_NUMBER='';
+const WA_NUMBER='917567551119';
 // one list of designs drives the rail; add a design here and it appears everywhere on this page
 const DESIGNS=[
  ['maroon','maroon and gold','A tied gatefold kankotri, celebrations strung on a red and gold thread, and a mehendi that hides your date.','cards/photos/plate-maroon.jpg','cards/designs/maroon/01.jpg'],
