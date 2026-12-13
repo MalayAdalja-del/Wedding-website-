@@ -29,11 +29,11 @@ KITS.kagaz = (() => {
   function sections(H, c) {
     const { esc, b, g, dt, MON, city, list, evName, evDate, V, par } = c;
     const ti = H.findIndex(x => x.includes('id="s-title"'));
-    if (ti > -1) H[ti] = `<section class="kg-hero" id="s-title" data-sc-act="pin" data-sc-span="3.2" aria-label="${esc(b.first)} and ${esc(g.first)}"><div data-sc-stage>
+    if (ti > -1) H[ti] = `<section class="kg-hero" id="s-title" data-sc-act="pin" data-sc-span="4" aria-label="${esc(b.first)} and ${esc(g.first)}"><div data-sc-stage>
       <span class="kg-pill">${esc(ini(c))}</span>
-      <div class="kg-view"><img class="kg-world" src="${c.d.scene.plate}" alt="A royal wedding made of folded paper: a palace, the mandap and a baraat with elephants"><img class="kg-close" src="../cards/kagaz/mandap.jpg" alt="The paper bride and groom at the sacred fire in the mandap" loading="lazy"></div>
+      <div class="kg-view"><img class="kg-world" src="${c.d.scene.plate}" alt="A royal wedding made of folded paper: a palace, the mandap and a baraat with elephants"><img class="kg-close kg-g" src="../cards/kagaz/ganesh.jpg" alt="A paper Ganesh shrine with diyas and lotuses" loading="lazy"><img class="kg-close kg-m" src="../cards/kagaz/mandap.jpg" alt="The paper bride and groom at the sacred fire in the mandap" loading="lazy"></div>
       <div class="kg-cap" data-at="0"><p class="sh" lang="sa">॥ शुभ विवाह ॥</p><h1><span>${esc(b.first)}</span><i aria-hidden="true">♥</i><span>${esc(g.first)}</span></h1><p>two souls, seven vows, one forever</p><p class="cue">scroll to walk in</p></div>
-      <div class="kg-cap sm" data-at="1"><p>with the blessings of our elders${par.length ? `, ${par.map(esc).join(' and ')}` : ''}</p></div>
+      <div class="kg-cap sm" data-at="1"><p class="sh" lang="sa">॥ श्री गणेशाय नमः ॥</p><p>with the blessings of Shri Ganesh and our elders${par.length ? `, ${par.map(esc).join(' and ')}` : ''}</p></div>
       <div class="kg-cap sm" data-at="2"><p>invite you to the wedding of ${esc(b.first)} and ${esc(g.first)}</p><p class="d">${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}${city ? ', ' + esc(city) : ''}</p></div>
       <div class="kg-cap sm" data-at="3"><p>seven vows around the sacred fire, and a seat kept for you</p></div>
     </div></section>`;
@@ -47,19 +47,21 @@ KITS.kagaz = (() => {
 
   function after(story) {
     const hero = story.querySelector('.kg-hero'), img = story.querySelector('.kg-world'), caps = [...story.querySelectorAll('.kg-cap')];
-    const close = story.querySelector('.kg-close');
+    const gan = story.querySelector('.kg-g'), man = story.querySelector('.kg-m');
     if (hero && img) {
       const cl = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a))), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const set = (el, o, s, ox) => { if (!el) return; el.style.opacity = o.toFixed(3); el.style.transformOrigin = ox; el.style.transform = `scale(${s.toFixed(3)})`; };
       let last = -1;
       const tick = () => {
         const p = RM ? 0 : parseFloat(getComputedStyle(hero).getPropertyValue('--sc-p')) || 0;
         if (p !== last) { last = p;
-          // dive into the diorama's mandap, then dissolve into the close-up and keep gliding toward the fire
-          const dive = ease(cl(p, 0, .45));
+          // 1 dive into the diorama, 2 dissolve into Ganesh and drift closer, 3 dissolve into the mandap and glide to the fire
+          const dive = ease(cl(p, 0, .3));
           img.style.transformOrigin = '50% 42%'; img.style.transform = `scale(${(1 + dive * 1.9).toFixed(3)})`;
-          const f = ease(cl(p, .3, .5)), g = cl(p, .5, 1);
-          if (close) { close.style.opacity = f.toFixed(3); close.style.transformOrigin = '50% 72%'; close.style.transform = `scale(${(1.28 - .28 * f + .16 * g).toFixed(3)})`; }
-          const k = p < .14 ? 0 : p < .42 ? 1 : p < .76 ? 2 : 3;
+          const g = ease(cl(p, .2, .34)), m = ease(cl(p, .56, .7));
+          set(gan, g, 1.25 - .25 * g + .12 * cl(p, .34, .7), '50% 45%');
+          set(man, m, 1.25 - .25 * m + .16 * cl(p, .7, 1), '50% 72%');
+          const k = p < .12 ? 0 : p < .5 ? 1 : p < .8 ? 2 : 3;
           caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); }
         requestAnimationFrame(tick);
       };

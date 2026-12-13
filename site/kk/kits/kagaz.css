@@ -56,4 +56,4 @@ body.kit-kagaz{--paper:#f6efe4;--onPaper:#4a0f22;--onPaperSoft:#8a5a5e;--pa:#7a1
 .kg-bot .dr{display:block;margin-top:8px;font:300 14px var(--txt);color:#4a0f22;padding:5px 9px;background:#f6ecdf;border-left:2px solid #b9903e}
 
 @media (min-width:900px){.kg-view{left:22%;right:22%}.kg-cap{left:28%;right:28%}.kg-op{width:min(34vw,420px)}}
-@media (prefers-reduced-motion:reduce){.kg-close{opacity:1!important;transform:none!important}.kg-world{transition:none;transform:none!important}.kg-bot{transform:none;transition:none}.kg-cap{transition:none}}
+@media (prefers-reduced-motion:reduce){.kg-m{opacity:1!important;transform:none!important}.kg-g{display:none}.kg-world{transition:none;transform:none!important}.kg-bot{transform:none;transition:none}.kg-cap{transition:none}}
