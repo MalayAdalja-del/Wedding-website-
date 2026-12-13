@@ -8,7 +8,6 @@ const crypto = require('crypto');
 const API = process.env.VERCEL_BLOB_API_URL || 'https://vercel.com/api/blob';
 const TOKEN = process.env.BLOB_READ_WRITE_TOKEN;
 const IID = /^[0-9a-f]{16}$/, KEY = /^[0-9a-f]{48}$/;
-const FOOD = ['Veg', 'Jain', 'Non-veg', 'No preference', ''];
 
 const clip = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n);
 const hdr = () => ({ authorization: `Bearer ${TOKEN}`, 'x-api-version': '13' });
@@ -75,7 +74,7 @@ module.exports = async function handler(req, res) {
         yes: !!b.yes,
         count: b.yes ? Math.max(1, Math.min(50, parseInt(b.count, 10) || 1)) : 0,
         events: Array.isArray(b.events) ? b.events.slice(0, 12).map(e => clip(e, 40)).filter(Boolean) : [],
-        food: FOOD.includes(b.food) ? b.food : '',
+        food: clip(b.food, 40),
         msg: clip(b.msg, 500),
         to: clip(b.to, 60),
       };

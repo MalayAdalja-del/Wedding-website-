@@ -198,7 +198,7 @@ figure.media figcaption{margin-top:14px;font:italic 300 15px/1.4 var(--txt);colo
 #sh .box{position:relative;width:min(100%,520px);background:#fbf4e6;color:#3d2216;border-radius:14px 14px 0 0;padding:30px 26px calc(env(safe-area-inset-bottom) + 26px);animation:su .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes su{from{transform:translateY(40%)}}
 #sh h3{font:400 48px/1.05 var(--hand);color:var(--pa)}
-#sh p{font:400 19px/1.5 var(--txt);margin-top:10px}#sh p i{color:#7a5a48;font-weight:300}
+#sh p{font:400 19px/1.5 var(--txt);margin-top:10px}#sh p i{color:#7a5a48;font-weight:300}#sh p.dress{font-size:17px;padding:10px 14px;background:rgba(122,90,72,.08);border-left:2px solid var(--pa)}#sh p.dress i{font-size:14px;letter-spacing:.02em}
 #sh .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}#sh .btn.o{background:transparent;color:var(--pa);box-shadow:inset 0 0 0 1px currentColor}
 #sh .x{all:unset;cursor:pointer;position:absolute;right:14px;top:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font:300 26px var(--txt);color:#7a5a48}
 #pc{position:fixed;inset:0;pointer-events:none;z-index:55;width:100%;height:100%}
@@ -245,8 +245,23 @@ figure.media figcaption{margin-top:14px;font:italic 300 15px/1.4 var(--txt);colo
 
 }
 @media (prefers-reduced-motion:reduce){.cel [data-sc-stage]{height:auto!important;overflow:visible!important;position:relative!important}.rail{flex-direction:column;align-items:center;width:auto;height:auto;padding:12svh 6vw 10svh;transform:none!important}.rail .thr{display:none}.r-lead{flex:none;width:100%;padding:0 0 30px}.day{flex:none;width:min(86vw,360px);margin-bottom:26px}.r-end{flex:none;padding:10px 0 0}.opf,.opn{display:none}*,*::before{animation:none!important;transition:none!important}.card .t{opacity:1}.write{clip-path:none}.day .kn g{transform:none;opacity:1}.tag{opacity:1}}
+.sld{padding-top:14svh;padding-bottom:14svh}
+.sl-h{font:300 clamp(30px,8.4vw,48px)/1.1 var(--txt);letter-spacing:-.015em;margin-bottom:28px}
+.sl{max-width:640px}
+.sl-v{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.sl-f{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease}
+.sl-f.on{opacity:1}
+.sl-f img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 6s ease-out}
+.sl-f.on img{transform:scale(1)}
+.sl-f figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.6));font:400 30px/1.1 var(--hand);color:#fff8ea}
+.sl-c{display:flex;align-items:center;gap:14px;margin-top:16px}
+.sl-c>button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);font:300 26px/1 var(--txt);color:var(--onDeep)}
+.sl-d{display:flex;gap:8px;flex:1;justify-content:center}
+.sl-d button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:50%;background:var(--onDeepSoft);opacity:.45}
+.sl-d button[aria-current=true]{opacity:1;background:var(--gold);width:22px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.sl-f,.sl-f img{transition:none}.sl-f img{transform:none}}
 </style>
-<script>window.KITS={};(()=>{const n=new URLSearchParams(location.search).get('d')||'maroon';if(/^(maroon|maharaja|pichwai|vrindavan|south|goa|minimal|vintage)$/.test(n))document.write('<link rel="stylesheet" href="kits/'+n+'.css"><script src="kits/'+n+'.js"><\/script>')})()</script>
+<script>window.KITS={};(()=>{const n=new URLSearchParams(location.search).get('d')||'maroon';if(/^(maroon|maharaja|pichwai|vrindavan|south|goa|minimal|vintage|pinkgold)$/.test(n))document.write('<link rel="stylesheet" href="kits/'+n+'.css"><script src="kits/'+n+'.js"><\/script>')})()</script>
 </head>
 <body class="lock">
 <div id="op" role="dialog" aria-label="Your invitation"><p class="opg" id="opG"></p><div class="stage" id="opS"></div><p class="oph">Tap the knot to untie the thread</p></div>
@@ -263,7 +278,7 @@ let C={groom:{first:'Aarav',name:'Aarav Mehta'},bride:{first:'Ananya',name:'Anan
  wedding:{iso:'2027-02-14T20:15:00+05:30',day:'SUNDAY',num:'14',month:'February 2027',short:'14 · 02 · 2027',time:'Pheras at 8:15 PM',city:'AHMEDABAD, GUJARAT'},
  venue:{name:'Shubh Vatika Lawns',addr:'SG Highway, Thaltej, Ahmedabad',maps:'https://www.google.com/maps/search/?api=1&query=Shubh+Vatika+Lawns+SG+Highway+Ahmedabad'},
  rsvpBy:'Kindly reply by 20 January 2027',whatsapp:'',
- events:[{k:'haldi',date:'2027-02-12',day:'Friday, 12 Feb',start:'10:30',end:'13:00',time:'10:30 AM'},{k:'mehendi',date:'2027-02-12',day:'Friday, 12 Feb',start:'16:00',end:'20:00',time:'4:00 PM'},{k:'sangeet',date:'2027-02-13',day:'Saturday, 13 Feb',start:'19:30',end:'23:30',time:'7:30 PM'},{k:'pheras',date:'2027-02-14',day:'Sunday, 14 Feb',start:'20:15',end:'23:30',time:'8:15 PM'},{k:'reception',date:'2027-02-15',day:'Monday, 15 Feb',start:'19:30',end:'23:30',time:'7:30 PM'}]};
+ events:[{k:'haldi',dress:'Yellow, comfortable cottons',date:'2027-02-12',day:'Friday, 12 Feb',start:'10:30',end:'13:00',time:'10:30 AM'},{k:'mehendi',dress:'Greens and florals',date:'2027-02-12',day:'Friday, 12 Feb',start:'16:00',end:'20:00',time:'4:00 PM'},{k:'sangeet',dress:'Indo-western, ready to dance',date:'2027-02-13',day:'Saturday, 13 Feb',start:'19:30',end:'23:30',time:'7:30 PM'},{k:'pheras',dress:'Traditional, reds and golds welcome',date:'2027-02-14',day:'Sunday, 14 Feb',start:'20:15',end:'23:30',time:'8:15 PM'},{k:'reception',dress:'Black tie Indian',date:'2027-02-15',day:'Monday, 15 Feb',start:'19:30',end:'23:30',time:'7:30 PM'}]};
 try{const m=Q.get('c');if(m){const o=JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g,'+').replace(/_/g,'/')))));for(const k of Object.keys(o)){if(k==='__proto__'||k==='constructor'||k==='__lite'||k==='theme')continue;if(k==='venue'||k==='events'){C[k]=o[k];continue}C[k]=(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&C[k])?Object.assign({},C[k],o[k]):o[k]}}}catch(e){console.warn(e)}
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const guest=(Q.get('to')||'').slice(0,60);
@@ -356,7 +371,7 @@ H.push(`<section class="ch g-photo pad rs" id="reply" data-sc-act="flow" data-ch
 <label class="f">Your name<input id="rN" required autocomplete="name" value="${esc(guest)}"></label>
 <span class="f" id="rcL">How many of you?</span><div class="step" role="group" aria-labelledby="rcL"><button type="button" data-st="-1" aria-label="One less">−</button><output id="rC" aria-live="polite">2</output><button type="button" data-st="1" aria-label="One more">+</button></div>
 ${list.length?`<span class="f" id="chL">Which celebrations?</span><div class="chips" role="group" aria-labelledby="chL">${list.map((x,i)=>`<button type="button" aria-pressed="true" data-ch="${i}">${esc(evName(x))}</button>`).join('')}</div>`:''}
-${C.food!==false?`<span class="f" id="fdL">Food preference</span><div class="chips fd" role="radiogroup" aria-labelledby="fdL">${['Veg','Jain','Non-veg','No preference'].map((x,i)=>`<button type="button" role="radio" aria-checked="${i===0}" aria-pressed="${i===0}" data-fd="${x}">${x}</button>`).join('')}</div>`:''}
+${C.food!==false?`<span class="f" id="fdL">Food preference</span><div class="chips fd" role="radiogroup" aria-labelledby="fdL">${['Veg','Jain','Non-veg','No preference','Something else'].map((x,i)=>`<button type="button" role="radio" aria-checked="${i===0}" aria-pressed="${i===0}" data-fd="${x}">${x}</button>`).join('')}</div><label class="f fdo" hidden>Tell us your food preference<input id="rFo" maxlength="40" placeholder="e.g. vegan, no onion and garlic"></label>`:''}
 <label class="f">A blessing for the couple, if you like<textarea id="rM" rows="2"></textarea></label>
 <button class="btn" type="submit">Send reply on WhatsApp</button><button class="no" type="button" id="rNo">We can't make it</button></form>
 <div class="thanks" role="status"><b>Thank you</b><p>WhatsApp is opening with your reply ready to send.</p></div></div></section>`);
@@ -366,7 +381,18 @@ H.push(`<section class="colo g-paper" id="s-colo" data-sc-act="pin" data-sc-span
 const KIT=window.KITS&&window.KITS[key];
 const CTX={key,d,b,g,C,W,V,dt,MON,DAYS,SM,tm,city,list,evDate,evName,esc,PLATE,VENUE,HANDS,phEv,PAL,guest,img,daysLeft,famB,famG,par,it,card};
 if(KIT){document.body.classList.add('kit-'+key);if(KIT.sections)KIT.sections(H,CTX)}
-const story=$('#story');story.innerHTML=H.join('');if(KIT&&KIT.after)KIT.after(story,CTX);
+// couple's photos: a slideshow before the reply (designs with their own story section keep theirs)
+const PH=(Array.isArray(C.photos)?C.photos:[]).filter(u=>typeof u==='string'&&/^(https:\/\/|\.\.\/|\/)/.test(u)).slice(0,12);
+const DEMO=!Q.get('c');const SLIDES=PH.length?PH.map(u=>({u,c:''})):DEMO?[{u:HANDS,c:'the thread that ties us'},{u:phEv('pheras'),c:'seven promises'},{u:phEv('sangeet'),c:'a night of music'},{u:phEv('mehendi'),c:'henna and laughter'}].filter(x=>x.u):[];
+if(SLIDES.length&&!H.some(x=>/our story|our moments/.test(x))){const ri=H.findIndex(x=>x.includes('id="reply"'));
+ H.splice(ri<0?H.length:ri,0,`<section class="ch g-deep pad sld" data-sc-act="flow" data-ch="❀" data-fol="our moments" aria-labelledby="hSl"><h2 id="hSl" class="sl-h">our moments</h2><div class="sl" role="region" aria-roledescription="slideshow" aria-label="Photos of the couple"><div class="sl-v">${SLIDES.map((x,i)=>`<figure class="sl-f${i?'':' on'}" aria-hidden="${i?'true':'false'}"><img src="${esc(x.u)}" alt="${esc(x.c||'Photo of '+b.first+' and '+g.first)}" loading="lazy">${x.c?`<figcaption>${esc(x.c)}</figcaption>`:''}</figure>`).join('')}</div><div class="sl-c"><button type="button" class="sl-p" aria-label="Previous photo">‹</button><div class="sl-d">${SLIDES.map((x,i)=>`<button type="button" aria-label="Photo ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><button type="button" class="sl-n" aria-label="Next photo">›</button></div></div></section>`)}
+const story=$('#story');story.innerHTML=H.join('');
+{const sl=story.querySelector('.sl');if(sl){const F=[...sl.querySelectorAll('.sl-f')],Dd=[...sl.querySelectorAll('.sl-d button')];let n=0,tm=0,vis=false;const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const go=k=>{n=(k+F.length)%F.length;F.forEach((f,i)=>{f.classList.toggle('on',i===n);f.setAttribute('aria-hidden',i!==n)});Dd.forEach((d,i)=>d.setAttribute('aria-current',i===n))};
+ const auto=()=>{clearInterval(tm);if(vis&&!RMo&&F.length>1)tm=setInterval(()=>go(n+1),4200)};
+ sl.querySelector('.sl-p').onclick=()=>{go(n-1);auto()};sl.querySelector('.sl-n').onclick=()=>{go(n+1);auto()};Dd.forEach((d,i)=>d.onclick=()=>{go(i);auto()});
+ let sx=null;sl.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});sl.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(n+(dx<0?1:-1));auto()}sx=null});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;auto()}).observe(sl)}}if(KIT&&KIT.after)KIT.after(story,CTX);
 // cards and names come alive when their chapter arrives
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.2});
 story.querySelectorAll('section').forEach(s=>io.observe(s));
@@ -443,17 +469,17 @@ const cdTick=()=>{let s=Math.max(0,Math.floor((dt-Date.now())/1000));const dd=Ma
 // ---- sheet ----
 const sh=$('#sh'),shB=$('#shB');let lastF=null;const open=h=>{lastF=document.activeElement;shB.innerHTML='<button class="x" aria-label="Close">×</button>'+h;sh.classList.add('on');const x=shB.querySelector('.x');x.onclick=close;x.focus()};const close=()=>{sh.classList.remove('on');if(lastF)lastF.focus()};sh.addEventListener('click',e=>{if(e.target===sh)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('click',e=>{const ev=e.target.closest('[data-ev]');if(ev){const x=list[+ev.dataset.ev];const pl=x.place||venueLine;const q=evDate(x);
-  open(`<h3>${esc(evName(x))}</h3><p>${esc(q.w)}${q.n?`, ${q.n} ${q.m}`:''}<br>${esc(x.time||'')}</p><p><i>${esc(pl)}</i></p><div class="btns" style="justify-content:flex-start"><a class="btn" target="_blank" rel="noopener" href="${esc(maps(pl))}">Get directions</a><a class="btn o" target="_blank" rel="noopener" href="${esc(gcal(`${evName(x)}: ${g.first} & ${b.first}`,x.date||wdate,x.start,x.end,pl))}">Add to calendar</a></div>`);return}
+  open(`<h3>${esc(evName(x))}</h3><p>${esc(q.w)}${q.n?`, ${q.n} ${q.m}`:''}<br>${esc(x.time||'')}</p><p><i>${esc(pl)}</i></p>${x.dress?`<p class="dress"><i>Dress code</i><br>${esc(x.dress)}</p>`:''}<div class="btns" style="justify-content:flex-start"><a class="btn" target="_blank" rel="noopener" href="${esc(maps(pl))}">Get directions</a><a class="btn o" target="_blank" rel="noopener" href="${esc(gcal(`${evName(x)}: ${g.first} & ${b.first}`,x.date||wdate,x.start,x.end,pl))}">Add to calendar</a></div>`);return}
  const a=e.target.closest('[data-act]');if(!a)return;e.preventDefault();const act=a.dataset.act;
  if(act==='map')window.open(V.maps||maps(venueLine),'_blank','noopener');
  if(act==='cal')window.open(gcal(`Wedding of ${g.first} & ${b.first}`,wdate,wtime,'23:30',venueLine),'_blank','noopener');
  if(act==='rsvp')$('#reply').scrollIntoView({behavior:'smooth',block:'start'})});
 // ---- reply card ----
 let cnt=2;document.querySelectorAll('[data-st]').forEach(bn=>bn.onclick=()=>{cnt=Math.max(1,Math.min(20,cnt+ +bn.dataset.st));$('#rC').textContent=cnt});
-document.querySelectorAll('.chips [data-fd]').forEach(bn=>bn.onclick=()=>document.querySelectorAll('.chips [data-fd]').forEach(o=>{const on=o===bn;o.setAttribute('aria-pressed',on);o.setAttribute('aria-checked',on)}));
+document.querySelectorAll('.chips [data-fd]').forEach(bn=>bn.onclick=()=>{document.querySelectorAll('.chips [data-fd]').forEach(o=>{const on=o===bn;o.setAttribute('aria-pressed',on);o.setAttribute('aria-checked',on)});const fo=document.querySelector('.fdo');if(fo){fo.hidden=bn.dataset.fd!=='Something else';if(!fo.hidden)$('#rFo').focus()}});
 document.querySelectorAll('.chips [data-ch]').forEach(bn=>bn.onclick=()=>bn.setAttribute('aria-pressed',bn.getAttribute('aria-pressed')!=='true'));
 const send=yes=>{const n=$('#rN').value.trim();if(!n){$('#rN').focus();$('#rN').setAttribute('aria-invalid','true');$('#rN').placeholder='Please add your name';return}
- const fd=(document.querySelector('.chips [data-fd][aria-pressed=true]')||{}).dataset?.fd||'';const evs=[...document.querySelectorAll('.chips [data-ch][aria-pressed=true]')].map(c=>evName(list[+c.dataset.ch]));const m=$('#rM').value.trim();
+ let fd=(document.querySelector('.chips [data-fd][aria-pressed=true]')||{}).dataset?.fd||'';if(fd==='Something else')fd=($('#rFo')&&$('#rFo').value.trim().slice(0,40))||'Something else';const evs=[...document.querySelectorAll('.chips [data-ch][aria-pressed=true]')].map(c=>evName(list[+c.dataset.ch]));const m=$('#rM').value.trim();
  const msg=yes?`RSVP for ${b.first} & ${g.first}'s wedding\nName: ${n}\nGuests: ${cnt}\nAttending: ${evs.join(', ')||'All celebrations'}${fd?'\nFood: '+fd:''}${m?'\nBlessing: '+m:''}`:`RSVP for ${b.first} & ${g.first}'s wedding\nName: ${n}\nSorry, we can't make it. Sending our love and blessings.${m?'\n'+m:''}`;
  const num=String(C.whatsapp||'').replace(/\D/g,'');const url=`https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
  if(C.iid&&/^[0-9a-f]{16}$/.test(C.iid))try{fetch('/api/rsvp',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({i:C.iid,name:n,yes,count:cnt,events:evs,food:fd,msg:m,to:guest})}).catch(()=>{})}catch(e){}
