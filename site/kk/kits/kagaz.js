@@ -16,6 +16,18 @@ KITS.kagaz = (() => {
       <div class="kg-cover"><div class="kg-front"><span class="kg-mono">${c.esc(ini(c))}</span><span class="kg-sh" lang="sa">॥ शुभ विवाह ॥</span><span class="kg-nm">${c.esc(c.b.first)} &amp; ${c.esc(c.g.first)}</span></div><div class="kg-back"></div></div></div>
       <button type="button" class="kg-go" aria-label="Open the book"></button>`;
     op.appendChild(w);
+    // loader: real image preload progress, never shorter than 1.6 s
+    const ld = document.createElement('div'); ld.className = 'kg-ld'; ld.setAttribute('role', 'status');
+    ld.innerHTML = `<div class="kg-fold" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="kg-lt">Folding the palace</p><p class="kg-pc"><b>0</b>%</p>`;
+    op.appendChild(ld); w.classList.add('wait');
+    const srcs = [c.d.scene.plate, '../cards/kagaz/ganesh.jpg', '../cards/kagaz/mandap.jpg'];
+    let done = 0, shown = 0; const t0 = performance.now(), pc = ld.querySelector('b');
+    srcs.forEach(u => { const im = new Image(); im.onload = im.onerror = () => done++; im.src = u; });
+    const step = () => { const real = done / srcs.length * 100, time = Math.min(100, (performance.now() - t0) / 16);
+      shown += (Math.min(real, time) - shown) * .12; if (Math.min(real, time) >= 100 && shown > 99.4) shown = 100;
+      pc.textContent = Math.round(shown);
+      if (shown < 100) requestAnimationFrame(step); else { ld.classList.add('out'); w.classList.remove('wait'); setTimeout(() => ld.remove(), 900); } };
+    RM ? (shown = 99.9, step()) : requestAnimationFrame(step);
     w.querySelector('.kg-go').addEventListener('click', () => {
       if (RM) { finish(300); return; }
       w.classList.add('open'); if (navigator.vibrate) navigator.vibrate(12);
@@ -43,9 +55,39 @@ KITS.kagaz = (() => {
       <div class="kg-cards">${list.map((e, i) => { const q = evDate(e); return `<button type="button" class="kg-card" data-ev="${i}" style="--i:${i}">
         <span class="kg-top"><b>${q.n}</b><small>${esc(q.ml)}</small></span>
         <span class="kg-bot"><span class="nm">${esc(evName(e))}</span><span class="tm">${esc(q.w)} · ${esc(e.time || '')}</span><span class="pl">${esc(e.place || V.name || '')}</span>${e.dress ? `<span class="dr">${esc(e.dress)}</span>` : ''}</span></button>`; }).join('')}</div></section>`;
+    extras(H, c);
   }
 
-  function after(story) {
+  const ins = (H, key, html, afterIt) => { const i = H.findIndex(x => x.includes(key)); if (i < 0) { H.push(html); return; } H.splice(afterIt ? i + 1 : i, 0, html); };
+  function extras(H, c) {
+    const { esc, b, g, dt, MON, V, C, HANDS, city } = c;
+    const yt = u => { const m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m && m[1]; };
+    const film = C.film ? (yt(C.film) ? `<button type="button" class="kg-play" data-yt="${yt(C.film)}" aria-label="Play our film"><img src="https://i.ytimg.com/vi/${yt(C.film)}/hqdefault.jpg" alt="" loading="lazy"><span class="kg-pb" aria-hidden="true"></span></button>`
+      : `<video src="${esc(C.film)}" controls playsinline preload="metadata"></video>`)
+      : `<div class="kg-reel" aria-label="A short film of the paper palace"><img src="${c.d.scene.plate}" alt=""><img src="../cards/kagaz/ganesh.jpg" alt=""><img src="../cards/kagaz/mandap.jpg" alt=""></div><p class="kg-note">Your pre-wedding film plays here. Send us a video file or a YouTube link.</p>`;
+    const blessing = C.blessing || `May the two of you walk together like the seven steps around the fire: in step, in faith, and always toward home.`;
+    const photo = (C.photos && C.photos[0]) || HANDS;
+    const place = [V.name, V.addr].filter(Boolean).join(', ') || city || '';
+    const cd = `<section class="ch g-paper pad kg-cd" data-sc-act="flow" data-ch="२" data-fol="counting down" aria-labelledby="kgD"><h2 id="kgD" class="kg-h">counting down</h2>
+      <p class="kg-sub">to ${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}</p><div class="kg-tiles" aria-live="off">${['Days', 'Hours', 'Minutes', 'Seconds'].map(l => `<div class="kg-tile"><span class="kg-n" data-u="${l}"><b>00</b></span><small>${l}</small></div>`).join('')}</div></section>`;
+    const fm = `<section class="ch g-paper pad kg-film" data-sc-act="flow" data-ch="२" data-fol="our film" aria-labelledby="kgF"><h2 id="kgF" class="kg-h">our film</h2><div class="kg-frame">${film}</div></section>`;
+    const map = place ? `<section class="ch g-paper pad kg-map" data-sc-act="flow" data-ch="३" data-fol="finding us" aria-labelledby="kgM"><h2 id="kgM" class="kg-h">finding us</h2><p class="kg-sub">${esc(place)}</p>
+      <div class="kg-mapf"><iframe title="Map of ${esc(V.name || 'the venue')}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=${encodeURIComponent(place)}&z=15&output=embed"></iframe></div>
+      <a class="btn kg-btn" target="_blank" rel="noopener" href="${esc(V.maps || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place))}">Open in Google Maps</a></section>` : '';
+    const bl = `<section class="ch g-paper pad kg-bless" data-sc-act="flow" data-ch="३" data-fol="a hidden blessing" aria-labelledby="kgB"><h2 id="kgB" class="kg-h">a hidden blessing</h2><p class="kg-sub">Scratch the gold leaf with your finger.</p>
+      <div class="kg-scr"><p class="kg-bt">${esc(blessing)}</p><canvas class="kg-foil" aria-hidden="true"></canvas></div><button type="button" class="kg-show">Show it without scratching</button></section>`;
+    const vl = `<section class="ch g-paper pad kg-veil" data-sc-act="flow" data-ch="३" data-fol="a hidden moment" aria-labelledby="kgV"><h2 id="kgV" class="kg-h">a hidden moment</h2><p class="kg-sub">Break the seal to open the folds.</p>
+      <div class="kg-gf"><img src="${esc(photo)}" alt="${esc(b.first)} and ${esc(g.first)}" loading="lazy"><span class="kg-fl l" aria-hidden="true"></span><span class="kg-fl r" aria-hidden="true"></span><button type="button" class="kg-seal" aria-label="Break the seal and open the photo"><span>${esc((b.first || '')[0] || '')}${esc((g.first || '')[0] || '')}</span></button></div></section>`;
+    const fin = `<section class="kg-fin" id="kg-fin" data-sc-act="pin" data-sc-span="1.6" aria-label="Welcome"><div data-sc-stage><div class="kg-gate"><div class="kg-gc">
+      <p class="sh" lang="sa">॥ पधारो ॥</p><h2>${esc(b.first)} <i aria-hidden="true">♥</i> ${esc(g.first)}</h2><p>${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}${city ? ', ' + esc(city) : ''}</p><p class="kg-wl">The doors are open. We are waiting for you.</p></div>
+      <span class="kg-door l" aria-hidden="true"></span><span class="kg-door r" aria-hidden="true"></span><button type="button" class="kg-enter">Enter the celebration</button><canvas class="kg-pet" aria-hidden="true"></canvas></div></div></section>`;
+    ins(H, 'kg-cel', cd + fm, true);
+    ins(H, 'the day and the place', map + bl + vl, true);
+    ins(H, 'id="s-colo"', fin, false);
+  }
+
+  function after(story, c) {
+    afterExtras(story, c);
     const hero = story.querySelector('.kg-hero'), img = story.querySelector('.kg-world'), caps = [...story.querySelectorAll('.kg-cap')];
     const gan = story.querySelector('.kg-g'), man = story.querySelector('.kg-m');
     if (hero && img) {
@@ -71,6 +113,51 @@ KITS.kagaz = (() => {
     const cards = story.querySelectorAll('.kg-card');
     if (RM) cards.forEach(x => x.classList.add('in'));
     else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .4 }); cards.forEach(x => io.observe(x)); }
+  }
+
+  function afterExtras(story, c) {
+    const { dt } = c, DPR = () => Math.min(2, devicePixelRatio || 1);
+    // countdown: paper tiles that fold when a number changes
+    const ns = [...story.querySelectorAll('.kg-n')];
+    const cd = () => { let s = Math.max(0, Math.floor((dt - Date.now()) / 1000)); const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+      ns.forEach((n, i) => { const t = String(v[i]).padStart(2, '0'), bb = n.querySelector('b'); if (bb.textContent !== t) { if (!RM && n._init) { n.classList.remove('flip'); void n.offsetWidth; n.classList.add('flip'); } bb.textContent = t; n._init = 1; } }); };
+    if (ns.length) { cd(); setInterval(cd, 1000); }
+    // film: load YouTube only when played
+    story.querySelectorAll('.kg-play').forEach(bt => bt.addEventListener('click', () => { const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${bt.dataset.yt}?autoplay=1&rel=0`; f.title = 'Our film'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; bt.replaceWith(f); }));
+    // map: load when near
+    const mf = story.querySelector('.kg-mapf iframe');
+    if (mf) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { mf.src = mf.dataset.src; o.disconnect(); } }, { rootMargin: '400px' }).observe(mf);
+    // scratch blessing: gold leaf on canvas
+    const box = story.querySelector('.kg-scr'), cv = story.querySelector('.kg-foil');
+    if (box && cv) { const g = cv.getContext('2d'); let down = false, n = 0;
+      const paint = () => { const r = box.getBoundingClientRect(); if (!r.width) return; cv.width = r.width * DPR(); cv.height = r.height * DPR(); const W = cv.width, Ht = cv.height;
+        const gr = g.createLinearGradient(0, 0, W, Ht); gr.addColorStop(0, '#a87b2e'); gr.addColorStop(.35, '#f2d488'); gr.addColorStop(.55, '#c99a42'); gr.addColorStop(.8, '#f6dc94'); gr.addColorStop(1, '#9a6e26');
+        g.globalCompositeOperation = 'source-over'; g.fillStyle = gr; g.fillRect(0, 0, W, Ht);
+        for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '255,245,210' : '120,80,20'},${Math.random() * .18})`; g.fillRect(Math.random() * W, Math.random() * Ht, 2 * DPR(), 2 * DPR()); }
+        g.fillStyle = 'rgba(74,15,34,.6)'; g.font = `italic ${18 * DPR()}px Georgia, serif`; g.textAlign = 'center'; g.fillText('scratch the gold', W / 2, Ht / 2 + 6 * DPR()); };
+      const clear = () => { box.classList.add('clear'); story.querySelector('.kg-show')?.remove(); };
+      const check = () => { const d = g.getImageData(0, 0, cv.width, cv.height).data; let t = 0, k = 0; for (let i = 3; i < d.length; i += 160) { k++; if (d[i] < 40) t++; } if (t / k > .5) clear(); };
+      const sc = e => { if (!down || box.classList.contains('clear')) return; const r = cv.getBoundingClientRect();
+        g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; g.beginPath(); g.arc((e.clientX - r.left) * DPR(), (e.clientY - r.top) * DPR(), 26 * DPR(), 0, 7); g.fill(); if (++n % 12 === 0) check(); };
+      box.addEventListener('pointerdown', e => { down = true; try { box.setPointerCapture(e.pointerId); } catch (x) {} sc(e); });
+      box.addEventListener('pointermove', sc); ['pointerup', 'pointercancel'].forEach(t => box.addEventListener(t, () => { down = false; check(); }));
+      story.querySelector('.kg-show')?.addEventListener('click', clear);
+      new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { paint(); o.disconnect(); } }).observe(box); addEventListener('resize', () => { if (!box.classList.contains('clear')) paint(); }); }
+    // veiled moment: break the seal, the gatefold opens
+    const gf = story.querySelector('.kg-gf');
+    gf?.querySelector('.kg-seal').addEventListener('click', () => { gf.classList.add('open'); if (navigator.vibrate) navigator.vibrate(10); }, { once: true });
+    // final entrance: the gates close as you arrive, the button opens them with paper petals
+    const fin = story.querySelector('.kg-fin'), gate = fin?.querySelector('.kg-gate');
+    if (fin) { const tickF = () => { const p = parseFloat(getComputedStyle(fin).getPropertyValue('--sc-p')) || 0; if (!gate.classList.contains('open')) gate.style.setProperty('--sh', Math.min(1, p * 2.2).toFixed(3)); requestAnimationFrame(tickF); };
+      if (!RM) tickF(); else gate.style.setProperty('--sh', 1);
+      fin.querySelector('.kg-enter').addEventListener('click', () => { gate.classList.add('open'); gate.style.setProperty('--sh', 0); if (!RM) petals(fin.querySelector('.kg-pet')); }); }
+  }
+  function petals(cv) {
+    const r = cv.getBoundingClientRect(), D = Math.min(2, devicePixelRatio || 1); cv.width = r.width * D; cv.height = r.height * D; const g = cv.getContext('2d');
+    const C = ['#7a1f3a', '#b9903e', '#f3dca5', '#c0475f', '#fffaf2'];
+    const P = Array.from({ length: 90 }, () => ({ x: cv.width / 2 + (Math.random() - .5) * 60 * D, y: cv.height * .55, vx: (Math.random() - .5) * 9 * D, vy: -(4 + Math.random() * 9) * D, r: Math.random() * 6.3, vr: (Math.random() - .5) * .3, s: (5 + Math.random() * 7) * D, c: C[Math.random() * 5 | 0] }));
+    let f = 0; const fr = () => { g.clearRect(0, 0, cv.width, cv.height); P.forEach(p => { p.vy += .18 * D; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.beginPath(); g.moveTo(0, -p.s); g.lineTo(p.s * .6, 0); g.lineTo(0, p.s); g.lineTo(-p.s * .6, 0); g.fill(); g.restore(); }); if (++f < 200) requestAnimationFrame(fr); else g.clearRect(0, 0, cv.width, cv.height); }; fr();
   }
 
   return { open, sections, after };
