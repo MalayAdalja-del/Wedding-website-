@@ -286,6 +286,8 @@ function cutout(src) {
   return new Promise((ok, no) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onerror = no; im.onload = () => {
     const W = im.naturalWidth, H = im.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); const D = x.getImageData(0, 0, W, H), d = D.data;
+    // already transparent (a cut-out export): use it as it is
+    if (d[3] < 250 || d[(W * H - 1) * 4 + 3] < 250) { ok(c); return; }
     // backdrop colour from the four corners
     let br = 0, bg = 0, bb = 0; [[2, 2], [W - 3, 2], [2, H - 3], [W - 3, H - 3]].forEach(([a, b]) => { const k = (b * W + a) * 4; br += d[k]; bg += d[k + 1]; bb += d[k + 2]; }); br /= 4; bg /= 4; bb /= 4;
     const dist = k => Math.hypot(d[k] - br, d[k + 1] - bg, d[k + 2] - bb);
