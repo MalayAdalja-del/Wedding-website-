@@ -356,6 +356,7 @@ H.push(`<section class="ch g-photo pad rs" id="reply" data-sc-act="flow" data-ch
 <label class="f">Your name<input id="rN" required autocomplete="name" value="${esc(guest)}"></label>
 <span class="f" id="rcL">How many of you?</span><div class="step" role="group" aria-labelledby="rcL"><button type="button" data-st="-1" aria-label="One less">−</button><output id="rC" aria-live="polite">2</output><button type="button" data-st="1" aria-label="One more">+</button></div>
 ${list.length?`<span class="f" id="chL">Which celebrations?</span><div class="chips" role="group" aria-labelledby="chL">${list.map((x,i)=>`<button type="button" aria-pressed="true" data-ch="${i}">${esc(evName(x))}</button>`).join('')}</div>`:''}
+${C.food!==false?`<span class="f" id="fdL">Food preference</span><div class="chips fd" role="radiogroup" aria-labelledby="fdL">${['Veg','Jain','Non-veg','No preference'].map((x,i)=>`<button type="button" role="radio" aria-checked="${i===0}" aria-pressed="${i===0}" data-fd="${x}">${x}</button>`).join('')}</div>`:''}
 <label class="f">A blessing for the couple, if you like<textarea id="rM" rows="2"></textarea></label>
 <button class="btn" type="submit">Send reply on WhatsApp</button><button class="no" type="button" id="rNo">We can't make it</button></form>
 <div class="thanks" role="status"><b>Thank you</b><p>WhatsApp is opening with your reply ready to send.</p></div></div></section>`);
@@ -449,11 +450,13 @@ document.addEventListener('click',e=>{const ev=e.target.closest('[data-ev]');if(
  if(act==='rsvp')$('#reply').scrollIntoView({behavior:'smooth',block:'start'})});
 // ---- reply card ----
 let cnt=2;document.querySelectorAll('[data-st]').forEach(bn=>bn.onclick=()=>{cnt=Math.max(1,Math.min(20,cnt+ +bn.dataset.st));$('#rC').textContent=cnt});
+document.querySelectorAll('.chips [data-fd]').forEach(bn=>bn.onclick=()=>document.querySelectorAll('.chips [data-fd]').forEach(o=>{const on=o===bn;o.setAttribute('aria-pressed',on);o.setAttribute('aria-checked',on)}));
 document.querySelectorAll('.chips [data-ch]').forEach(bn=>bn.onclick=()=>bn.setAttribute('aria-pressed',bn.getAttribute('aria-pressed')!=='true'));
 const send=yes=>{const n=$('#rN').value.trim();if(!n){$('#rN').focus();$('#rN').setAttribute('aria-invalid','true');$('#rN').placeholder='Please add your name';return}
- const evs=[...document.querySelectorAll('[data-ch][aria-pressed=true]')].map(c=>evName(list[+c.dataset.ch]));const m=$('#rM').value.trim();
- const msg=yes?`RSVP for ${b.first} & ${g.first}'s wedding\nName: ${n}\nGuests: ${cnt}\nAttending: ${evs.join(', ')||'All celebrations'}${m?'\nBlessing: '+m:''}`:`RSVP for ${b.first} & ${g.first}'s wedding\nName: ${n}\nSorry, we can't make it. Sending our love and blessings.${m?'\n'+m:''}`;
+ const fd=(document.querySelector('.chips [data-fd][aria-pressed=true]')||{}).dataset?.fd||'';const evs=[...document.querySelectorAll('.chips [data-ch][aria-pressed=true]')].map(c=>evName(list[+c.dataset.ch]));const m=$('#rM').value.trim();
+ const msg=yes?`RSVP for ${b.first} & ${g.first}'s wedding\nName: ${n}\nGuests: ${cnt}\nAttending: ${evs.join(', ')||'All celebrations'}${fd?'\nFood: '+fd:''}${m?'\nBlessing: '+m:''}`:`RSVP for ${b.first} & ${g.first}'s wedding\nName: ${n}\nSorry, we can't make it. Sending our love and blessings.${m?'\n'+m:''}`;
  const num=String(C.whatsapp||'').replace(/\D/g,'');const url=`https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+ if(C.iid&&/^[0-9a-f]{16}$/.test(C.iid))try{fetch('/api/rsvp',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({i:C.iid,name:n,yes,count:cnt,events:evs,food:fd,msg:m,to:guest})}).catch(()=>{})}catch(e){}
  $('#reply').classList.add('sent');if(!yes)$('#reply .thanks p').textContent='Your message is ready in WhatsApp. Thank you for your blessings.';setTimeout(()=>{location.href=url},1100)};
 $('#rf').addEventListener('submit',e=>{e.preventDefault();send(true)});$('#rNo').onclick=()=>send(false);
 // ---- opening: tie the card with the thread ----

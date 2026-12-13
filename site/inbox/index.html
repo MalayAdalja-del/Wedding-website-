@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2a0710">
+<title>Guest replies · Kankotri Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#2a0710;--wine:#4a0d1d;--gold:#ecbd5e;--cream:#fbf2e2;--paper:#f5e9d4;--ink:#2e1410;--soft:#7b5a48;--red:#a5122c;--line:rgba(46,20,16,.14);--txt:'Spectral',Georgia,serif;--hand:'Pinyon Script',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:300 17px/1.5 var(--txt);color:var(--ink);background:var(--paper);min-height:100svh;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.top{background:radial-gradient(120% 90% at 50% 0%,#5a1424,var(--deep));color:var(--cream);padding:max(28px,env(safe-area-inset-top)) 22px 34px;text-align:center;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:radial-gradient(circle at 10px -4px,transparent 9px,var(--paper) 10px) 0 0/20px 10px repeat-x}
+.brand{font:400 26px/1 var(--hand);color:var(--gold)}
+.top h1{font:300 clamp(30px,8vw,44px)/1.1 var(--txt);letter-spacing:-.01em;margin-top:14px}
+.top p{color:rgba(251,242,226,.72);margin-top:6px;font-size:16px}
+main{max-width:860px;margin:0 auto;padding:26px 18px 60px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{background:var(--cream);border:1px solid var(--line);padding:18px 12px 14px;text-align:center}
+.st b{display:block;font:300 clamp(34px,10vw,52px)/1 var(--txt);color:var(--red);font-variant-numeric:tabular-nums}
+.st span{font-size:14px;color:var(--soft)}
+h2{font:400 24px/1.2 var(--txt);margin:34px 0 12px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(96px,30%) 1fr auto;align-items:center;gap:12px;font-size:16px}
+.bar i{height:10px;background:var(--line);position:relative;overflow:hidden;border-radius:5px}
+.bar i::after{content:"";position:absolute;inset:0;width:var(--w,0%);background:linear-gradient(90deg,var(--red),#d9493c);border-radius:5px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bar.f i::after{background:linear-gradient(90deg,#4e7a35,#8db15c)}
+.bar b{font-weight:400;font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 12px}
+.tools h2{margin:0;margin-right:auto}
+.tools input{flex:1 1 200px;padding:11px 14px;border:1px solid var(--line);background:var(--cream);border-radius:0}
+.b{all:unset;cursor:pointer;padding:11px 16px;background:var(--wine);color:var(--cream);font-size:15px;white-space:nowrap}
+.b.lite{background:transparent;color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{all:unset;cursor:pointer;padding:7px 13px;border-radius:20px;box-shadow:inset 0 0 0 1px #cfb284;font-size:15px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--wine);color:var(--cream);box-shadow:none}
+.list{list-style:none;border-top:1px solid var(--line)}
+.r{padding:16px 2px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+.r h3{font:400 20px/1.25 var(--txt)}
+.r .n{font-variant-numeric:tabular-nums;color:var(--red);font-size:18px;text-align:right}
+.r .n.no{color:var(--soft);font-size:15px;font-style:italic}
+.r .m{grid-column:1/-1;color:var(--soft);font-size:15px}
+.r q{grid-column:1/-1;font-style:italic;margin-top:6px;padding-left:12px;border-left:2px solid var(--gold);quotes:none}
+.empty,.err{text-align:center;padding:40px 10px;color:var(--soft)}
+.empty b,.err b{display:block;font:400 34px/1.1 var(--hand);color:var(--red);margin-bottom:8px}
+.load{text-align:center;padding:50px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin-top:28px;text-align:center}
+@media (min-width:700px){main{padding-top:36px}.st{padding:24px 12px 18px}}
+@media (prefers-reduced-motion:reduce){.bar i::after{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><p class="brand">kankotri studio</p><h1>your guest replies</h1><p id="sub">Every reply from your invitation, in one place.</p></header>
+<main id="app"><p class="load" role="status">Opening your replies…</p></main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=new URLSearchParams(location.search),i=q.get('i')||'',k=q.get('k')||'';
+const K=k,I=i;
+const fail=(t,m)=>{app.innerHTML=`<div class="err" role="alert"><b>${esc(t)}</b><p>${esc(m)}</p></div>`};
+if(!/^[0-9a-f]{16}$/.test(I)||!/^[0-9a-f]{48}$/.test(K)){fail("this link isn't valid","Open the inbox link you received when you created your invitation. It is the long link that ends with your private key.");return}
+let ALL=[],filt='all',term='';
+const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})};
+function render(){
+ const yes=ALL.filter(r=>r.yes),no=ALL.filter(r=>!r.yes),guests=yes.reduce((a,r)=>a+(r.count||0),0);
+ const ev={};yes.forEach(r=>(r.events&&r.events.length?r.events:['All celebrations']).forEach(e=>ev[e]=(ev[e]||0)+(r.count||0)));
+ const fd={};yes.forEach(r=>{if(r.food)fd[r.food]=(fd[r.food]||0)+(r.count||0)});
+ const bars=(o,cls)=>{const m=Math.max(1,...Object.values(o));return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="bar ${cls}"><span>${esc(n)}</span><i style="--w:${(v/m*100).toFixed(1)}%"></i><b>${v}</b></div>`).join('')};
+ const shown=ALL.filter(r=>(filt==='all'||(filt==='yes')===!!r.yes)&&(!term||(r.name+' '+(r.to||'')+' '+(r.msg||'')).toLowerCase().includes(term)));
+ app.innerHTML=`<section class="stats" aria-label="Totals"><div class="st"><b>${guests}</b><span>guests coming</span></div><div class="st"><b>${yes.length}</b><span>families said yes</span></div><div class="st"><b>${no.length}</b><span>can't make it</span></div></section>
+ ${Object.keys(ev).length?`<h2>coming to each celebration</h2><div class="bars">${bars(ev,'')}</div>`:''}
+ ${Object.keys(fd).length?`<h2>food preferences</h2><div class="bars">${bars(fd,'f')}</div>`:''}
+ <div class="tools"><h2>every reply</h2><button class="b lite" type="button" id="re">Refresh</button><button class="b" type="button" id="csv">Download as spreadsheet</button></div>
+ <div class="seg" role="group" aria-label="Show"><button type="button" data-f="all" aria-pressed="${filt==='all'}">All ${ALL.length}</button><button type="button" data-f="yes" aria-pressed="${filt==='yes'}">Coming ${yes.length}</button><button type="button" data-f="no" aria-pressed="${filt==='no'}">Not coming ${no.length}</button></div>
+ <input id="sq" type="search" placeholder="Search a name or blessing" aria-label="Search replies" value="${esc(term)}" style="width:100%;padding:11px 14px;border:1px solid var(--line);background:var(--cream);margin-bottom:12px">
+ ${ALL.length?`<ul class="list">${shown.map(r=>`<li class="r"><h3>${esc(r.name)}</h3><span class="n${r.yes?'':' no'}">${r.yes?r.count+(r.count===1?' guest':' guests'):"can't come"}</span><p class="m">${[r.yes&&r.events&&r.events.length?r.events.map(esc).join(', '):'',r.food?esc(r.food):'',r.to&&r.to!==r.name?'invited as '+esc(r.to):'',fmt(r.at)].filter(Boolean).join(' · ')}</p>${r.msg?`<q>${esc(r.msg)}</q>`:''}</li>`).join('')||'<li class="empty">No replies match.</li>'}</ul>`
+ :`<div class="empty"><b>no replies yet</b><p>Share your invitation with your families. Their replies will appear here as soon as they send them.</p></div>`}
+ <p class="note">This page is private to you. Anyone with this inbox link can see your replies, so please don't share it.</p>`;
+ requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach(x=>x.style.setProperty('--w',x.style.getPropertyValue('--w'))));
+ $('#re').onclick=load;$('#csv').onclick=csv;
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;render()});
+ const sq=$('#sq');sq.oninput=()=>{term=sq.value.trim().toLowerCase();const pos=sq.selectionStart;render();const n=$('#sq');n.focus();n.setSelectionRange(pos,pos)};
+}
+function csv(){const c=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const rows=[['Name','Coming','Guests','Celebrations','Food','Blessing','Invited as','Replied on'],...ALL.map(r=>[r.name,r.yes?'Yes':'No',r.count||0,(r.events||[]).join('; '),r.food||'',r.msg||'',r.to||'',new Date(r.at).toLocaleString('en-IN')])];
+ const blob=new Blob(['﻿'+rows.map(r=>r.map(c).join(',')).join('\r\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='guest-replies.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+async function load(){try{const r=await fetch(`/api/rsvp?i=${I}&k=${K}`,{cache:'no-store'});
+ if(r.status===403){fail("this link isn't valid","The inbox key in this link doesn't match an invitation. Check that you copied the whole link.");return}
+ if(!r.ok)throw 0;ALL=(await r.json()).replies||[];$('#sub').textContent=ALL.length?`${ALL.length} ${ALL.length===1?'reply':'replies'} so far.`:'Every reply from your invitation, in one place.';render()}
+ catch(e){fail("couldn't load your replies","Check your internet connection and try again.");const b=document.createElement('button');b.className='b';b.textContent='Try again';b.onclick=load;app.querySelector('.err').append(b)}}
+load();
+})();
+</script>
+</body>
+</html>
