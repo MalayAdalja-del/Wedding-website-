@@ -314,7 +314,7 @@ function blobs(c) {
   const big = Math.max(...out.map(b => b.ar), 1);
   return out.filter(b => b.ar > big * .08).sort((p, q) => p.x0 - q.x0);
 }
-const IMGS = { couple: '../cards/kagaz/dolls.png', ele: '../cards/world/elephant.png', horse: '../cards/world/horse.png', guests: '../cards/world/guests.png' };
+const IMGS = { couple: '../cards/kagaz/dolls.png', ele: '../cards/world/elephant.png', horse: '../cards/world/horse.png', guests: '../cards/world/guests.png', guests2: '../cards/world/guests2.png' };
 const CUTS = {}; const cutK = k => CUTS[k] || (CUTS[k] = (k === 'couple' ? DOLLS : cutout(IMGS[k])).then(c => ({ c, b: blobs(c) })));
 const shadowMat = new THREE.MeshBasicMaterial({ color: 0x2a1408, transparent: true, opacity: .28, depthWrite: false });
 /* a doll sprite: key = image, idx = which figure in it (left to right), h = height in metres, faces = direction the figure faces in the image (1 right, -1 left) */
@@ -418,7 +418,7 @@ for (let k = 0; k < 4; k++) [-1.9, 1.9].forEach(s => { const p = person({ cloth:
   add(p, 11, s * 1.2, 'dhol'); add(dollSprite('guests', 0, 2.35, 1, p), 11, s * 1.2, 'sprite', { act: 'dhol' }); });
 // dancers
 const dancers = [[14, -1.8, 1], [14.5, 0, 0], [15, 1.9, 1], [17, -1, 0], [17.4, 1.1, 1], [19.5, -1.9, 0], [19.5, .2, 1], [20, 2, 0], [22, -.9, 1], [22.3, 1.2, 0]];
-dancers.forEach(([b, s, w]) => { const p3 = add(person({ cloth: cloth(), skin: skin(), safa: w ? null : CLOTH[(ci + 3) % CLOTH.length], woman: !!w }), b, s, 'dance'); add(dollSprite('guests', w ? 1 : 2, 2.3, 1, p3), b, s, 'sprite', { act: 'dance' }); });
+dancers.forEach(([b, s, w]) => { const p3 = add(person({ cloth: cloth(), skin: skin(), safa: w ? null : CLOTH[(ci + 3) % CLOTH.length], woman: !!w }), b, s, 'dance'); const di = dancers.findIndex(d => d[0] === b && d[1] === s); add(dollSprite(di % 3 === 2 ? 'guests2' : 'guests', di % 3 === 2 ? (w ? 0 : 2) : (w ? 1 : 2), 2.3, 1, p3), b, s, 'sprite', { act: 'dance' }); });
 // elephant
 const ele3d = add(elephant(), 28, 0, 'ele');
 add(dollSprite('ele', 0, 6.6, 1, ele3d), 28, 0, 'sprite', { act: 'ele' });
@@ -435,7 +435,7 @@ const ch = chhatri(); const bearer = add(person({ cloth: 0xd62828, skin: skin(),
 { const bs = dollSprite('guests', 2, 2.3, 1, bearer); add(bs, 36, 1.6, 'sprite', { act: 'walk' });
   cutK('guests').then(() => setTimeout(() => { if (bs.userData.sprite.visible) { ch.position.set(-.35, 1.45, 0); ch.scale.setScalar(1.15); bs.add(ch); } }, 0)).catch(() => {}); }
 // family and friends behind
-for (let k = 0; k < 10; k++) { const b0 = 41 + Math.floor(k / 3) * 1.8, s0 = (k % 3 - 1) * 1.6 + rnd(-.25, .25), dn = k % 4 === 0; const p3 = add(person({ cloth: cloth(), skin: skin(), safa: k % 2 ? CLOTH[(k + 2) % CLOTH.length] : null, woman: k % 2 === 0 }), b0, s0, dn ? 'dance' : 'walk'); add(dollSprite('guests', k % 2 === 0 ? 1 : 2, 2.25 + rnd(-.1, .1), 1, p3), b0, s0, 'sprite', { act: dn ? 'dance' : 'walk' }); }
+for (let k = 0; k < 10; k++) { const b0 = 41 + Math.floor(k / 3) * 1.8, s0 = (k % 3 - 1) * 1.6 + rnd(-.25, .25), dn = k % 4 === 0; const p3 = add(person({ cloth: cloth(), skin: skin(), safa: k % 2 ? CLOTH[(k + 2) % CLOTH.length] : null, woman: k % 2 === 0 }), b0, s0, dn ? 'dance' : 'walk'); const V = [['guests2', 0, 2.25, 'dance'], ['guests2', 1, 2.2, 'walk'], ['guests2', 2, 2.35, 'dance'], ['guests2', 3, 1.55, 'walk'], ['guests', 1, 2.25, 'dance'], ['guests', 2, 2.3, 'walk']][k % 6]; add(dollSprite(V[0], V[1], V[2] + rnd(-.08, .08), 1, p3), b0, s0, 'sprite', { act: V[3] }); }
 const lampGlowGeo = new THREE.BufferGeometry(); lampGlowGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(lampGlows.length * 3), 3));
 const lampPts = new THREE.Points(lampGlowGeo, glowMat(2.6)); scene.add(lampPts);
 procession.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
