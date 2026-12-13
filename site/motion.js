@@ -117,7 +117,7 @@ if(!RM){
 /* 4. ribbon of design names */
 const rail=$('#designs');
 if(rail){
- const names=['maroon and gold','royal maharaja','pichwai','vrindavan dusk','south indian temple','saath samundar','ivory and sage','gulabi mahal','vintage garden'];
+ const names=['maroon and gold','royal maharaja','pichwai','vrindavan dusk','south indian temple','saath samundar','ivory and sage','gulabi mahal','kagaz mahal','vintage garden'];
  const mq=document.createElement('div');mq.className='mx-mq';mq.setAttribute('aria-hidden','true');
  const one=names.map(n=>`<span>${n}</span><i>✦</i>`).join('');mq.innerHTML=`<div class="tr">${one}${one}</div>`;
  rail.after(mq);

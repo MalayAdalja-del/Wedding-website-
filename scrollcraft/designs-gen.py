@@ -60,6 +60,13 @@ D=[
   date='The guest scratches a rose-gold card to reveal the date, above a live countdown.',
   extra=['A photo slideshow of the couple'],
   kw='luxury wedding invitation, pink and gold wedding card, palace door wedding e-invite'),
+ dict(k='kagaz',name='Kagaz Mahal',img='cards/kagaz/diorama.jpg',card='cards/kagaz/diorama.jpg',style='Papercraft royal wedding, maroon, ivory and gold',
+  lede='A royal wedding built entirely from folded paper.',
+  open='A cloth-bound pop-up book opens and the paper palace springs up from the page.',
+  cel='Each celebration is a folded paper card that unfolds as the guest scrolls.',
+  date='As the guest scrolls, the camera flies through the paper palace into the mandap, revealing the invitation and the date along the way.',
+  extra=['A paper diorama with a palace, the mandap, elephants and a baraat'],
+  kw='papercraft wedding invitation, origami wedding invite, 3D wedding invitation, royal Indian wedding e-invite'),
  dict(k='vintage',name='Vintage Garden',img='cards/photos/plate-vintage.jpg',card='cards/designs/vintage/01.jpg',style='Garden at dawn, sage, cream and dusty rose',
   lede='A misty garden, polaroids on a line and postage stamps.',
   open='The guest wipes the mist off a greenhouse window with a finger, and the window swings open.',
@@ -119,16 +126,16 @@ for d in D:
 <h2>how ordering works</h2><ol><li>Choose this design.</li><li>Send your names, dates and venues on WhatsApp.</li><li>Approve a private preview of every page.</li><li>Share one link with every family.</li></ol>
 <div class="row"><a class="b" href="{wa(f"Hi Kankotri Studio, I'd like the {d['name']} design for our wedding.")}" rel="noopener">Order on WhatsApp</a></div>
 <h2>more designs</h2><div class="grid">{''.join(f'<a href="/designs/{o["k"]}/"><img src="/{o["img"]}" alt="" loading="lazy"><span>{E(o["name"])}</span><small>{E(o["lede"])}</small></a>' for o in others)}</div>
-<p style="margin-top:20px"><a href="/designs/">See all 9 designs</a></p></main>'''
+<p style="margin-top:20px"><a href="/designs/">See all 10 designs</a></p></main>'''
   os.makedirs(f'{ROOT}{path}',exist_ok=True)
   sc='<link rel="stylesheet" href="/kk/scrollcraft.css"><script src="/kk/scrollcraft.js"></script><script>window.ScrollCraft&&ScrollCraft.mount(document.body)</script>' if su else ''
   open(f'{ROOT}{path}index.html','w').write(head(title,desc,path,d['img'],ld)+body+FOOT.replace('</body>',sc+'</body>'))
 # designs index
 ld={"@context":"https://schema.org","@type":"ItemList","name":"Kankotri Studio wedding invitation designs","itemListElement":[{"@type":"ListItem","position":i+1,"url":f'{SITE}/designs/{d["k"]}/',"name":d['name']} for i,d in enumerate(D)]}
-body=f'''<section class="hero" style="background-image:url('/cards/photos/plate-maroon.jpg')"><div><h1>wedding invitation designs</h1><p>Nine animated wedding invitation websites, each with its own opening, celebrations and date reveal, and a printed kankotri to match.</p></div></section>
+body=f'''<section class="hero" style="background-image:url('/cards/photos/plate-maroon.jpg')"><div><h1>wedding invitation designs</h1><p>Ten animated wedding invitation websites, each with its own opening, celebrations and date reveal, and a printed kankotri to match.</p></div></section>
 <main><p>Every design includes a personal link for each family, RSVP on WhatsApp, a private guest inbox and food choice. Tap a design for everything it includes, or open its live demo.</p>
 <div class="grid">{''.join(f'<a href="/designs/{d["k"]}/"><img src="/{d["img"]}" alt="The {E(d["name"])} wedding invitation" loading="lazy"><span>{E(d["name"])}</span><small>{E(d["lede"])}</small></a>' for d in D)}</div></main>'''
-open(f'{ROOT}/designs/index.html','w').write(head('Wedding invitation designs: digital kankotri and wedding websites | Kankotri Studio','Nine animated digital wedding invitation and wedding website designs: Maroon and Gold, Royal Maharaja, Pichwai, Vrindavan Dusk, South Indian Temple, Goa beach, Ivory and Sage, Gulabi Mahal and Vintage Garden.','/designs/','cards/photos/plate-maroon.jpg',ld)+body+FOOT)
+open(f'{ROOT}/designs/index.html','w').write(head('Wedding invitation designs: digital kankotri and wedding websites | Kankotri Studio','Ten animated digital wedding invitation and wedding website designs: Maroon and Gold, Royal Maharaja, Pichwai, Vrindavan Dusk, South Indian Temple, Goa beach, Ivory and Sage, Gulabi Mahal, Kagaz Mahal and Vintage Garden.','/designs/','cards/photos/plate-maroon.jpg',ld)+body+FOOT)
 # sitemap and robots
 urls=['/','/designs/']+[f'/designs/{d["k"]}/' for d in D]
 open(f'{ROOT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc><lastmod>2026-12-13</lastmod></url>\n' for u in urls)+'</urlset>\n')
