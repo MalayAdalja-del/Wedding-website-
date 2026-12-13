@@ -310,8 +310,8 @@ body.home .ev,body.home .evr,body.home .evr *{min-width:0;max-width:100%}body.ho
  <p class="xo-txt" data-sc-cue="0.58 0.98 0.12 0.06">inside: your names, every function, directions and <em>a reply button</em></p>
 </div></section>
 
-<section class="xs xd" id="designs" data-sc-act="pan" data-sc-span="11" aria-labelledby="xdh"><div data-sc-stage><div class="xd-rail" data-sc-pan="0.04">
- <div class="xd-lead"><h2 id="xdh">eleven invitations, eleven worlds</h2><p>Each design is a printed kankotri and a full website set in its own scene. Open any of them as a guest would.</p></div>
+<section class="xs xd" id="designs" data-sc-act="pan" data-sc-span="8" aria-labelledby="xdh"><div data-sc-stage><div class="xd-rail" data-sc-pan="0.04">
+ <div class="xd-lead"><h2 id="xdh">eight invitations, eight worlds</h2><p>Each one opens differently, moves differently and has moments no other design has. Open any of them as a guest would.</p></div>
  <div class="xd-list" style="display:contents"></div>
  <p class="xd-end">Prefer something only you will have? Royal is designed from scratch, around your story.</p>
 </div></div></section>
@@ -508,17 +508,14 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 const WA_NUMBER='';
 // one list of designs drives the rail; add a design here and it appears everywhere on this page
 const DESIGNS=[
- ['maroon','maroon and gold','A lamp-lit haveli courtyard, a gatefold kankotri and Ganesh in gold.','cards/photos/plate-maroon.jpg','cards/designs/maroon/01.jpg'],
- ['maharaja','royal maharaja','A palace courtyard at dusk, purple and gold, doors that open onto a royal wedding.','cards/photos/plate-maharaja.jpg','cards/maharaja/03.jpg'],
- ['pichwai','pichwai','Hand-painted Pichwai from Nathdwara: lotus ponds, sacred cows and gold leaf.','invite/mehendi.webp','invite/ganesh.webp'],
- ['vrindavan','vrindavan dusk','A Radha Krishna love story in lavender and gold, by the lake at dusk.','vrindavan/cover.webp','vrindavan/flute.webp'],
- ['pinkgold','pink rose','A rose pavilion at golden hour, blush florals and lanterns.','cards/photos/plate-pinkgold.jpg','cards/designs/pinkgold/01.jpg'],
- ['south','south indian temple','Temple doors that open onto a mandapam of brass lamps and jasmine.','cards/photos/plate-south.jpg','cards/designs/south/01.jpg'],
- ['temple','mangalyam','A gopuram lit with a thousand lamps, in Kanjivaram green and gold.','cards/temple/bg10.jpg','cards/temple/bg01.jpg'],
- ['safar','shaadi ka safar','Palace gates, lake views and fireworks, a royal Rajasthani journey.','cards/safar/bg01.jpg','cards/safar/bg05.jpg'],
- ['goa','saath samundar','A barefoot beach wedding: an aisle of lanterns into the sunset.','cards/goa/bg01.jpg','cards/goa/bg09.jpg'],
- ['minimal','ivory and sage','Quiet and modern: a reflecting pool, olive trees and soft linen.','cards/minimal/bg01.jpg','cards/minimal/bg09.jpg'],
- ['vintage','vintage garden','A card that slides out of its envelope into a misty garden at dawn.','cards/photos/plate-vintage.jpg','cards/designs/vintage/01.jpg']];
+ ['maroon','maroon and gold','A tied gatefold kankotri, celebrations strung on a red and gold thread, and a mehendi that hides your date.','cards/photos/plate-maroon.jpg','cards/designs/maroon/01.jpg'],
+ ['maharaja','royal maharaja','Velvet curtains part on a palace, a royal scroll unrolls, and a wax seal breaks to reveal the day.','cards/photos/plate-maharaja.jpg','cards/maharaja/03.jpg'],
+ ['pichwai','pichwai','A kraft envelope opens on Nathdwara paintings that flip, and a gold-leaf card you scratch to find the date.','invite/mehendi.webp','invite/ganesh.webp'],
+ ['vrindavan','vrindavan dusk','A lotus blooms on moonlit water, fireflies drift, and every celebration floats past as a diya.','vrindavan/cover.webp','vrindavan/flute.webp'],
+ ['south','south indian temple','Temple doors open to a ringing bell, a kolam draws itself, and lamps light for every muhurtham.','cards/photos/plate-south.jpg','cards/designs/south/01.jpg'],
+ ['goa','saath samundar','A message in a bottle, a boarding pass for every celebration, and a sunset that counts down the days.','cards/goa/bg01.jpg','cards/goa/bg09.jpg'],
+ ['minimal','ivory and sage','A letterpress card slides from its linen sleeve into a quiet, editorial wedding.','cards/minimal/bg01.jpg','cards/minimal/bg09.jpg'],
+ ['vintage','vintage garden','Wipe the mist from a greenhouse window, then find polaroids on a line and stamps for every day.','cards/photos/plate-vintage.jpg','cards/designs/vintage/01.jpg']];
 const list=document.querySelector('.xd-list');if(list)list.outerHTML=DESIGNS.map(([k,n,d,pl,cd])=>`<article class="xd-it"><figure class="xd-fig"><img class="pl" src="${pl}" alt="" loading="lazy"><i></i><img class="cd" src="${cd}" alt="The ${n} kankotri" loading="lazy"></figure><h3>${n}</h3><p>${d}</p><div class="row"><a class="xl" href="kk/?d=${k}&amp;to=Your%20Family">See it live</a><a class="xl" data-wa="Hi Kankotri Studio, I'd like the ${n} design for our wedding." href="#">Order this design</a></div></article>`).join('');
 
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(a.dataset.wa)}`;a.target='_blank';a.rel='noopener'});
