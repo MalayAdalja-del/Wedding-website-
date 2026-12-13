@@ -300,6 +300,33 @@ function cutout(src) {
 }
 
 const DOLLS = cutout('../cards/kagaz/dolls.png');
+/* doll figures: each image is cut out once, split into separate figures, and shown as sprites */
+function blobs(c) {
+  const W = c.width, H = c.height, st = 4, gw = Math.ceil(W / st), gh = Math.ceil(H / st), a = c.getContext('2d').getImageData(0, 0, W, H).data;
+  const g = new Uint8Array(gw * gh), lab = new Int32Array(gw * gh); for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) g[y * gw + x] = a[((Math.min(H - 1, y * st)) * W + Math.min(W - 1, x * st)) * 4 + 3] > 60 ? 1 : 0;
+  const out = []; let n = 0;
+  for (let i = 0; i < g.length; i++) { if (!g[i] || lab[i]) continue; n++; const q = [i]; lab[i] = n; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1, ar = 0;
+    while (q.length) { const p = q.pop(), x = p % gw, y = (p / gw) | 0; ar++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue; const k = ny * gw + nx; if (g[k] && !lab[k]) { lab[k] = n; q.push(k); } } }
+    out.push({ x0: x0 * st, y0: y0 * st, x1: Math.min(W, (x1 + 1) * st), y1: Math.min(H, (y1 + 1) * st), ar }); }
+  const big = Math.max(...out.map(b => b.ar), 1);
+  return out.filter(b => b.ar > big * .08).sort((p, q) => p.x0 - q.x0);
+}
+const IMGS = { couple: '../cards/kagaz/dolls.png', ele: '../cards/world/elephant.png', horse: '../cards/world/horse.png', guests: '../cards/world/guests.png' };
+const CUTS = {}; const cutK = k => CUTS[k] || (CUTS[k] = (k === 'couple' ? DOLLS : cutout(IMGS[k])).then(c => ({ c, b: blobs(c) })));
+const shadowMat = new THREE.MeshBasicMaterial({ color: 0x2a1408, transparent: true, opacity: .28, depthWrite: false });
+/* a doll sprite: key = image, idx = which figure in it (left to right), h = height in metres, faces = direction the figure faces in the image (1 right, -1 left) */
+function dollSprite(key, idx, h, faces = 1, fallback) {
+  const g = new THREE.Group(), mat = new THREE.SpriteMaterial({ transparent: true, alphaTest: .1, color: 0xfff0dc, fog: true }), sp = new THREE.Sprite(mat);
+  sp.center.set(.5, 0); sp.visible = false; g.add(sp);
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(1, 20), shadowMat); sh.rotation.x = -Math.PI / 2; sh.position.y = .05; sh.visible = false; g.add(sh);
+  g.userData.sprite = sp; g.userData.faces = faces; g.userData.h = h;
+  cutK(key).then(({ c, b }) => { const r = b[idx]; if (!r) throw 0; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    t.repeat.set((r.x1 - r.x0) / c.width, (r.y1 - r.y0) / c.height); t.offset.set(r.x0 / c.width, 1 - r.y1 / c.height);
+    mat.map = t; mat.needsUpdate = true; const w = h * (r.x1 - r.x0) / (r.y1 - r.y0); sp.scale.set(w, h, 1); g.userData.w = w; sh.scale.set(w * .45, Math.max(.6, w * .22), 1); sp.visible = sh.visible = true; if (fallback) fallback.visible = false; })
+    .catch(() => { g.visible = false; });
+  return g;
+}
 /* the bride and groom dolls wait on a stage at the palace gate */
 {
   const st = new THREE.Group(); st.position.set(PALACE.x, 0, PALACE.z + 31); scene.add(st);
@@ -381,19 +408,21 @@ let ci = 0; const cloth = () => CLOTH[ci++ % CLOTH.length], skin = () => SKIN[ci
 // lamp bearers (the light carriers of the baraat) in two lines
 for (let k = 0; k < 4; k++) [-1.9, 1.9].forEach(s => { const p = person({ cloth: 0xf4ead6, skin: skin(), safa: 0xd62828 });
   const lamp = new THREE.Group(); lamp.position.set(0, 2.55, 0); p.userData.body.add(lamp); mesh(new THREE.CylinderGeometry(.35, .2, .5, 6), GOLD, 0, .25, 0, lamp); mesh(new THREE.ConeGeometry(.3, .4, 6), GOLD, 0, .75, 0, lamp);
-  lampGlows.push(lamp); add(p, k * 2.4, s, 'lamp'); });
+  lampGlows.push(lamp); add(p, k * 2.4, s, 'lamp'); const ds = dollSprite('guests', 3, 2.3, 1, p); add(ds, k * 2.4, s, 'sprite', { act: 'walk', lamp }); });
 // dhol players
 [-1, 1].forEach((s, i) => { const p = person({ cloth: 0xf2a531, skin: skin(), safa: 0xe23d6a });
   const d = mesh(new THREE.CylinderGeometry(.34, .34, .85, 12), M(0xb5652e), 0, 1.35, .38, p.userData.body); d.rotation.z = Math.PI / 2;
   mesh(new THREE.CylinderGeometry(.35, .35, .06, 12), M(0xf3e3c3), .44, 1.35, .38, p.userData.body).rotation.z = Math.PI / 2; mesh(new THREE.CylinderGeometry(.35, .35, .06, 12), M(0xf3e3c3), -.44, 1.35, .38, p.userData.body).rotation.z = Math.PI / 2;
-  add(p, 11, s * 1.2, 'dhol'); });
+  add(p, 11, s * 1.2, 'dhol'); add(dollSprite('guests', 0, 2.35, 1, p), 11, s * 1.2, 'sprite', { act: 'dhol' }); });
 // dancers
 const dancers = [[14, -1.8, 1], [14.5, 0, 0], [15, 1.9, 1], [17, -1, 0], [17.4, 1.1, 1], [19.5, -1.9, 0], [19.5, .2, 1], [20, 2, 0], [22, -.9, 1], [22.3, 1.2, 0]];
-dancers.forEach(([b, s, w]) => add(person({ cloth: cloth(), skin: skin(), safa: w ? null : CLOTH[(ci + 3) % CLOTH.length], woman: !!w }), b, s, 'dance'));
+dancers.forEach(([b, s, w]) => { const p3 = add(person({ cloth: cloth(), skin: skin(), safa: w ? null : CLOTH[(ci + 3) % CLOTH.length], woman: !!w }), b, s, 'dance'); add(dollSprite('guests', w ? 1 : 2, 2.3, 1, p3), b, s, 'sprite', { act: 'dance' }); });
 // elephant
-add(elephant(), 28, 0, 'ele');
+const ele3d = add(elephant(), 28, 0, 'ele');
+add(dollSprite('ele', 0, 6.6, 1, ele3d), 28, 0, 'sprite', { act: 'ele' });
 // groom on the white horse, chhatri bearer beside
 const hr = add(horse(), 36, 0, 'horse');
+add(dollSprite('horse', 0, 4.6, 1, hr), 36, 0, 'sprite', { act: 'horse' });
 const groom = person({ cloth: 0xf6e3b4, skin: 0xc68a5e, safa: 0xd9a74a, scale: 1 }); groom.position.set(0, 1.55, -.05); hr.add(groom);
 groom.userData.legL.rotation.z = .9; groom.userData.legR.rotation.z = -.9; groom.userData.armL.rotation.x = -.6; groom.userData.armR.rotation.x = -.6;
 groom.visible = false;
@@ -455,7 +484,7 @@ function caption(i) { const c = $('#cap'); c.classList.remove('on'); clearTimeou
 const START = 48 / LEN, END = 1 - 24 / LEN;   // head starts 48 m in, so the whole procession is on the carpet
 let headU = START, started = false, arrived = false, fwT = 0, introSpin = 0;
 let last = performance.now(), elapsed = 0;
-const tmpV = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), o3 = new THREE.Object3D();
+const tmpV2 = new THREE.Vector3(), tmpV = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), o3 = new THREE.Object3D();
 const DUR = 70;   // seconds from home to gate at 1x
 
 function place(t, dt) {
@@ -466,6 +495,16 @@ function place(t, dt) {
     c.obj.position.set(p.x + n.x * c.side, 0, p.z + n.z * c.side);
     c.obj.rotation.y = Math.atan2(tg.x, tg.z);
     const U = c.obj.userData;
+    if (c.kind === 'sprite') { const sp = U.sprite; if (!sp.visible) return;
+      const a0 = tmpV.copy(c.obj.position).project(cam).x, a1 = tmpV2.copy(c.obj.position).addScaledVector(tg, 2).project(cam).x; const dir = (a1 >= a0 ? 1 : -1) * U.faces;
+      let sx = 1, y = 0, rot = 0;
+      if (c.act === 'ele') { y = Math.abs(Math.sin(k * .5)) * .12 * bob; rot = Math.sin(k * .5) * .02 * bob; }
+      else if (c.act === 'horse') { y = Math.abs(Math.sin(k * .9)) * .22 * bob; rot = Math.sin(k * .9) * .035 * bob; }
+      else if (c.act === 'dance') { y = Math.abs(Math.sin(k * .8)) * .45; rot = Math.sin(k * .4) * .14; sx = Math.cos(k * .35); if (Math.abs(sx) < .12) sx = .12 * Math.sign(sx || 1); }
+      else if (c.act === 'dhol') { y = Math.abs(Math.sin(k * 1.6)) * .14; rot = Math.sin(k * 1.6) * .05; }
+      else { y = Math.abs(Math.sin(k)) * .08 * bob; rot = Math.sin(k) * .03 * bob; }
+      sp.position.y = y; sp.material.rotation = rot; sp.scale.x = U.w * dir * sx;
+      if (c.lamp) c.lamp.position.y = 2.55; return; }
     if (U.legs) { U.legs.forEach((l, i) => l.rotation.x = Math.sin(k + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) * .35 * bob); c.obj.position.y = Math.abs(Math.sin(k)) * .08 * bob;
       if (U.ear1) { U.ear1.rotation.y = 1.1 + Math.sin(t * 2.2) * .25; U['ear-1'].rotation.y = -1.1 - Math.sin(t * 2.2) * .25; } }
     if (U.body) {
