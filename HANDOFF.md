@@ -16,13 +16,13 @@ Live: https://kankotri-studio-nine.vercel.app  ·  Repo: MalayAdalja-del/Wedding
 - 10 invitation designs at /kk/?d=<key> (maroon, maharaja, pichwai, vrindavan, south, goa, minimal, pinkgold, kagaz, vintage); kits in site/kk/kits/<key>.js/.css (contract: site/kk/kits/CONTRACT.md).
 - 3D baraat world: site/world/ (three.js in site/vendor/three). All procession members are doll sprites (cards/world/elephant.png, horse.png, guests.png, guests2.png, cards/kagaz/dolls.png), dolls couple on the palace stage, fireworks, camera views. Linked from the home page highlight (#baraat-3d) and every design.
 - Kagaz Mahal: 4-scene papercraft camera journey, loader, countdown, film, map, scratch blessing, 3D shrine with doll couple (site/kk/kits/shrine3d.js), gate dive into the 3D world.
-- 3D showpiece hook for any design: C3D map in site/kk/index.html (before story render). Goa done: site/kk/kits/beach3d.js (mount(host, section, opt); uses cutout() from shrine3d.js).
+- 3D showpiece hook for any design: C3D map in site/kk/index.html (before story render). Goa done: site/kk/kits/beach3d.js; South done: south3d.js. Note: custom ShaderMaterials with transparency failed silently in testing, so prefer canvas-texture tricks (mount(host, section, opt); uses cutout() from shrine3d.js).
 - Guest inbox (api/rsvp.js + site/inbox/, Vercel Blob), SEO design pages (site/designs/), sitemap.
 
 ## To do (in order)
 1. DONE (14 Dec): Kagaz couple close-up (cards/kagaz/couple.jpg, Canva page 24 of DAHdlr8KHe4) is the 5th journey stop; hero span 6, also in the film reel.
 2. 3D showpieces via the C3D hook (one module each, same quality as beach3d.js):
-   south = temple gopuram with kolam and lamps; vrindavan = Krishna kunj with a flower swing; pichwai = haveli lotus pond with cows;
+   DONE south (site/kk/kits/south3d.js: lamp path, self-drawing kolam, 7-tier gopuram, gateway, mandapam + vimana, petals); vrindavan = Krishna kunj with a flower swing; pichwai = haveli lotus pond with cows;
    pinkgold = mirror-work palace hall; maharaja = jewel box opening; maroon = palace courtyard with fireworks;
    vintage = gramophone and postal letters; minimal = floating paper lanterns.
 3. Builder ("make it yourself" on home page): add fields for film link, blessing text, dress codes per event, couple photos.
