@@ -20,7 +20,7 @@ KITS.kagaz = (() => {
     const ld = document.createElement('div'); ld.className = 'kg-ld'; ld.setAttribute('role', 'status');
     ld.innerHTML = `<div class="kg-fold" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="kg-lt">Folding the palace</p><p class="kg-pc"><b>0</b>%</p>`;
     op.appendChild(ld); w.classList.add('wait');
-    const srcs = [c.d.scene.plate, '../cards/kagaz/ganesh.jpg', '../cards/kagaz/mandap.jpg'];
+    const srcs = [c.d.scene.plate, '../cards/kagaz/court.jpg', '../cards/kagaz/ganesh.jpg', '../cards/kagaz/mandap.jpg'];
     let done = 0, shown = 0; const t0 = performance.now(), pc = ld.querySelector('b');
     srcs.forEach(u => { const im = new Image(); im.onload = im.onerror = () => done++; im.src = u; });
     const step = () => { const real = done / srcs.length * 100, time = Math.min(100, (performance.now() - t0) / 16);
@@ -41,9 +41,9 @@ KITS.kagaz = (() => {
   function sections(H, c) {
     const { esc, b, g, dt, MON, city, list, evName, evDate, V, par } = c;
     const ti = H.findIndex(x => x.includes('id="s-title"'));
-    if (ti > -1) H[ti] = `<section class="kg-hero" id="s-title" data-sc-act="pin" data-sc-span="4" aria-label="${esc(b.first)} and ${esc(g.first)}"><div data-sc-stage>
+    if (ti > -1) H[ti] = `<section class="kg-hero" id="s-title" data-sc-act="pin" data-sc-span="5" aria-label="${esc(b.first)} and ${esc(g.first)}"><div data-sc-stage>
       <span class="kg-pill">${esc(ini(c))}</span>
-      <div class="kg-view"><img class="kg-world" src="${c.d.scene.plate}" alt="A royal wedding made of folded paper: a palace, the mandap and a baraat with elephants"><img class="kg-close kg-g" src="../cards/kagaz/ganesh.jpg" alt="A paper Ganesh shrine with diyas and lotuses" loading="lazy"><img class="kg-close kg-m" src="../cards/kagaz/mandap.jpg" alt="The paper bride and groom at the sacred fire in the mandap" loading="lazy"></div>
+      <div class="kg-view"><img class="kg-world" src="${c.d.scene.plate}" alt="A royal wedding made of folded paper: a palace, the mandap and a baraat with elephants"><img class="kg-close kg-c" src="../cards/kagaz/court.jpg" alt="The paper palace courtyard, with a lotus pond and a decorated elephant" loading="lazy"><img class="kg-close kg-g" src="../cards/kagaz/ganesh.jpg" alt="A paper Ganesh shrine with diyas and lotuses" loading="lazy"><img class="kg-close kg-m" src="../cards/kagaz/mandap.jpg" alt="The paper bride and groom at the sacred fire in the mandap" loading="lazy"></div>
       <div class="kg-cap" data-at="0"><p class="sh" lang="sa">॥ शुभ विवाह ॥</p><h1><span>${esc(b.first)}</span><i aria-hidden="true">♥</i><span>${esc(g.first)}</span></h1><p>two souls, seven vows, one forever</p><p class="cue">scroll to walk in</p></div>
       <div class="kg-cap sm" data-at="1"><p class="sh" lang="sa">॥ श्री गणेशाय नमः ॥</p><p>with the blessings of Shri Ganesh and our elders${par.length ? `, ${par.map(esc).join(' and ')}` : ''}</p></div>
       <div class="kg-cap sm" data-at="2"><p>invite you to the wedding of ${esc(b.first)} and ${esc(g.first)}</p><p class="d">${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}${city ? ', ' + esc(city) : ''}</p></div>
@@ -76,11 +76,14 @@ KITS.kagaz = (() => {
       <a class="btn kg-btn" target="_blank" rel="noopener" href="${esc(V.maps || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place))}">Open in Google Maps</a></section>` : '';
     const bl = `<section class="ch g-paper pad kg-bless" data-sc-act="flow" data-ch="३" data-fol="a hidden blessing" aria-labelledby="kgB"><h2 id="kgB" class="kg-h">a hidden blessing</h2><p class="kg-sub">Scratch the gold leaf with your finger.</p>
       <div class="kg-scr"><p class="kg-bt">${esc(blessing)}</p><canvas class="kg-foil" aria-hidden="true"></canvas></div><button type="button" class="kg-show">Show it without scratching</button></section>`;
-    const vl = `<section class="ch g-paper pad kg-veil" data-sc-act="flow" data-ch="३" data-fol="a hidden moment" aria-labelledby="kgV"><h2 id="kgV" class="kg-h">a hidden moment</h2><p class="kg-sub">Break the seal to open the folds.</p>
-      <div class="kg-gf"><img src="${esc(photo)}" alt="${esc(b.first)} and ${esc(g.first)}" loading="lazy"><span class="kg-fl l" aria-hidden="true"></span><span class="kg-fl r" aria-hidden="true"></span><button type="button" class="kg-seal" aria-label="Break the seal and open the photo"><span>${esc((b.first || '')[0] || '')}${esc((g.first || '')[0] || '')}</span></button></div></section>`;
+    const secret = C.secret || `${b.first} and ${g.first}, keeping a seat for you by the fire`;
+    const vl = `<section class="kg-shr" data-sc-act="pin" data-sc-span="2.6" data-ch="३" data-fol="a hidden moment" aria-labelledby="kgV"><div data-sc-stage>
+      <div class="kg-shh"><h2 id="kgV" class="kg-h">a hidden moment</h2><p class="kg-sub">Keep scrolling and the shrine will open.</p></div>
+      <div class="kg-s3" role="img" aria-label="A carved maroon and gold shrine whose doors open to show a gold figure of the couple"><img class="kg-s3f" src="${esc(photo)}" alt="${esc(b.first)} and ${esc(g.first)}" loading="lazy" hidden></div>
+      <p class="kg-sec"><span class="k">the moment, unfolding</span>${esc(secret)}</p></div></section>`;
     const fin = `<section class="kg-fin" id="kg-fin" data-sc-act="pin" data-sc-span="1.6" aria-label="Welcome"><div data-sc-stage><div class="kg-gate"><div class="kg-gc">
       <p class="sh" lang="sa">॥ पधारो ॥</p><h2>${esc(b.first)} <i aria-hidden="true">♥</i> ${esc(g.first)}</h2><p>${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}${city ? ', ' + esc(city) : ''}</p><p class="kg-wl">The doors are open. We are waiting for you.</p><a class="kg-w3" href="${'../world/?d=kagaz' + (c.C && new URLSearchParams(location.search).get('c') ? '&c=' + encodeURIComponent(new URLSearchParams(location.search).get('c')) : '')}">Walk with the baraat in 3D</a></div>
-      <span class="kg-door l" aria-hidden="true"></span><span class="kg-door r" aria-hidden="true"></span><button type="button" class="kg-enter">Open the palace gates</button><canvas class="kg-pet" aria-hidden="true"></canvas></div></div></section>`;
+      <span class="kg-door l" aria-hidden="true"></span><span class="kg-door r" aria-hidden="true"></span><button type="button" class="kg-enter">Enter the wedding world</button><canvas class="kg-pet" aria-hidden="true"></canvas></div></div></section>`;
     ins(H, 'kg-cel', cd + fm, true);
     ins(H, 'the day and the place', map + bl + vl, true);
     ins(H, 'id="s-colo"', fin, false);
@@ -89,7 +92,7 @@ KITS.kagaz = (() => {
   function after(story, c) {
     afterExtras(story, c);
     const hero = story.querySelector('.kg-hero'), img = story.querySelector('.kg-world'), caps = [...story.querySelectorAll('.kg-cap')];
-    const gan = story.querySelector('.kg-g'), man = story.querySelector('.kg-m');
+    const crt = story.querySelector('.kg-c'), gan = story.querySelector('.kg-g'), man = story.querySelector('.kg-m');
     if (hero && img) {
       const cl = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a))), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
       const set = (el, o, s, ox) => { if (!el) return; el.style.opacity = o.toFixed(3); el.style.transformOrigin = ox; el.style.transform = `scale(${s.toFixed(3)})`; };
@@ -98,12 +101,14 @@ KITS.kagaz = (() => {
         const p = RM ? 0 : parseFloat(getComputedStyle(hero).getPropertyValue('--sc-p')) || 0;
         if (p !== last) { last = p;
           // 1 dive into the diorama, 2 dissolve into Ganesh and drift closer, 3 dissolve into the mandap and glide to the fire
-          const dive = ease(cl(p, 0, .3));
+          // diorama dive, then courtyard, Ganesh, mandap, each dissolving in and drifting closer
+          const dive = ease(cl(p, 0, .24));
           img.style.transformOrigin = '50% 42%'; img.style.transform = `scale(${(1 + dive * 1.9).toFixed(3)})`;
-          const g = ease(cl(p, .2, .34)), m = ease(cl(p, .56, .7));
-          set(gan, g, 1.25 - .25 * g + .12 * cl(p, .34, .7), '50% 45%');
-          set(man, m, 1.25 - .25 * m + .16 * cl(p, .7, 1), '50% 72%');
-          const k = p < .12 ? 0 : p < .5 ? 1 : p < .8 ? 2 : 3;
+          const c1 = ease(cl(p, .15, .27)), g1 = ease(cl(p, .42, .54)), m1 = ease(cl(p, .68, .8));
+          set(crt, c1, 1.25 - .25 * c1 + .22 * cl(p, .27, .54), '50% 38%');
+          set(gan, g1, 1.25 - .25 * g1 + .12 * cl(p, .54, .8), '50% 45%');
+          set(man, m1, 1.25 - .25 * m1 + .16 * cl(p, .8, 1), '50% 72%');
+          const k = p < .12 ? 0 : p < .46 ? 1 : p < .72 ? 2 : 3;
           caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); }
         requestAnimationFrame(tick);
       };
@@ -144,14 +149,21 @@ KITS.kagaz = (() => {
       box.addEventListener('pointermove', sc); ['pointerup', 'pointercancel'].forEach(t => box.addEventListener(t, () => { down = false; check(); }));
       story.querySelector('.kg-show')?.addEventListener('click', clear);
       new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { paint(); o.disconnect(); } }).observe(box); addEventListener('resize', () => { if (!box.classList.contains('clear')) paint(); }); }
-    // veiled moment: break the seal, the gatefold opens
-    const gf = story.querySelector('.kg-gf');
-    gf?.querySelector('.kg-seal').addEventListener('click', () => { gf.classList.add('open'); if (navigator.vibrate) navigator.vibrate(10); }, { once: true });
+    // hidden moment: the 3D shrine opens with scroll (falls back to the photo)
+    const shr = story.querySelector('.kg-shr');
+    if (shr) { const host = shr.querySelector('.kg-s3'), sec = shr.querySelector('.kg-sec');
+      const fallback = () => { const im = host.querySelector('.kg-s3f'); im.hidden = false; sec.classList.add('on'); };
+      let gl = false; try { const t = document.createElement('canvas'); gl = !!(t.getContext('webgl2') || t.getContext('webgl')); } catch (e) {}
+      if (!gl) fallback();
+      else new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
+        import('/kk/kits/shrine3d.js').then(m => m.mount(host, shr, { onProgress: p => { sec.classList.toggle('on', p > .86); shr.querySelector('.kg-shh').style.opacity = String(1 - Math.min(1, Math.max(0, (p - .42) / .16))); } })).catch(fallback); }, { rootMargin: '600px' }).observe(shr); }
     // final entrance: the gates close as you arrive, the button opens them with paper petals
     const fin = story.querySelector('.kg-fin'), gate = fin?.querySelector('.kg-gate');
     if (fin) { const tickF = () => { const p = parseFloat(getComputedStyle(fin).getPropertyValue('--sc-p')) || 0; if (!gate.classList.contains('open')) gate.style.setProperty('--sh', Math.min(1, p * 2.2).toFixed(3)); requestAnimationFrame(tickF); };
       if (!RM) tickF(); else gate.style.setProperty('--sh', 1);
-      fin.querySelector('.kg-enter').addEventListener('click', () => { gate.classList.add('open'); gate.style.setProperty('--sh', 0); if (!RM) petals(fin.querySelector('.kg-pet')); }); }
+      fin.querySelector('.kg-enter').addEventListener('click', () => { gate.classList.add('open'); gate.style.setProperty('--sh', 0); if (!RM) petals(fin.querySelector('.kg-pet'));
+        const to = fin.querySelector('.kg-w3').href; if (RM) return;
+        setTimeout(() => gate.classList.add('dive'), 1500); setTimeout(() => { location.href = to; }, 2600); }); }
   }
   function petals(cv) {
     const r = cv.getBoundingClientRect(), D = Math.min(2, devicePixelRatio || 1); cv.width = r.width * D; cv.height = r.height * D; const g = cv.getContext('2d');
