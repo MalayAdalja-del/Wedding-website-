@@ -64,3 +64,4 @@ collide, read `EXAMPLES.md` in the scroll-craft repository. Treat it as
 illustration only: those rows are somebody else's builds and they do **not**
 constrain yours.
 | kankotri (Kankotri Studio wedding invitations) | chaptered editorial | rotated folio in the margin, Devanagari chapter numerals | tied printed card, untie the thread to open | title page, I flow+parallax, II pan (peak), III reveal+count, IV flow form, colophon pin | colophon pin, thread draws and ties the couple's names | kalava thread: untie to open, days hang and knot along it, ties the names |
+| kankotri studio home page | gallery / catalog | fixed top bar with a WhatsApp order button | haveli photograph with three printed kankotris floating at different depths | hero pin, signature pin, designs pan, what-you-get flow + reveal, pricing flow, ordering flow, catalogue, builder | venue photograph with a WhatsApp call to order, holds | a gatefold kankotri that opens as you scroll |
