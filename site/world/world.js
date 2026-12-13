@@ -432,8 +432,10 @@ groom.visible = false;
   DOLLS.then(cv => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(.42, .64); t.offset.set(.5, .36); gm.map = t; gm.needsUpdate = true; rider.visible = true; }).catch(() => { groom.visible = true; }); }
 const sehra = new THREE.Group(); groom.userData.body.add(sehra); for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; mesh(new THREE.CylinderGeometry(.018, .018, .5, 3), M(0xfff6dc, { emissive: 0x332200 }), Math.cos(a) * .27, 2.05, Math.sin(a) * .27, sehra); }
 const ch = chhatri(); const bearer = add(person({ cloth: 0xd62828, skin: skin(), safa: 0xf2a531 }), 36, 1.6, 'walk'); ch.position.set(-.55, 1.6, 0); bearer.userData.body.add(ch); bearer.userData.armL.rotation.set(-2.6, 0, .3);
+{ const bs = dollSprite('guests', 2, 2.3, 1, bearer); add(bs, 36, 1.6, 'sprite', { act: 'walk' });
+  cutK('guests').then(() => setTimeout(() => { if (bs.userData.sprite.visible) { ch.position.set(-.35, 1.45, 0); ch.scale.setScalar(1.15); bs.add(ch); } }, 0)).catch(() => {}); }
 // family and friends behind
-for (let k = 0; k < 10; k++) add(person({ cloth: cloth(), skin: skin(), safa: k % 2 ? CLOTH[(k + 2) % CLOTH.length] : null, woman: k % 2 === 0 }), 41 + Math.floor(k / 3) * 1.8, (k % 3 - 1) * 1.6 + rnd(-.25, .25), k % 4 === 0 ? 'dance' : 'walk');
+for (let k = 0; k < 10; k++) { const b0 = 41 + Math.floor(k / 3) * 1.8, s0 = (k % 3 - 1) * 1.6 + rnd(-.25, .25), dn = k % 4 === 0; const p3 = add(person({ cloth: cloth(), skin: skin(), safa: k % 2 ? CLOTH[(k + 2) % CLOTH.length] : null, woman: k % 2 === 0 }), b0, s0, dn ? 'dance' : 'walk'); add(dollSprite('guests', k % 2 === 0 ? 1 : 2, 2.25 + rnd(-.1, .1), 1, p3), b0, s0, 'sprite', { act: dn ? 'dance' : 'walk' }); }
 const lampGlowGeo = new THREE.BufferGeometry(); lampGlowGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(lampGlows.length * 3), 3));
 const lampPts = new THREE.Points(lampGlowGeo, glowMat(2.6)); scene.add(lampPts);
 procession.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
@@ -506,7 +508,7 @@ function place(t, dt) {
       else if (c.act === 'dhol') { y = Math.abs(Math.sin(k * 1.6)) * .14; rot = Math.sin(k * 1.6) * .05; }
       else { y = Math.abs(Math.sin(k)) * .08 * bob; rot = Math.sin(k) * .03 * bob; }
       sp.position.y = y; sp.material.rotation = rot; sp.scale.x = U.w * dir * sx;
-      if (c.lamp) c.lamp.position.y = 2.55; return; }
+      if (c.lamp) c.lamp.position.y = 1.4 + y; return; }
     if (U.legs) { U.legs.forEach((l, i) => l.rotation.x = Math.sin(k + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) * .35 * bob); c.obj.position.y = Math.abs(Math.sin(k)) * .08 * bob;
       if (U.ear1) { U.ear1.rotation.y = 1.1 + Math.sin(t * 2.2) * .25; U['ear-1'].rotation.y = -1.1 - Math.sin(t * 2.2) * .25; } }
     if (U.body) {
