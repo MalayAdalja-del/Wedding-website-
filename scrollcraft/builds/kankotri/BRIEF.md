@@ -38,3 +38,11 @@ Authored silence: none.
 | Colophon | pin, thread driven from --sc-p | The close holds while the thread ties the names |
 
 Signature move: the kalava thread. Untie it to open; it carries the days in chapter II, knotting each one as it reaches the guest; it ties the names in the colophon.
+
+## Round 2 (scroll-craft pass)
+- Hero depth: the opening is now four planes. Far: scattered petals on silk. Mid: the tied card, with the thread anchored to it (it is tied around the card, so it never moves separately). Near: large blurred petals at the edges, occluding the card corners. Each moves at its own rate with tilt, the pointer, and a slow idle drift; static under reduced motion.
+- Audio no longer starts on untie (hard rule). Guests turn it on with the music button.
+- Harness (shoot.mjs) on phone 390x844, desktop 1440x900 and reduced motion: no dead scroll, no console errors. Contact sheets read by eye.
+- Found and fixed: day tags stayed untied when the rail coasted to a stop after the last scroll event (now watched every frame while the act is on screen); the colophon knot landed on a letter (now placed in the measured gap between the names); under reduced motion the rail became a sideways strip that was easy to miss (now stacked).
+- Feel check, cold: title warm, I calm, II festive and playful (largest change, most scroll room), III certain, IV involved, colophon tender and settled. Matches the intended curve.
+- Not verified: a real iPhone or Android device; web fonts (blocked in the test machine).
