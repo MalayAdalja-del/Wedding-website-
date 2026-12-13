@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /inbox/
+Disallow: /api/
+Disallow: /*c=
+
+Sitemap: https://kankotri-studio-nine.vercel.app/sitemap.xml
