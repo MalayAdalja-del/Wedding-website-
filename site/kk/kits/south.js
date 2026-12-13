@@ -6,7 +6,7 @@ let uid=0;
 
 /* hanging jasmine strands (malli) with a few orange kanakambaram flowers */
 function jas(n,seed,cls,edge){const r=rnd(seed);let h='';
- for(let i=0;i<n;i++){const x=edge?(i%2?97-(i>>1)*6:3+(i>>1)*6):n===1?50:4+i*(92/(n-1)),ed=Math.abs(x-50)/50,L=Math.round(40+ed*70+r()*34),buds=Math.floor((L-10)/8);let b='';
+ for(let i=0;i<n;i++){const x=edge?(i%2?97-(i>>1)*6:3+(i>>1)*6):n===1?50:4+i*(92/(n-1)),ed=Math.abs(x-50)/50,L=edge?Math.round(36+r()*44):Math.round(40+ed*70+r()*34),buds=Math.floor((L-10)/8);let b='';
   for(let k=0;k<buds;k++){const y=10+k*8,s=k%2?1:-1,orange=k>2&&r()<.12;
    b+=orange?`<circle cx="${10+s*2}" cy="${y}" r="3.6" fill="#f08a24"/><circle cx="${10+s*2}" cy="${y}" r="1.2" fill="#ffd27a"/>`
     :`<path d="M${10+s*1.5} ${y-5}c3.5 1 4 6 0 9.5-4-3.5-3.5-8.5 0-9.5z" fill="#fffdf6" stroke="#d9cfb6" stroke-width=".5"/><path d="M${10+s*1.5} ${y-5.5}l-1.4 2h2.8z" fill="#7da04a"/>`}

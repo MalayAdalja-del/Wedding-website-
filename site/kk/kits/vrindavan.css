@@ -189,7 +189,7 @@
  .vr-orn .d{stroke-dashoffset:0;transition:none}.vr-orn ellipse[fill]{opacity:1}
  .vr-cl .vr-pt{transform:rotate(var(--o))}.vr-cl .vr-rm,.vr-cl .vr-ri{opacity:1;transform:none}.vr-cl .vr-core{transform:scale(1.5);opacity:1}
  .vr-tb img,.vr-tmoon,.vr-reeds,.vr-cfar,.vr-lamps{transform:none!important}
- .vr-dmoon{transform:translate(calc(64vw - 50%),calc(47svh - 50%))!important}
+ .vr-dmoon{transform:translate(calc(64vw - 50%),calc(51svh - 50%))!important}
  .vr-cel{height:auto!important}
  .vr-cst{height:auto!important;overflow:visible!important;position:relative!important}
  .vr-csky,.vr-cfar,.vr-cmoon,.vr-lamps{display:none}

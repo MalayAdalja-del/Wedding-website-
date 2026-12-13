@@ -78,9 +78,9 @@ open(st,ctx,finish,op){
  const seg=(a,b,rad)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/(rad*.3)));for(let i=1;i<=n;i++)brush(a[0]+dx*i/n,a[1]+dy*i/n,rad)};
  const clearFrac=()=>{const d=g.getImageData(0,0,W,H).data;let c=0,n=0;const st=4*Math.max(1,Math.round(W/90));for(let y=0;y<H;y+=Math.max(1,Math.round(H/130))){for(let x=0;x<W*4;x+=st){n++;if(d[y*W*4+x+3]<70)c++}}return c/n};
  let last=null,moves=0;const pt=e=>{const b=fog.getBoundingClientRect();return[(e.clientX-b.left)*dpr,(e.clientY-b.top)*dpr]};
- fog.addEventListener('pointerdown',e=>{if(done||auto)return;fog.setPointerCapture(e.pointerId);last=pt(e);brush(last[0],last[1],30*dpr);w.classList.add('touched')});
- fog.addEventListener('pointermove',e=>{if(!last||done)return;const p=pt(e);seg(last,p,30*dpr);last=p;if(++moves%10===0&&clearFrac()>.42)openWin()});
- const up=()=>{if(!last)return;last=null;if(clearFrac()>.42)openWin()};fog.addEventListener('pointerup',up);fog.addEventListener('pointercancel',up);
+ win.addEventListener('pointerdown',e=>{if(done||auto)return;win.setPointerCapture(e.pointerId);last=pt(e);brush(last[0],last[1],30*dpr);w.classList.add('touched')});
+ win.addEventListener('pointermove',e=>{if(!last||done)return;const p=pt(e);seg(last,p,30*dpr);last=p;if(++moves%10===0&&clearFrac()>.42)openWin()});
+ const up=()=>{if(!last)return;last=null;if(clearFrac()>.42)openWin()};win.addEventListener('pointerup',up);win.addEventListener('pointercancel',up);
  // the window swings open and we step through it into the garden
  const openWin=()=>{if(done)return;done=true;btn.disabled=true;
   if(RM()){w.classList.add('vg-rm');finish(300);return}

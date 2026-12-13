@@ -136,6 +136,8 @@ after(story,ctx){
    if(RM()){L.classList.add('broken');done();return}
    L.classList.add('crack');if(navigator.vibrate)navigator.vibrate(20);
    setTimeout(()=>L.classList.add('broken'),380);setTimeout(done,1000)})}
+ // the farmaan text always fits its parchment, whatever the names
+ const mi=story.querySelector('.mh-in');if(mi){const fit=()=>{let z=1;mi.style.setProperty('--fz',1);const bl=mi.querySelector('.bl'),over=()=>bl.offsetTop+bl.offsetHeight>mi.clientHeight*.85;for(let k=0;k<14&&over();k++){z-=.04;mi.style.setProperty('--fz',z.toFixed(2))}};fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)}
  // reply: a gold filigree frame around the card
  const f=story.querySelector('#rf');if(f){const w=document.createElement('div');w.className='mh-fil';w.innerHTML=frame4+`<span class="mh-crest" aria-hidden="true">${roof()}</span>`;f.parentNode.insertBefore(w,f);w.appendChild(f)}
  // ending: framed like a palace window
