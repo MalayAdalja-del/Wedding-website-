@@ -1,0 +1,1351 @@
+{
+  "doc": {
+    "height": 28854,
+    "vh": 844,
+    "acts": [
+      "pin",
+      "pin",
+      "pan",
+      "flow",
+      "flow",
+      "flow",
+      "flow",
+      "flow"
+    ],
+    "world": null
+  },
+  "report": [
+    {
+      "i": 0,
+      "y": 20,
+      "pct": 0,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "wedding invitations that open like the r",
+          "dir": "light-on-dark",
+          "worst": 14.61,
+          "mean": 17.4
+        }
+      ],
+      "cues": [
+        {
+          "t": "wedding invitations that open like the real th",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        0,
+        1837,
+        4031
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 1,
+      "y": 215,
+      "pct": 1,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "wedding invitations that open like the r",
+          "dir": "light-on-dark",
+          "worst": 14.59,
+          "mean": 17.42
+        }
+      ],
+      "cues": [
+        {
+          "t": "wedding invitations that open like the real th",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        0,
+        1642,
+        3836
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 2,
+      "y": 409,
+      "pct": 1,
+      "settled": true,
+      "contrast": [],
+      "cues": [
+        {
+          "t": "wedding invitations that open like the real th",
+          "o": 0.71
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        0,
+        1448,
+        3642
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 3,
+      "y": 604,
+      "pct": 2,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "from ₹3,999, designed for your family an",
+          "dir": "light-on-dark",
+          "worst": 16.1,
+          "mean": 17.49
+        }
+      ],
+      "cues": [
+        {
+          "t": "from ₹3,999, designed for your family and sent",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        0,
+        1253,
+        3447
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 4,
+      "y": 798,
+      "pct": 3,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "from ₹3,999, designed for your family an",
+          "dir": "light-on-dark",
+          "worst": 16.1,
+          "mean": 17.59
+        }
+      ],
+      "cues": [
+        {
+          "t": "from ₹3,999, designed for your family and sent",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        0,
+        1059,
+        3253
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 5,
+      "y": 993,
+      "pct": 4,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        0,
+        864,
+        3058
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 6,
+      "y": 1884,
+      "pct": 7,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "it arrives closed, tied with thread, wit",
+          "dir": "light-on-dark",
+          "worst": 16.62,
+          "mean": 17.24
+        }
+      ],
+      "cues": [
+        {
+          "t": "it arrives closed, tied with thread, with thei",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -871,
+        0,
+        2167
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 7,
+      "y": 2143,
+      "pct": 8,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "it arrives closed, tied with thread, wit",
+          "dir": "light-on-dark",
+          "worst": 16.62,
+          "mean": 17.24
+        }
+      ],
+      "cues": [
+        {
+          "t": "it arrives closed, tied with thread, with thei",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -1130,
+        0,
+        1908
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 8,
+      "y": 2402,
+      "pct": 9,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "one tap, and the kankotri opens",
+          "dir": "light-on-dark",
+          "worst": 16.88,
+          "mean": 17.38
+        }
+      ],
+      "cues": [
+        {
+          "t": "one tap, and the kankotri opens",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -1389,
+        0,
+        1649
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 9,
+      "y": 2661,
+      "pct": 10,
+      "settled": true,
+      "contrast": [],
+      "cues": [
+        {
+          "t": "one tap, and the kankotri opens",
+          "o": 0.14
+        },
+        {
+          "t": "inside: your names, every function, directions",
+          "o": 0.25
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -1648,
+        0,
+        1390
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 10,
+      "y": 2921,
+      "pct": 10,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "inside: your names, every function, dire",
+          "dir": "light-on-dark",
+          "worst": 16.62,
+          "mean": 17.27
+        }
+      ],
+      "cues": [
+        {
+          "t": "inside: your names, every function, directions",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -1908,
+        0,
+        1130
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 11,
+      "y": 3180,
+      "pct": 11,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -2167,
+        0,
+        871
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 12,
+      "y": 4220,
+      "pct": 15,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -77
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -3207,
+        -1013,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 13,
+      "y": 5840,
+      "pct": 21,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -812
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -4827,
+        -2633,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 14,
+      "y": 7461,
+      "pct": 27,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1548
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -6448,
+        -4254,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 15,
+      "y": 9081,
+      "pct": 32,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -2284
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -8068,
+        -5874,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 16,
+      "y": 10702,
+      "pct": 38,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3020
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -9689,
+        -7495,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 17,
+      "y": 12322,
+      "pct": 44,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3756
+      ],
+      "wipes": [
+        "inset(0px 0px 100%)"
+      ],
+      "act": "pan",
+      "stages": [
+        -11309,
+        -9115,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 18,
+      "y": 12535,
+      "pct": 45,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 100%)"
+      ],
+      "act": "pan",
+      "stages": [
+        -11522,
+        -9328,
+        -44
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 19,
+      "y": 12957,
+      "pct": 46,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 44%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -11944,
+        -9750,
+        -466
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 20,
+      "y": 13379,
+      "pct": 48,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -12366,
+        -10172,
+        -888
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 21,
+      "y": 13801,
+      "pct": 49,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -12788,
+        -10594,
+        -1310
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 22,
+      "y": 13889,
+      "pct": 50,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -12876,
+        -10682,
+        -1398
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 23,
+      "y": 14222,
+      "pct": 51,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -13209,
+        -11015,
+        -1731
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 24,
+      "y": 14317,
+      "pct": 51,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -13304,
+        -11110,
+        -1826
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 25,
+      "y": 14644,
+      "pct": 52,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -13631,
+        -11437,
+        -2153
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 26,
+      "y": 14745,
+      "pct": 53,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -13732,
+        -11538,
+        -2254
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 27,
+      "y": 15173,
+      "pct": 54,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -14160,
+        -11966,
+        -2682
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 28,
+      "y": 15262,
+      "pct": 54,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -14249,
+        -12055,
+        -2771
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 29,
+      "y": 15566,
+      "pct": 56,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -14553,
+        -12359,
+        -3075
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 30,
+      "y": 15601,
+      "pct": 56,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -14588,
+        -12394,
+        -3110
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 31,
+      "y": 15870,
+      "pct": 57,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -14857,
+        -12663,
+        -3379
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 32,
+      "y": 16029,
+      "pct": 57,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -15016,
+        -12822,
+        -3538
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 33,
+      "y": 16173,
+      "pct": 58,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -15160,
+        -12966,
+        -3682
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 34,
+      "y": 16477,
+      "pct": 59,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "-",
+      "stages": [
+        -15464,
+        -13270,
+        -3986
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 35,
+      "y": 16781,
+      "pct": 60,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "-",
+      "stages": [
+        -15768,
+        -13574,
+        -4290
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 36,
+      "y": 26480,
+      "pct": 95,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "-",
+      "stages": [
+        -25467,
+        -23273,
+        -13989
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 37,
+      "y": 26796,
+      "pct": 96,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "-",
+      "stages": [
+        -25783,
+        -23589,
+        -14305
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 38,
+      "y": 27112,
+      "pct": 97,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -26099,
+        -23905,
+        -14621
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 39,
+      "y": 27283,
+      "pct": 97,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -26270,
+        -24076,
+        -14792
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 40,
+      "y": 27429,
+      "pct": 98,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -26416,
+        -24222,
+        -14938
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 41,
+      "y": 27591,
+      "pct": 99,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -26578,
+        -24384,
+        -15100
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 42,
+      "y": 27745,
+      "pct": 99,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -26732,
+        -24538,
+        -15254
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 43,
+      "y": 27899,
+      "pct": 100,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -26886,
+        -24692,
+        -15408
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    },
+    {
+      "i": 44,
+      "y": 28010,
+      "pct": 100,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -3832
+      ],
+      "wipes": [
+        "inset(0px 0px 0%)"
+      ],
+      "act": "flow",
+      "stages": [
+        -26997,
+        -24803,
+        -15519
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#24060f"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "failed": [
+    "net::ERR_TUNNEL_CONNECTION_FAILED https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Lato:wght@400;700&family=Tiro+Devanagari+Hindi&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&display=swap"
+  ]
+}

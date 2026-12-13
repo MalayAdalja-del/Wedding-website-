@@ -271,6 +271,16 @@ body.home .ev,body.home .evr,body.home .evr *{min-width:0;max-width:100%}body.ho
 .xbar .lg{font-size:24px;white-space:nowrap}
 @media (max-width:420px){.xbar .xb span{display:none}.xbar .xb{padding:0 12px}.xbar .xb::after{content:'WhatsApp'}}
 @media (min-width:860px){.xh-cards{left:68%;right:0;top:15svh;height:62svh}.xh-card{width:min(19vw,270px)}.xh-card.c1{margin-left:calc(min(19vw,270px)*-1.25)}.xh-card.c2{margin-left:calc(min(19vw,270px)*-.5)}.xh-card.c3{margin-left:calc(min(19vw,270px)*.28)}.xh-copy,.xh-two{bottom:12svh}}
+.xf{background:var(--x-paper);color:var(--x-ink);padding-top:14svh;padding-bottom:14svh}
+.xf h2{font:300 clamp(34px,8.6vw,60px)/1.06 var(--txt);letter-spacing:-.02em}
+.xf-list{margin-top:34px;border-top:1px solid rgba(46,20,16,.18);max-width:760px}
+.xf details{border-bottom:1px solid rgba(46,20,16,.18)}
+.xf summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font:400 21px/1.35 var(--txt);position:relative}
+.xf summary::-webkit-details-marker{display:none}
+.xf summary::after{content:"+";position:absolute;right:6px;top:18px;font:300 30px/1 var(--txt);color:var(--x-red);transition:transform .3s}
+.xf details[open] summary::after{transform:rotate(45deg)}
+.xf details p{font:300 18px/1.6 var(--txt);color:#5c4033;padding:0 0 22px;max-width:60ch}
+.xd-it .tag2{font:italic 300 14px var(--txt);color:rgba(251,242,226,.6)}
 @media (prefers-reduced-motion:reduce){.xo-leaf.l,.xo-leaf.r{transform:none}.xo-band{display:none}}
 </style>
 </head>
@@ -299,9 +309,9 @@ body.home .ev,body.home .evr,body.home .evr *{min-width:0;max-width:100%}body.ho
  <p class="xo-txt" data-sc-cue="0.58 0.98 0.12 0.06">inside: your names, every function, directions and <em>a reply button</em></p>
 </div></section>
 
-<section class="xs xd" id="designs" data-sc-act="pan" data-sc-span="6" aria-labelledby="xdh"><div data-sc-stage><div class="xd-rail" data-sc-pan="0.04">
- <div class="xd-lead"><h2 id="xdh">four invitations, four worlds</h2><p>Each design is a printed kankotri and a full website set in its own scene. Open any of them as a guest would.</p></div>
- <article class="xd-it"><figure class="xd-fig"><img class="pl" src="cards/photos/plate-maroon.jpg" alt="" loading="lazy"><i></i><img class="cd" src="cards/designs/maroon/01.jpg" alt="The maroon and gold kankotri" loading="lazy"></figure><h3>maroon and gold</h3><p>A lamp-lit haveli courtyard, a gatefold kankotri and Ganesh in gold.</p><div class="row"><a class="xl" href="kk/?d=maroon&amp;to=Your%20Family">See it live</a><a class="xl" data-wa="Hi Kankotri Studio, I'd like the maroon and gold design for our wedding." href="#">Order this design</a></div></article><article class="xd-it"><figure class="xd-fig"><img class="pl" src="cards/photos/plate-pinkgold.jpg" alt="" loading="lazy"><i></i><img class="cd" src="cards/designs/pinkgold/01.jpg" alt="The pink rose kankotri" loading="lazy"></figure><h3>pink rose</h3><p>A rose pavilion at golden hour, blush florals and lanterns.</p><div class="row"><a class="xl" href="kk/?d=pinkgold&amp;to=Your%20Family">See it live</a><a class="xl" data-wa="Hi Kankotri Studio, I'd like the pink rose design for our wedding." href="#">Order this design</a></div></article><article class="xd-it"><figure class="xd-fig"><img class="pl" src="cards/photos/plate-south.jpg" alt="" loading="lazy"><i></i><img class="cd" src="cards/designs/south/01.jpg" alt="The south indian temple kankotri" loading="lazy"></figure><h3>south indian temple</h3><p>Temple doors that open onto a mandapam of brass lamps and jasmine.</p><div class="row"><a class="xl" href="kk/?d=south&amp;to=Your%20Family">See it live</a><a class="xl" data-wa="Hi Kankotri Studio, I'd like the south indian temple design for our wedding." href="#">Order this design</a></div></article><article class="xd-it"><figure class="xd-fig"><img class="pl" src="cards/photos/plate-vintage.jpg" alt="" loading="lazy"><i></i><img class="cd" src="cards/designs/vintage/01.jpg" alt="The vintage garden kankotri" loading="lazy"></figure><h3>vintage garden</h3><p>A card that slides out of its envelope into a misty garden at dawn.</p><div class="row"><a class="xl" href="kk/?d=vintage&amp;to=Your%20Family">See it live</a><a class="xl" data-wa="Hi Kankotri Studio, I'd like the vintage garden design for our wedding." href="#">Order this design</a></div></article>
+<section class="xs xd" id="designs" data-sc-act="pan" data-sc-span="11" aria-labelledby="xdh"><div data-sc-stage><div class="xd-rail" data-sc-pan="0.04">
+ <div class="xd-lead"><h2 id="xdh">eleven invitations, eleven worlds</h2><p>Each design is a printed kankotri and a full website set in its own scene. Open any of them as a guest would.</p></div>
+ <div class="xd-list" style="display:contents"></div>
  <p class="xd-end">Prefer something only you will have? Royal is designed from scratch, around your story.</p>
 </div></div></section>
 
@@ -311,14 +321,14 @@ body.home .ev,body.home .evr,body.home .evr *{min-width:0;max-width:100%}body.ho
   <dt>a printed kankotri</dt><dd>The full card suite, ready to print and to send as images on WhatsApp.</dd>
   <dt>an invitation website</dt><dd>It opens like the card, then every function with its time, venue, directions and add-to-calendar, plus a countdown to the day.</dd>
   <dt>replies on WhatsApp</dt><dd>Guests answer with their names, how many are coming and which functions. It lands in your chat, ready to count.</dd>
-  <dt>a link for every family</dt><dd>“For the Sharma family” on the cover, in English, हिंदी or ગુજરાતી.</dd>
+  <dt>a link for every family</dt><dd>“For the Sharma family” on the cover of each family's own link.</dd>
  </dl></div>
 </div></section>
 
 <section class="xs xp xpad" id="pricing" data-sc-act="flow" aria-labelledby="xph"><h2 id="xph">simple pricing</h2><p class="lede">One-time price. Your website stays live through the wedding and for a year after.</p>
  <div class="xp-list">
   <div class="xp-row"><h3>Silver</h3><p class="pr">₹3,999<small>one time</small></p><ul><li>Any design with your details</li><li>Wedding website and live link</li><li>WhatsApp e-card and replies</li></ul><a class="xb" data-wa="Hi Kankotri Studio, I'd like the Silver package (₹3,999)." href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>Choose Silver</span></a></div>
-  <div class="xp-row best"><h3>Gold</h3><p class="pr">₹8,999<small>one time</small></p><ul><li>Everything in Silver</li><li>A personal link for every family</li><li>English, हिंदी and ગુજરાતી</li><li>Full card suite to print and share</li><li>Your photos and love story</li></ul><a class="xb" data-wa="Hi Kankotri Studio, I'd like the Gold package (₹8,999)." href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>Choose Gold</span></a></div>
+  <div class="xp-row best"><h3>Gold</h3><p class="pr">₹8,999<small>one time</small></p><ul><li>Everything in Silver</li><li>A personal link for every family</li><li>Your wording in English, हिंदी or ગુજરાતી</li><li>Full card suite to print and share</li><li>Your photos and love story</li></ul><a class="xb" data-wa="Hi Kankotri Studio, I'd like the Gold package (₹8,999)." href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>Choose Gold</span></a></div>
   <div class="xp-row"><h3>Royal</h3><p class="pr">₹15,999<small>one time</small></p><ul><li>Everything in Gold</li><li>Custom paintings of your story</li><li>Walking-couple film opening</li><li>Your own monogram and seal</li><li>Custom domain (yournames.in)</li></ul><a class="xb" data-wa="Hi Kankotri Studio, I'd like the Royal package (₹15,999)." href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>Choose Royal</span></a></div>
  </div><p class="xp-note">Not sure which? Send us your wedding date and we'll suggest one.</p>
 </section>
@@ -395,6 +405,14 @@ body.home .ev,body.home .evr,body.home .evr *{min-width:0;max-width:100%}body.ho
   </aside>
  </div>
 </section>
+<section class="xs xf xpad" data-sc-act="flow" aria-labelledby="xfh"><h2 id="xfh">questions couples ask</h2><div class="xf-list">
+ <details><summary>Do guests need an app?</summary><p>No. The invitation opens in any phone browser from the WhatsApp link, with no download or sign-up.</p></details>
+ <details><summary>Can each family get its own invitation?</summary><p>Yes. With Gold and Royal every family gets a link with their name on the cover, and their replies come back to you on WhatsApp.</p></details>
+ <details><summary>Can we change details after sharing?</summary><p>Yes. Send us the change and we'll update your invitation and send you the new link.</p></details>
+ <details><summary>Do you print the kankotri?</summary><p>We design the printed card suite and send you print-ready files, so you can print with any press you like and share the same cards as images.</p></details>
+ <details><summary>How soon will it be ready?</summary><p>Message us your wedding date and we'll confirm a delivery date before you pay anything.</p></details>
+ <details><summary>We live abroad. Does that matter?</summary><p>Not at all. Everything happens on WhatsApp and the invitation works for guests anywhere in the world.</p></details>
+</div></section>
 <section class="xs xc xpad" data-sc-act="flow" aria-labelledby="xch"><h2 id="xch">let's begin</h2><p>Send us your wedding date and we'll get started on your kankotri.</p><div><a class="xb" data-wa="Hi Kankotri Studio, I'd like to plan our wedding invitation." href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>Plan yours on WhatsApp</span></a></div><small>Kankotri Studio. Premium kankotris and wedding websites, made in Ahmedabad.</small></section>
 
 </main>
@@ -468,7 +486,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
   rsvpBy:rbd?`Kindly reply by ${rbd.getDate()} ${MON[rbd.getMonth()]} ${rbd.getFullYear()}`:'Kindly reply soon',whatsapp:v('wa').replace(/[^\d]/g,''),
   mp3:($('#mS').value==='own'&&/^https:\/\/\S+$/i.test(v('mU')))?v('mU'):undefined,
   theme:{velvet:PAL[($$('input[name=th]').find(i=>i.checked)||{}).value||'maroon']},events};
- const tpv=($$('input[name=tp]').find(i=>i.checked)||{}).value||'';const kkd=tpv.startsWith('kk-')?tpv.slice(3):'';const tp=kkd?'kk':(({vrindavan:'vrindavan',maharaja:'maharaja',safar:'safar',goa:'goa',temple:'temple',minimal:'minimal'})[tpv]||'invite');
+ const tpv=($$('input[name=tp]').find(i=>i.checked)||{}).value||'';const kkd=tpv.startsWith('kk-')?tpv.slice(3):(({invite:'pichwai',vrindavan:'vrindavan',maharaja:'maharaja',safar:'safar',goa:'goa',temple:'temple',minimal:'minimal'})[tpv]||'pichwai');const tp=kkd?'kk':(({vrindavan:'vrindavan',maharaja:'maharaja',safar:'safar',goa:'goa',temple:'temple',minimal:'minimal'})[tpv]||'invite');
  base=new URL(location.protocol==='file:'?tp+'/index.html':tp+'/',location.href).href+'?'+(kkd?'d='+kkd+'&':'')+'c='+b64(JSON.stringify(cfg));
  $('#oLink').textContent=base;$('#oLink').hidden=false;$('#oActs').hidden=false;$('#oFam').hidden=false;
  $('#oMsg').textContent=`${gF} & ${bF}, your wedding website is ready.`;$('#oOpen').href=base;
@@ -486,6 +504,21 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 (()=>{
 // Business WhatsApp number in international format without +, e.g. '919876543210'. Empty opens WhatsApp's share sheet.
 const WA_NUMBER='';
+// one list of designs drives the rail; add a design here and it appears everywhere on this page
+const DESIGNS=[
+ ['maroon','maroon and gold','A lamp-lit haveli courtyard, a gatefold kankotri and Ganesh in gold.','cards/photos/plate-maroon.jpg','cards/designs/maroon/01.jpg'],
+ ['maharaja','royal maharaja','A palace courtyard at dusk, purple and gold, doors that open onto a royal wedding.','cards/photos/plate-maharaja.jpg','cards/maharaja/03.jpg'],
+ ['pichwai','pichwai','Hand-painted Pichwai from Nathdwara: lotus ponds, sacred cows and gold leaf.','invite/mehendi.webp','invite/ganesh.webp'],
+ ['vrindavan','vrindavan dusk','A Radha Krishna love story in lavender and gold, by the lake at dusk.','vrindavan/cover.webp','vrindavan/flute.webp'],
+ ['pinkgold','pink rose','A rose pavilion at golden hour, blush florals and lanterns.','cards/photos/plate-pinkgold.jpg','cards/designs/pinkgold/01.jpg'],
+ ['south','south indian temple','Temple doors that open onto a mandapam of brass lamps and jasmine.','cards/photos/plate-south.jpg','cards/designs/south/01.jpg'],
+ ['temple','mangalyam','A gopuram lit with a thousand lamps, in Kanjivaram green and gold.','cards/temple/bg10.jpg','cards/temple/bg01.jpg'],
+ ['safar','shaadi ka safar','Palace gates, lake views and fireworks, a royal Rajasthani journey.','cards/safar/bg01.jpg','cards/safar/bg05.jpg'],
+ ['goa','saath samundar','A barefoot beach wedding: an aisle of lanterns into the sunset.','cards/goa/bg01.jpg','cards/goa/bg09.jpg'],
+ ['minimal','ivory and sage','Quiet and modern: a reflecting pool, olive trees and soft linen.','cards/minimal/bg01.jpg','cards/minimal/bg09.jpg'],
+ ['vintage','vintage garden','A card that slides out of its envelope into a misty garden at dawn.','cards/photos/plate-vintage.jpg','cards/designs/vintage/01.jpg']];
+const list=document.querySelector('.xd-list');if(list)list.outerHTML=DESIGNS.map(([k,n,d,pl,cd])=>`<article class="xd-it"><figure class="xd-fig"><img class="pl" src="${pl}" alt="" loading="lazy"><i></i><img class="cd" src="${cd}" alt="The ${n} kankotri" loading="lazy"></figure><h3>${n}</h3><p>${d}</p><div class="row"><a class="xl" href="kk/?d=${k}&amp;to=Your%20Family">See it live</a><a class="xl" data-wa="Hi Kankotri Studio, I'd like the ${n} design for our wedding." href="#">Order this design</a></div></article>`).join('');
+
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(a.dataset.wa)}`;a.target='_blank';a.rel='noopener'});
 // top bar turns solid once the hero is passed
 const bar=document.getElementById('xbar');const onS=()=>bar.classList.toggle('solid',scrollY>innerHeight*.6);addEventListener('scroll',onS,{passive:true});onS();

@@ -78,7 +78,7 @@ body.lock{overflow:hidden;height:100svh}
 .leaf{position:absolute;top:0;bottom:0;width:50%;background-size:200% 100%;transition:transform 2.2s cubic-bezier(.6,0,.2,1),filter 2.2s;backface-visibility:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 .leaf.l{left:0;background-position:0 0;transform-origin:0 50%}.leaf.r{right:0;background-position:100% 0;transform-origin:100% 50%}
 #op.open .leaf.l{transform:rotateY(-108deg);filter:brightness(.55)}#op.open .leaf.r{transform:rotateY(108deg);filter:brightness(.55)}
-.door{position:absolute;top:0;bottom:0;width:50%;background:radial-gradient(circle at 50% 38%,#f2c56a 0 2.2cqw,transparent 2.3cqw),repeating-radial-gradient(circle at 50% 38%,transparent 0 4cqw,rgba(242,197,106,.35) 4cqw 4.3cqw),linear-gradient(180deg,#8e1a1d,#5a0c10);border:.9cqw solid #c9963f;transition:transform 2.2s cubic-bezier(.6,0,.2,1);box-shadow:inset 0 0 6cqw rgba(0,0,0,.45)}
+.door{position:absolute;top:0;bottom:0;width:50%;background:radial-gradient(circle at 50% 38%,#f2c56a 0 2.2cqw,transparent 2.3cqw),repeating-radial-gradient(circle at 50% 38%,transparent 0 4cqw,rgba(242,197,106,.35) 4cqw 4.3cqw),linear-gradient(180deg,var(--doorA,#8e1a1d),var(--doorB,#5a0c10));border:.9cqw solid var(--doorG,#c9963f);transition:transform 2.2s cubic-bezier(.6,0,.2,1);box-shadow:inset 0 0 6cqw rgba(0,0,0,.45)}
 .door.l{left:0;transform-origin:0 50%;border-right-width:.4cqw}.door.r{right:0;transform-origin:100% 50%;border-left-width:.4cqw}
 #op.open .door.l{transform:rotateY(-105deg)}#op.open .door.r{transform:rotateY(105deg)}
 .bow{position:absolute;inset:-4% -6%;width:112%;height:108%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.45))}
@@ -206,6 +206,8 @@ figure.media figcaption{margin-top:14px;font:italic 300 15px/1.4 var(--txt);colo
 @keyframes settle{0%{transform:rotate(10deg)}28%{transform:rotate(-6deg)}52%{transform:rotate(3.5deg)}76%{transform:rotate(-1.4deg)}100%{transform:rotate(var(--r))}}
 .rail{width:max-content}
 
+/* scene designs: the painting fills the printed card */
+.card.scn{background-size:cover!important;background-position:50% 28%}
 /* photographic hero */
 .title.hero{padding:0;display:block;min-height:0}
 .hero .h-stage{height:100svh;overflow:hidden;background:var(--deep2)}
@@ -294,17 +296,31 @@ const D={
  vintage:{bg:'#3f4a2e',ink:'#495640',acc:'#efe8d6',soft:'#ecebe0',btn:'#495640',btnT:'#f4f1e6',dir:'../cards/kw/vintage/',open:'seal',single:1,vintage:1,
   invite:()=>[T(104,186,150,56,`<span class="sc write">${esc(b.first)}</span>`,`font-size:${fs(34)};color:#495640`),T(150,232,97,22,'<span class="it">and</span>',`font-size:${fs(15)};color:#495640`),T(143,248,150,56,`<span class="sc write" style="animation-delay:1.4s">${esc(g.first)}</span>`,`font-size:${fs(34)};color:#495640`),T(110,302,177,22,`<span class="cz">${String(dt.getDate()).padStart(2,'0')}.${String(dt.getMonth()+1).padStart(2,'0')}.${dt.getFullYear()}</span>`,`font-size:${fs(14)};color:#495640;letter-spacing:.14em`)].join(''),
   frame:'#495640'}};
+
+// ---- scene designs: one data entry each, card composed from the design's own painting ----
+const SCN={
+ maharaja:{name:'Royal Maharaja',open:'door',c:['#2a0f3d','#e9b95a','#5a1f7a','#f6ecdc'],plate:'../cards/photos/plate-maharaja.jpg',plateFb:'../cards/maharaja/01.jpg',art:'../cards/maharaja/03.jpg',venue:'../cards/maharaja/06.jpg',ev:{haldi:'../cards/maharaja/03.jpg',mehendi:'../cards/maharaja/06.jpg',sangeet:'../cards/maharaja/04.jpg',baraat:'../cards/maharaja/02.jpg',pheras:'../cards/maharaja/05.jpg',reception:'../cards/maharaja/01.jpg'}},
+ pichwai:{name:'Pichwai',open:'seal',c:['#12305a','#e6b24d','#8a1f2b','#f6edd9'],plate:'../cards/photos/plate-pichwai.jpg',plateFb:'../invite/mehendi.webp',art:'../invite/ganesh.webp',ev:{haldi:'../invite/haldi.webp',mehendi:'../invite/mehendi.webp',sangeet:'../invite/sangeet.webp',baraat:'../invite/baraat.webp',pheras:'../invite/closing.webp',reception:'../invite/reception.webp'}},
+ vrindavan:{name:'Vrindavan Dusk',open:'seal',c:['#2e2147','#e9c77a','#6a3f8f','#f4ecf2'],plate:'../vrindavan/cover.webp',art:'../vrindavan/flute.webp',venue:'../vrindavan/mandap.webp',ev:{haldi:'../vrindavan/diya.webp',mehendi:'../vrindavan/flute.webp',sangeet:'../vrindavan/lanterns.webp',baraat:'../vrindavan/cover.webp',pheras:'../vrindavan/mandap.webp',reception:'../vrindavan/lanterns.webp'}},
+ temple:{name:'Mangalyam',open:'door',c:['#0e3b2c','#e6b75a','#0e5a3f','#fbf0dc'],plate:'../cards/temple/bg10.jpg',art:'../cards/temple/bg01.jpg',venue:'../cards/temple/bg02.jpg',hands:'../cards/temple/bg00.jpg',ev:{haldi:'../cards/temple/bg04.jpg',mehendi:'../cards/temple/bg05.jpg',sangeet:'../cards/temple/bg07.jpg',baraat:'../cards/temple/bg08.jpg',pheras:'../cards/temple/bg09.jpg',reception:'../cards/temple/bg06.jpg'}},
+ goa:{name:'Saath Samundar',open:'seal',c:['#0f3a44','#f2b86a','#17646d','#f7efe4'],plate:'../cards/goa/bg01.jpg',art:'../cards/goa/bg09.jpg',venue:'../cards/goa/bg04.jpg',hands:'../cards/goa/bg00.jpg',ev:{haldi:'../cards/goa/bg05.jpg',mehendi:'../cards/goa/bg06.jpg',sangeet:'../cards/goa/bg07.jpg',baraat:'../cards/goa/bg08.jpg',pheras:'../cards/goa/bg09.jpg',reception:'../cards/goa/bg10.jpg'}},
+ minimal:{name:'Ivory & Sage',open:'seal',c:['#3c4636','#d9c9a0','#55624a','#f4f1e8'],plate:'../cards/minimal/bg01.jpg',art:'../cards/minimal/bg09.jpg',venue:'../cards/minimal/bg07.jpg',hands:'../cards/minimal/bg00.jpg',ev:{haldi:'../cards/minimal/bg05.jpg',mehendi:'../cards/minimal/bg06.jpg',sangeet:'../cards/minimal/bg07.jpg',baraat:'../cards/minimal/bg08.jpg',pheras:'../cards/minimal/bg09.jpg',reception:'../cards/minimal/bg10.jpg'}},
+ safar:{name:'Shaadi Ka Safar',open:'door',c:['#3a0f2a','#f0c070','#8f1f4a','#f8ecdf'],plate:'../cards/safar/bg01.jpg',art:'../cards/safar/bg05.jpg',venue:'../cards/safar/bg02.jpg',ev:{haldi:'../cards/safar/bg05.jpg',mehendi:'../cards/safar/bg06.jpg',sangeet:'../cards/safar/bg07.jpg',baraat:'../cards/safar/bg08.jpg',pheras:'../cards/safar/bg09.jpg',reception:'../cards/safar/bg10.jpg'}}};
+for(const k in SCN){const z=SCN[k],[deep,gold,pa,paper]=z.c;D[k]={bg:deep,ink:pa,acc:gold,soft:paper,btn:pa,btnT:paper,dir:'',open:z.open,single:1,scene:z,frame:gold,
+ invite:()=>T(26,312,345,222,`<span class="it" style="font-size:${fs(12)};opacity:.8">together with their families</span><span class="sc write" style="font-size:${fs(40)};line-height:1;margin-top:${fs(4)}">${esc(b.first)}</span><span class="it" style="font-size:${fs(13)}">and</span><span class="sc write" style="font-size:${fs(40)};line-height:1;animation-delay:1.3s">${esc(g.first)}</span><span class="cz" style="font-size:${fs(11)};margin-top:${fs(8)}">${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}</span><p style="width:100%;font-size:${fs(10.5)};margin-top:${fs(4)};font-family:var(--sans);letter-spacing:.04em">${esc(V.name||'')}</p>`,`background:color-mix(in oklab,${paper} 94%,transparent);color:${pa};border:${fs(1.2)} solid ${gold};box-shadow:inset 0 0 0 ${fs(4)} color-mix(in oklab,${paper} 94%,transparent),inset 0 0 0 ${fs(5)} ${gold};padding:${fs(10)}`)}}
 const key=D[Q.get('d')]?Q.get('d'):'maroon',d=D[key];
 const R=document.documentElement.style;R.setProperty('--bg',d.bg);R.setProperty('--ink',d.ink);R.setProperty('--acc',d.acc);R.setProperty('--soft',d.soft);R.setProperty('--btn',d.btn);R.setProperty('--btnT',d.btnT);
 document.querySelector('meta[name=theme-color]').content=d.bg;
 document.title=`${g.first} & ${b.first} · Wedding Invitation`;
-const img=n=>`${d.dir}${String(n).padStart(2,'0')}.jpg`;
+const img=n=>d.scene?d.scene.art:`${d.dir}${String(n).padStart(2,'0')}.jpg`;
 // ---- grounds and thread colours for each printed design ----
-const PAL={maroon:{deep:'#3d0b20',deep2:'#1f0510',paper:'#f5e8d3',onDeep:'#f6e7cf',onDeepSoft:'rgba(246,231,207,.7)',onPaper:'#3a0c1e',onPaperSoft:'#7d5a4c',gold:'#ecbd5e',pa:'#8a1030',tA:'#c8102e',tB:'#f3c96d'},
+let PAL={maroon:{deep:'#3d0b20',deep2:'#1f0510',paper:'#f5e8d3',onDeep:'#f6e7cf',onDeepSoft:'rgba(246,231,207,.7)',onPaper:'#3a0c1e',onPaperSoft:'#7d5a4c',gold:'#ecbd5e',pa:'#8a1030',tA:'#c8102e',tB:'#f3c96d'},
  pinkgold:{deep:'#5c2128',deep2:'#36111a',paper:'#f7e9e0',onDeep:'#f9e9e0',onDeepSoft:'rgba(249,233,224,.72)',onPaper:'#4b2317',onPaperSoft:'#86594a',gold:'#e7b26a',pa:'#93591f',tA:'#c8102e',tB:'#e7b553'},
  south:{deep:'#6e1217',deep2:'#3a070a',paper:'#fbf0dc',onDeep:'#fbeed6',onDeepSoft:'rgba(251,238,214,.72)',onPaper:'#4a0e10',onPaperSoft:'#87584a',gold:'#eab452',pa:'#8e1a1d',tA:'#eab452',tB:'#fff3d6'},
  vintage:{deep:'#2f3a24',deep2:'#172012',paper:'#efe8d6',onDeep:'#efe8d6',onDeepSoft:'rgba(239,232,214,.68)',onPaper:'#2c3622',onPaperSoft:'#66694f',gold:'#dccb9c',pa:'#4b5a3c',tA:'#b3343c',tB:'#efe8d6'}}[key];
-for(const k in PAL)R.setProperty('--'+k,PAL[k]);R.setProperty('--pa2',PAL.pa);
+if(!PAL&&d.scene){const[deep,gold,pa,paper]=d.scene.c;PAL={deep,deep2:`color-mix(in oklab,${deep} 55%,#000)`,paper,onDeep:paper,onDeepSoft:`color-mix(in oklab,${paper} 72%,transparent)`,onPaper:`color-mix(in oklab,${pa} 70%,#000)`,onPaperSoft:`color-mix(in oklab,${pa} 45%,#6b5a50)`,gold,pa,tA:'#c8102e',tB:gold}}
+for(const k in PAL)R.setProperty('--'+k,PAL[k]);
+if(d.scene){R.setProperty('--doorA',PAL.pa);R.setProperty('--doorB',PAL.deep);R.setProperty('--doorG',PAL.gold)}R.setProperty('--pa2',PAL.pa);
 R.setProperty('--sc-canvas',PAL.deep);R.setProperty('--sc-surface',PAL.deep2);R.setProperty('--sc-ink',PAL.onDeep);R.setProperty('--sc-ink-soft',PAL.onDeepSoft);R.setProperty('--sc-accent',PAL.gold);R.setProperty('--sc-accent-ink',PAL.deep);
 document.querySelector('meta[name=theme-color]').content=PAL.deep;
 document.title=`${b.first} & ${g.first}, you are invited`;
@@ -312,16 +328,17 @@ const rope=dd=>`<path class="ra" d="${dd}"/><path class="rb" d="${dd}"/>`;
 const knotG=`<g>${rope('M12 20c0-8 16-8 16 0s-16 8-16 0')}<circle cx="20" cy="20" r="4.4" fill="var(--tA)" stroke="var(--tB)" stroke-width="1.5"/></g>`;
 const sur=n=>{const p=String(n||'').trim().split(/\s+/);return p.length>1?p[p.length-1]:''};
 const famB=sur(b.name),famG=sur(g.name);
-const abs=u=>new URL(u,location.href).href;const PLATE=abs(`../cards/photos/plate-${key}.jpg`);
+const abs=u=>new URL(u,location.href).href;const PLATE=abs(d.scene?d.scene.plate:`../cards/photos/plate-${key}.jpg`),PLATEFB=d.scene&&d.scene.plateFb?abs(d.scene.plateFb):'';
 const PHE={haldi:'ev-haldi',mehendi:'ev-mehendi',sangeet:'ev-sangeet',pheras:'ev-pheras',wedding:'ev-pheras',reception:'ev-reception'};
-const phEv=k=>PHE[k]?abs(`../cards/photos/${PHE[k]}.jpg`):'';const VENUE=abs('../cards/photos/venue.jpg'),HANDS=abs('../cards/photos/hands.jpg');
+const phEv=k=>d.scene&&d.scene.ev[k]?abs(d.scene.ev[k]):PHE[k]?abs(`../cards/photos/${PHE[k]}.jpg`):'';const VENUE=abs(d.scene&&d.scene.venue||'../cards/photos/venue.jpg'),HANDS=abs(d.scene&&d.scene.hands||'../cards/photos/hands.jpg');
 R.setProperty('--plate',`url("${PLATE}")`);
+if(PLATEFB){const t=new Image();t.onerror=()=>{R.setProperty('--plate',`url("${PLATEFB}")`);document.querySelectorAll('img').forEach(i=>{if(i.src===PLATE)i.src=PLATEFB})};t.src=PLATE}
 const city=String(W.city||'').split(',')[0].trim().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())||String(V.addr||'').split(',').pop().trim();
 const list=(C.events||[]).filter(e=>e&&e.k);
 const SM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const evDate=e=>{const x=e.date?new Date(e.date+'T12:00:00'):null;return x&&!isNaN(x)?{n:x.getDate(),m:SM[x.getMonth()],ml:MON[x.getMonth()],w:DAYS[x.getDay()]}:{n:'',m:'',ml:'',w:e.day||''}};
 const daysLeft=Math.max(0,Math.ceil((dt-Date.now())/86400000));
-const card=(n,html)=>`<div class="card" data-pg="${n}" style="background-image:url('${img(n)}')">${html||''}</div>`;
+const card=(n,html)=>`<div class="card${d.scene?' scn':''}" data-pg="${n}" style="background-image:url('${img(n)}')">${html||''}</div>`;
 const it=(n,t)=>`<div class="it-t"><span data-sc-reveal="up" data-sc-reveal-at="0.02 0.2"><span class="n" aria-hidden="true">${n}</span></span><h2>${t}</h2></div>`;
 const par=[C.brideParents,C.groomParents].filter(Boolean);
 const H=[];
@@ -444,7 +461,7 @@ const bow=`<svg class="bow" viewBox="-24 -22 445 603" aria-hidden="true">
 <g class="loops" style="transform-origin:198.5px ${K}px">${rope(`M198.5 ${K} C172 ${K-36} 136 ${K-32} 141 ${K-6} C145 ${K+14} 178 ${K+8} 198.5 ${K}`)}${rope(`M198.5 ${K} C225 ${K-36} 261 ${K-32} 256 ${K-6} C252 ${K+14} 219 ${K+8} 198.5 ${K}`)}</g>
 <g class="knotg" style="transform-origin:198.5px ${K}px"><ellipse cx="198.5" cy="${K}" rx="8" ry="7" fill="var(--tA)" stroke="var(--tB)" stroke-width="2"/></g></svg>`;
 const knotBtn=`<button class="knot" id="go" style="top:${(K/559*100).toFixed(2)}%" aria-label="Untie the thread and open your invitation"></button>`;
-const under=n=>`<div class="under card" data-pg="${n}" style="background-image:url('${img(n)}');width:100%">${d.invite()}</div>`;
+const under=n=>`<div class="under card${d.scene?' scn':''}" data-pg="${n}" style="background-image:url('${img(n)}');width:100%">${d.invite()}</div>`;
 if(d.open==='leaf')st.innerHTML=`<div class="under card" data-pg="2" style="background-image:url('${img(2)}');width:100%">${d.invite()}</div><div class="leaf l" style="background-image:url('${img(1)}')"></div><div class="leaf r" style="background-image:url('${img(1)}')"></div>${bow}${knotBtn}`;
 else if(d.open==='door')st.innerHTML=`${under(1)}<div class="door l"></div><div class="door r"></div>${bow}${knotBtn}`;
 else st.innerHTML=`${under(1)}${bow}${knotBtn}`;
