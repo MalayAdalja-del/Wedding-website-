@@ -107,6 +107,19 @@ body.lock{overflow:hidden;height:100svh}
 .title .when b{display:block;font:400 19px var(--txt);color:var(--onDeep)}
 /* chapter openings */
 .ch{padding-top:14svh;padding-bottom:12svh}
+.w3d{padding-top:10svh;padding-bottom:10svh}
+.w3c{position:relative;display:block;max-width:520px;margin:0 auto;border-radius:22px;overflow:hidden;color:#fbf3e4;text-decoration:none;box-shadow:0 30px 60px -30px rgba(0,0,0,.7),0 0 0 1px color-mix(in oklab,var(--gold) 55%,transparent)}
+.w3c img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.w3c:hover img,.w3c:focus-visible img{transform:scale(1.06)}
+.w3c:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.w3t{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:8px;padding:70px 22px 24px;background:linear-gradient(180deg,transparent,rgba(20,6,12,.88) 45%)}
+.w3k{align-self:flex-start;padding:4px 11px;border-radius:20px;font:500 12px var(--sans,system-ui);letter-spacing:.06em;background:color-mix(in oklab,var(--gold) 85%,#fff);color:#2a0c1c}
+.w3t b{font:600 clamp(30px,8vw,42px)/1.05 var(--serif,Georgia,serif)}
+.w3t>span:not(.w3k):not(.w3b){font:300 15px/1.5 var(--sans,system-ui);opacity:.85}
+.w3b{align-self:flex-start;margin-top:6px;padding:12px 22px;border-radius:30px;background:linear-gradient(135deg,#f7e2b0,#c99a42);color:#2a0c1c;font:500 15px var(--sans,system-ui);animation:w3r 2.2s ease-out infinite}
+@keyframes w3r{0%{box-shadow:0 0 0 0 rgba(247,226,176,.55)}70%{box-shadow:0 0 0 14px rgba(247,226,176,0)}}
+@media (prefers-reduced-motion:reduce){.w3b{animation:none}}
+
 .it-t{display:flex;align-items:baseline;gap:18px;margin-bottom:34px}
 .it-t .n{display:block;font:400 clamp(70px,22vw,120px)/1.05 var(--dev);color:var(--line);padding:0 .05em .1em}
 .it-t h2{font:300 clamp(30px,8.4vw,48px)/1.1 var(--txt);letter-spacing:-.015em}
@@ -378,6 +391,8 @@ ${C.food!==false?`<span class="f" id="fdL">Food preference</span><div class="chi
 <button class="btn" type="submit">Send reply on WhatsApp</button><button class="no" type="button" id="rNo">We can't make it</button></form>
 <div class="thanks" role="status"><b>Thank you</b><p>WhatsApp is opening with your reply ready to send.</p></div></div></section>`);
 // colophon: the thread ties the names
+const W3D=`../world/?d=${key}${Q.get('c')?'&c='+encodeURIComponent(Q.get('c')):''}${guest?'&to='+encodeURIComponent(guest):''}`;
+if(key!=='kagaz')H.push(`<section class="ch g-deep pad w3d" data-sc-act="flow" data-ch="✦" data-fol="the baraat" aria-labelledby="h3w"><a class="w3c" href="${W3D}"><img src="../cards/world/prev-tall.jpg" alt="The baraat in 3D: the groom on a white horse, a decorated elephant and dancers on a marigold-arched red carpet" loading="lazy"><span class="w3t"><span class="w3k">live 3D</span><b id="h3w">Walk with the baraat</b><span>Follow ${esc(g.first)}'s procession, with the dhol, the elephant and the white horse, all the way to the palace gate.</span><span class="w3b">Enter the 3D world</span></span></a></section>`);
 H.push(`<section class="colo g-paper" id="s-colo" data-sc-act="pin" data-sc-span="1.5" aria-label="With love"><div data-sc-stage><figure class="hands"><img src="${HANDS}" alt="The couple's hands tied with a red and gold thread" loading="lazy" onerror="this.parentNode.remove()"></figure><div class="tie"><svg aria-hidden="true"></svg><span>${esc(b.first)}</span><span>${esc(g.first)}</span></div><p>${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}${city?', '+esc(city):''}</p><p class="s">With love, ${famB&&famG&&famB!==famG?`the ${esc(famB)} and ${esc(famG)} families`:'our families'}</p><p class="fine">If you have not replied yet, <a href="#reply">send your reply here</a>.<br>Invitation by <a href="../" target="_blank" rel="noopener">Kankotri Studio</a></p></div></section>`);
 // each design brings its own kit: opening, celebrations, date reveal and extras (kits.js)
 const KIT=window.KITS&&window.KITS[key];

@@ -157,6 +157,21 @@ footer{padding:50px max(20px,6vw);text-align:center;background:#2a0a10;color:#cd
 .kd small{font:500 11px var(--sans);color:#7d6352}
 .kd button{align-self:start;border:0;background:none;color:var(--mr);font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:4px 0;cursor:pointer;text-decoration:underline}
 .xfoot{background:#160308;color:rgba(251,242,226,.7);padding:26px max(22px,6vw);font:300 15px/1.7 var(--txt)}.xfoot a{color:#ecbd5e}
+.x3{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#1b0812;color:#fbf3e4}
+.x3-media{position:absolute;inset:0}.x3-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:x3pan 22s ease-in-out infinite alternate}
+@keyframes x3pan{to{transform:scale(1.18) translate(-3%,2%)}}
+.x3::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,8,18,.1) 20%,rgba(27,8,18,.92) 78%);pointer-events:none}
+.x3-txt{position:relative;z-index:1;max-width:620px;padding:0 6vw calc(env(safe-area-inset-bottom) + 10svh)}
+.x3k{display:inline-block;padding:5px 12px;border-radius:20px;background:var(--gl);color:var(--deep);font:700 11px var(--sans);letter-spacing:.12em}
+.x3 h2{font:500 clamp(44px,9vw,88px)/.95 var(--serif);margin:14px 0 14px;color:#fbeacb}
+.x3-txt>p:not(.x3k){font:300 17px/1.6 var(--sans);color:rgba(251,243,228,.85)}
+.x3-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.x3-go{padding:16px 30px;border-radius:40px;background:linear-gradient(135deg,#f7e2b0,#c99a42);color:#2a0c1c;font:700 15px var(--sans);text-decoration:none;animation:x3r 2.2s ease-out infinite}
+@keyframes x3r{0%{box-shadow:0 0 0 0 rgba(247,226,176,.55)}70%{box-shadow:0 0 0 16px rgba(247,226,176,0)}}
+.x3-alt{padding:16px 24px;border-radius:40px;color:#fbf3e4;text-decoration:none;font:400 15px var(--sans);box-shadow:inset 0 0 0 1px rgba(251,243,228,.45)}
+.x3-go:focus-visible,.x3-alt:focus-visible{outline:2px solid var(--gl);outline-offset:4px}
+@media (min-width:900px){.x3{align-items:center}.x3-txt{padding-bottom:0;margin-left:4vw}.x3::after{background:linear-gradient(90deg,rgba(27,8,18,.92) 25%,rgba(27,8,18,.1) 70%)}}
+@media (prefers-reduced-motion:reduce){.x3-media img,.x3-go{animation:none}}
 </style>
 <link rel="stylesheet" href="kk/scrollcraft.css">
 <style>
@@ -292,7 +307,7 @@ body.home .ev,body.home .evr,body.home .evr *{min-width:0;max-width:100%}body.ho
 </head>
 <body class="home">
 <a class="skip" href="#designs">Skip to designs</a>
-<header class="xbar" id="xbar"><a class="lg" href="#top" aria-label="Kankotri Studio, home">kankotri studio</a><nav aria-label="Main"><a href="#designs">designs</a><a href="#packages">packages</a><a href="#templates">printables</a><a href="#create">make your own</a></nav><a class="xb" data-wa="Hi Kankotri Studio, I'd like to plan our wedding invitation." href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>Order on WhatsApp</span></a></header>
+<header class="xbar" id="xbar"><a class="lg" href="#top" aria-label="Kankotri Studio, home">kankotri studio</a><nav aria-label="Main"><a href="#baraat-3d">3D baraat</a><a href="#designs">designs</a><a href="#packages">packages</a><a href="#templates">printables</a><a href="#create">make your own</a></nav><a class="xb" data-wa="Hi Kankotri Studio, I'd like to plan our wedding invitation." href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>Order on WhatsApp</span></a></header>
 <main id="top">
 <section class="xs xh" data-sc-act="pin" data-sc-span="2.2" aria-label="Kankotri Studio"><div data-sc-stage>
  <div class="xh-back" data-sc-parallax="-1.6"><img src="cards/photos/plate-maroon.jpg" alt="" fetchpriority="high"></div>
@@ -307,6 +322,9 @@ body.home .ev,body.home .evr,body.home .evr *{min-width:0;max-width:100%}body.ho
  <canvas class="xh-front" data-sc-parallax="1.5" aria-hidden="true"></canvas>
 </div></section>
 
+<section class="xs x3" id="baraat-3d" aria-labelledby="x3h"><div class="x3-media"><img src="cards/world/prev-wide.jpg" alt="Our live 3D baraat: the groom on a white horse under a chhatri, a decorated elephant, dancers and marigold arches on a red carpet, with the palace on the horizon"></div>
+<div class="x3-txt"><p class="x3k">New · live 3D</p><h2 id="x3h">The baraat, live in 3D</h2><p>Guests don't just read the invitation, they walk with the procession: the dhol, the lamp bearers, the elephant and the groom on his white horse, under marigold arches and past a lake of diyas, to fireworks over the palace gate. Drag to look around, pinch to zoom, follow the baraat or watch from the sky. Your names, your date, your venue.</p>
+<div class="x3-btns"><a class="x3-go" href="world/?d=kagaz">Enter the 3D baraat</a><a class="x3-alt" data-wa="Hi Kankotri Studio, I'd like the live 3D baraat for our wedding invitation." href="#">Ask for this for our wedding</a></div></div></section>
 <section class="xs xo" data-sc-act="pin" data-sc-span="2.6" aria-label="How the invitation opens"><div data-sc-stage>
  <p class="xo-k">what your guests receive</p>
  <div class="xo-card" aria-hidden="true"><div class="xo-in" style="background-image:url('cards/designs/maroon/02.jpg')"></div><div class="xo-leaf l" style="background-image:url('cards/kw/maroon/01.jpg')"></div><div class="xo-leaf r" style="background-image:url('cards/kw/maroon/01.jpg')"></div><div class="xo-band"></div></div>
