@@ -1,0 +1,33 @@
+# Kankotri Studio: handoff (continue in a new chat)
+
+Owner: Malay (Ahmedabad). Business: premium Indian wedding invitations (animated invitation sites + printed kankotri). Orders on WhatsApp 7567551119.
+Live: https://kankotri-studio-nine.vercel.app  ·  Repo: MalayAdalja-del/Wedding-website-, branch `studio` (site in `site/`, API in `api/`).
+
+## Standing rules
+- Creativity bar: every template needs immersive 3D/cinematic work (like the 3D baraat), not layout-only pages.
+- Don't copy other people's sites, artwork or code (zareqia.com, jaywedsgudiya.vercel.app); learn the level, make our own.
+- No subagents (token cost). Work one task at a time. Keep usage lean: few screenshots, batch Canva work.
+- Commit as: git -c user.name="Kankotri Studio" -c user.email="studio@users.noreply.github.com"
+- Deploy: Vercel MCP create_deployment, teamId team_CtcSAAal4MXUcgr4B7JGuaA1, requestBody {name/project:"kankotri-studio", target:"production", gitSource:{type:"github",org:"MalayAdalja-del",repo:"Wedding-website-",ref:"studio",sha:<commit>}}; check list_deployment_events for "Deployment completed".
+- Images: Canva AI (cools down often). Pipeline: generate-image -> remove-background (for dolls) -> scratch design DAHdlr8KHe4: add_page + insert_fill + commit -> export png (transparent_background for cut-outs) -> save the preview into site/cards/... and add a line `<dest> <export url>` to urls.txt (build script fetch.sh downloads full size).
+- No prices on the home page. No autoplay audio. Real couple photos need consent.
+
+## Built and live
+- 10 invitation designs at /kk/?d=<key> (maroon, maharaja, pichwai, vrindavan, south, goa, minimal, pinkgold, kagaz, vintage); kits in site/kk/kits/<key>.js/.css (contract: site/kk/kits/CONTRACT.md).
+- 3D baraat world: site/world/ (three.js in site/vendor/three). All procession members are doll sprites (cards/world/elephant.png, horse.png, guests.png, guests2.png, cards/kagaz/dolls.png), dolls couple on the palace stage, fireworks, camera views. Linked from the home page highlight (#baraat-3d) and every design.
+- Kagaz Mahal: 4-scene papercraft camera journey, loader, countdown, film, map, scratch blessing, 3D shrine with doll couple (site/kk/kits/shrine3d.js), gate dive into the 3D world.
+- 3D showpiece hook for any design: C3D map in site/kk/index.html (before story render). Goa done: site/kk/kits/beach3d.js (mount(host, section, opt); uses cutout() from shrine3d.js).
+- Guest inbox (api/rsvp.js + site/inbox/, Vercel Blob), SEO design pages (site/designs/), sitemap.
+
+## To do (in order)
+1. Kagaz opening: generate papercraft couple close-up -> site/cards/kagaz/couple.jpg, add as 5th journey stop in kagaz.js.
+2. 3D showpieces via the C3D hook (one module each, same quality as beach3d.js):
+   south = temple gopuram with kolam and lamps; vrindavan = Krishna kunj with a flower swing; pichwai = haveli lotus pond with cows;
+   pinkgold = mirror-work palace hall; maharaja = jewel box opening; maroon = palace courtyard with fireworks;
+   vintage = gramophone and postal letters; minimal = floating paper lanterns.
+3. Builder ("make it yourself" on home page): add fields for film link, blessing text, dress codes per event, couple photos.
+4. Pending older items: QR codes for printed cards, more event types (engagement, anniversary, baby shower...), Hindi/Gujarati language switch, Royal Maharaja printed card set.
+5. Waiting on Malay: live test of a guest-inbox reply; choose studio name (Kalava Studio, Mauli & Co., Gathbandhan Studio, Doro).
+
+## Testing
+Serve: cd site && python3 -m http.server 8765. Playwright scripts in tools/ (chrome at /usr/bin/google-chrome; 3D needs args --use-angle=swiftshader --enable-unsafe-swiftshader). tools/c3.mjs <key> films a design's 3D showpiece.
