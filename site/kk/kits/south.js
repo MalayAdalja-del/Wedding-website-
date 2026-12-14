@@ -73,6 +73,14 @@ open(st,ctx,finish,op){
 sections(H,ctx){const {esc,b,g,dt,MON,DAYS,tm,city,V,list,evDate,evName,par}=ctx;
  const ix=m=>H.findIndex(s=>s.includes(m));
  const longest=Math.max(String(b.first).length,String(g.first).length);
+ /* opening: the paper temple comes alive (scroll film, frames in cards/south/flight and flightc) */
+ const ti=ix('id="s-title"');
+ if(ti>=0)H[ti]=`<section class="kf-sec sd-fl" id="s-title" data-sc-act="pin" data-sc-span="5" aria-label="${esc(b.first)} and ${esc(g.first)}"><div data-sc-stage>
+<canvas class="kf-cv" aria-hidden="true"></canvas>
+<img class="kf-still" src="../cards/south/flight/001.jpg" alt="A temple wedding made of folded paper: the gopuram, banana trees and a kolam on a round paper base">
+<div class="kf-cap on" data-kf-at="0"><p class="sh" lang="sa">॥ शुभ विवाहम् ॥</p><h1><span>${esc(b.first)}</span><i aria-hidden="true">♥</i><span>${esc(g.first)}</span></h1><p>two families, one sacred fire</p><p class="go">scroll to walk in</p></div>
+<div class="kf-cap" data-kf-at="1"><p class="sh" lang="sa">॥ शुभ मंगलम् ॥</p><p>${esc(b.first)} and ${esc(g.first)}, together for this life and the next</p></div>
+</div></section>`;
  /* I. the kolam */
  const kol=`<section class="sd-kact g-deep" id="s-kolam" data-sc-act="pin" data-sc-span="2.4" data-ch="१" data-fol="the invitation" aria-labelledby="sdInv"><div data-sc-stage class="sd-ks">
 <h2 id="sdInv" class="sd-k1">with the blessings of our elders</h2>
@@ -105,6 +113,8 @@ ${pages.map((x,k)=>sheet(x,'tear',k===pages.length-1?'<p class="hint">today</p>'
 
 after(story,ctx){
  story.querySelectorAll('section[data-ch]').forEach(s=>{try{Object.defineProperty(s,'onclick',{configurable:true,get(){return null},set(){}})}catch(e){}});
+ // opening scroll film
+ const fl=story.querySelector('.sd-fl');if(fl&&window.kkFlight)window.kkFlight(fl,{base:'../cards/south/',main:'flight',finale:'flightc',crop:[960,620],cx:640,finCrop:860,finCx:640,split:.8,y:.4,bg:'#24120b'});
  // hero: mango leaves over the temple corridor
  const hs=story.querySelector('#s-title .h-stage');if(hs){const t=document.createElement('div');t.className='sd-htor';t.setAttribute('aria-hidden','true');t.innerHTML=toran(800,3);hs.insertBefore(t,hs.querySelector('.h-copy'))}
  // lamps light as their celebration arrives

@@ -27,6 +27,22 @@ Live: https://kankotri-studio-nine.vercel.app  ·  Repo: MalayAdalja-del/Wedding
 
 - Kagaz scroll film (14 Dec): NOW the Gemini clip Malay made (20 s, 16:9): phones: Malay's second Gemini clip (10 s, 16:9; its first frames are a sharp portrait panel at x 341-937 with blurred sides), first 9.8 s, FULL 1280x720 frames at 15 fps in site/cards/kagaz/flight/ (count.json full:1); the player opens on the panel across the phone width on cream (#e1d5c1) and keeps that size for the whole flight (no zoom: 720p would blur), name card stays; finale (p .86-.97) dissolves into the full-res cards/kagaz/couple.jpg zooming to full screen, caption 4; wide screens (aspect > 1.05): full 20 s at 1280x720, 8 fps = 160 frames in site/cards/kagaz/flightw/; both COMMITTED; player draws one frame at a time (no blending) (no flight.mp4 in urls.txt any more, so the build leaves them alone). Earlier Canva videos VAHdrknacl8 / VAHdrejNkOk are spare. Name card shows only for the first 28% of the scroll. tools/frames.sh (run from fetch.sh) cuts it into site/cards/kagaz/flight/NNN.jpg + count.json at build (ffmpeg-static via npm); kagaz.js draws frames on a canvas with smoothed scroll, stills are the fallback. Canva media downloads are blocked in the sandbox, so frames only exist on Vercel.
 
+
+## STATE AT END OF 14 DEC CHAT (read this first in a new chat)
+Malay's direction, settled over the day (from his screen recordings of the reference site jaywedsgudiya.vercel.app, which we match in level and flow but never copy):
+- Every design opens with a SCROLL FILM: a living papercraft fly-through (everything moves, one continuous take) that the guest scrubs with scroll.
+- Footage comes from Gemini (Malay makes it from prompts we write; Canva AI limit is nearly used up). Gemini gives 1280x720 landscape even when asked for 9:16, so:
+  - PHONES: keep the "small layout" - the footage stays in a sharp window (fit to screen width, ~600-960 source px wide, feathered into the section colour), name card below it the whole time. NEVER zoom 720p to full screen (Malay rejected it as blurry).
+  - The finale may go full screen only with a sharp image or a second close-up clip.
+  - WIDE SCREENS (aspect > 1.05): footage fills the screen.
+- Shared player: site/kk/flight.js -> window.kkFlight(section, {base, main, finale, crop:[startW,endW], cx, finCrop, finCx, split, y, bg}). Loaded for every design by the loader line in site/kk/index.html (version tag ?v=1412i; BUMP it on every change so iPhones do not show stale files).
+- Frames are COMMITTED (sandbox cannot download Canva/Gemini links; Malay uploads clips in chat): ffmpeg -t <sec> -vf "fps=15,unsharp=3:3:0.5:3:3:0" -q:v 4 -> site/cards/<design>/flight/NNN.jpg + count.json {"n":N}. Avoid the Gemini watermark (bottom-right, about x 1160 y 600) when choosing crops.
+- KAGAZ: done (own player inside kagaz.js; phone = panel window + finale into cards/kagaz/couple.jpg; wide = cards/kagaz/flightw).
+- SOUTH: done with kkFlight (cards/south/flight = temple flight 148 frames, cards/south/flightc = couple close-up 96 frames, split .8, bg #24120b). It replaces the old corridor hero (#s-title).
+- NEXT: Vrindavan, Maharaja, Pichwai, Goa, Maroon, Minimal, Vintage, Pinkgold. For each: write a Gemini video prompt (living papercraft diorama of that design's world, one continuous move ending on the couple, "vertical 9:16", no text) plus a couple close-up prompt; Malay sends the clips; cut the frames; wire them like South (a kf-sec section replacing #s-title, styles in that kit's css, kkFlight in after()).
+- Deploy: push branch studio, then Vercel create_deployment (team team_CtcSAAal4MXUcgr4B7JGuaA1, project kankotri-studio, gitSource github MalayAdalja-del/Wedding-website- ref studio + sha).
+- The 3D baraat world (site/world) was reworked to one consistent 3D style with a drone camera; the home page opens with a gatefold kankotri (#kop) and its 3D section opens the Kagaz invitation first.
+
 ## To do (in order)
 1. DONE (14 Dec): Kagaz couple close-up (cards/kagaz/couple.jpg, Canva page 24 of DAHdlr8KHe4) is the 5th journey stop; hero span 6, also in the film reel.
 2. 3D showpieces via the C3D hook (one module each, same quality as beach3d.js):
