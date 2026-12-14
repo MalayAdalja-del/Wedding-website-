@@ -104,7 +104,7 @@ KITS.kagaz = (() => {
       const wide = innerWidth / innerHeight > 1.05, dir = wide ? 'flightw' : 'flight'; if (wide) hero.classList.add('film-w');
       fetch(`../cards/kagaz/${dir}/count.json`).then(r => r.ok ? r.json() : null).then(j => {
         if (!j || !(j.n > 10)) return;
-        const view = hero.querySelector('.kg-view'), cv = document.createElement('canvas'); cv.className = 'kg-film'; cv.setAttribute('aria-hidden', 'true'); view.appendChild(cv);
+        const view = hero.querySelector('.kg-view'), cv = document.createElement('canvas'); cv.className = 'kg-flight'; cv.setAttribute('aria-hidden', 'true'); view.appendChild(cv);
         film.n = j.n; film.cuts = Array.isArray(j.cuts) ? j.cuts : []; film.cv = cv; film.g = cv.getContext('2d'); film.ims = new Array(j.n);
         const fit = () => { const r = view.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); film.last = -1; };
         fit(); addEventListener('resize', fit);
