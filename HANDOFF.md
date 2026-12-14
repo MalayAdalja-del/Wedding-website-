@@ -23,12 +23,12 @@ Live: https://kankotri-studio-nine.vercel.app  ·  Repo: MalayAdalja-del/Wedding
 - 3D world reworked to one consistent 3D style: no photo-doll sprites (dollSprite() is now a stub), high drone camera, carpet with white kerbs and gold diamonds, white lamp pillars, white gateway arches with marigold strands, rangoli circles, swans, bride on the stage, title card / hint bubbles / Follow pill / arrival banner. Rail and camera bar removed.
 - Flow: home 3D section now says "Open the kankotri" -> /kk/?d=kagaz (book opens, story, RSVP, gate -> world); "Skip to the 3D baraat" kept as a small link. New preview cards/world/prev-wide.jpg rendered from the new world.
 - Home opener: #kop overlay at the top of site/index.html, a gatefold kankotri (maroon flaps, gold K·S seal, inside = cards/designs/maroon/01.jpg). Once per session (sessionStorage 'kop'); ?noop skips it.
-- NEXT: wait for Malay's review of the new world + flow, then Vrindavan showpiece.
+- Malay OK'd the world + flow (14 Dec). Vrindavan showpiece done; next pichwai.
 
 ## To do (in order)
 1. DONE (14 Dec): Kagaz couple close-up (cards/kagaz/couple.jpg, Canva page 24 of DAHdlr8KHe4) is the 5th journey stop; hero span 6, also in the film reel.
 2. 3D showpieces via the C3D hook (one module each, same quality as beach3d.js):
-   DONE south (site/kk/kits/south3d.js: lamp path, self-drawing kolam, 7-tier gopuram, gateway, mandapam + vimana, petals); vrindavan = Krishna kunj with a flower swing; pichwai = haveli lotus pond with cows;
+   DONE south (site/kk/kits/south3d.js: lamp path, self-drawing kolam, 7-tier gopuram, gateway, mandapam + vimana, petals); DONE vrindavan (vrindavan3d.js: footbridge over the Yamuna, flowering kunj tunnel, kadamba clearing, jhula, peacock fanning on the beam, couples/north.png); pichwai = haveli lotus pond with cows;
    pinkgold = mirror-work palace hall; maharaja = jewel box opening; maroon = palace courtyard with fireworks;
    vintage = gramophone and postal letters; minimal = floating paper lanterns.
 3. Builder ("make it yourself" on home page): add fields for film link, blessing text, dress codes per event, couple photos.
