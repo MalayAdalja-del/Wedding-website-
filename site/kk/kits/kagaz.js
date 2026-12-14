@@ -105,7 +105,7 @@ KITS.kagaz = (() => {
       fetch(`../cards/kagaz/${dir}/count.json`).then(r => r.ok ? r.json() : null).then(j => {
         if (!j || !(j.n > 10)) return;
         const view = hero.querySelector('.kg-view'), cv = document.createElement('canvas'); cv.className = 'kg-flight'; cv.setAttribute('aria-hidden', 'true'); view.appendChild(cv);
-        film.n = j.n; film.full = !!j.full && !wide; film.cuts = Array.isArray(j.cuts) ? j.cuts : []; film.cv = cv; film.g = cv.getContext('2d'); film.ims = new Array(j.n);
+        film.n = j.n; film.full = !!j.full && !wide; if (film.full) { const c = new Image(); c.decoding = 'async'; c.onload = () => { film.couple = c; film.last = -1; }; c.src = '../cards/kagaz/couple.jpg'; } film.cuts = Array.isArray(j.cuts) ? j.cuts : []; film.cv = cv; film.g = cv.getContext('2d'); film.ims = new Array(j.n);
         const fit = () => { const r = view.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); film.last = -1; };
         fit(); addEventListener('resize', fit);
         const order = []; for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < j.n; i += step) if (!order.includes(i)) order.push(i);
@@ -135,7 +135,10 @@ KITS.kagaz = (() => {
         if (c !== undefined) { const t = (f - (c - W)) / (2 * W), e = t * t * (3 - 2 * t);
           cover(pick(Math.min(Math.floor(f), c - 1)), 1, 1 + e * .45);
           cover(pick(Math.max(Math.ceil(f), c)), e, 1.22 - .22 * e); }
-        else if (film.full) { const im = pick(Math.round(f)); if (im) drawFull(im, p); }
+        else if (film.full) { const vp = Math.min(1, p / .88), im = pick(Math.round(vp * (film.n - 1))); if (im) drawFull(im, vp);
+          const fin = film.couple ? ease(cl(p, .86, .97)) : 0;
+          if (fin > 0) { const c = film.couple, cv = film.cv, s0 = Math.max(cv.width / c.naturalWidth, cv.height / c.naturalHeight) * (1.12 - .12 * fin), w = c.naturalWidth * s0, h = c.naturalHeight * s0;
+            g.globalAlpha = fin; g.drawImage(c, (cv.width - w) / 2, (cv.height - h) * .5, w, h); g.globalAlpha = 1; } }
         else cover(pick(Math.round(f)), 1, 1);   // one sharp frame at a time: blending two frames smears moving figures
         g.globalAlpha = 1; return true; };
       // smoothed scroll: the scene eases toward where you scrolled, every frame, so it glides on phones
@@ -145,7 +148,7 @@ KITS.kagaz = (() => {
         sp += (target - sp) * .09; if (Math.abs(target - sp) < .0004) sp = target;
         const p = sp, t = (performance.now() - t0) / 1000, drift = RM ? 0 : Math.sin(t * .35) * .012;
         if (drawFilm(p)) { // the name card greets you, then steps aside so the flight is unobstructed; was: captions follow the film: title over the palace, invitation over the courtyard, blessing at Ganesh, vows in the mandap, the couple last
-          const k = film.full || p < .28 ? 0 : -1; if (k !== lastK) { lastK = k; caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); } requestAnimationFrame(tick); return; }
+          const k = film.full ? (p > .9 ? 4 : 0) : p < .28 ? 0 : -1; if (k !== lastK) { lastK = k; caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); } requestAnimationFrame(tick); return; }
         const dive = ease(cl(p, 0, .2));
         img.style.transformOrigin = '50% 46%'; img.style.transform = `translate3d(0,0,0) scale(${(1.04 + dive * 1.7 + drift).toFixed(4)})`;
         const c1 = ease(cl(p, .13, .2)), g1 = ease(cl(p, .36, .43)), m1 = ease(cl(p, .58, .65)), k1 = ease(cl(p, .8, .87));
