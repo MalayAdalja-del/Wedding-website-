@@ -63,6 +63,20 @@ button{font:inherit;color:inherit}
 .hb[aria-pressed="true"]{background:linear-gradient(135deg,#f7e2b0,#c99a42);color:var(--ink);font-weight:500}
 .back{color:var(--cream);text-decoration:none;line-height:1;position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:14px;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;font-size:18px}
 
+/* warm golden haze and soft vignette over the scene */
+#haze{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(120% 80% at 50% 42%,rgba(255,214,150,.10),rgba(255,190,120,.06) 45%,rgba(60,14,30,.42) 100%);mix-blend-mode:normal}
+canvas#w{filter:saturate(1.06) contrast(1.03)}
+.ttl,.ban{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 64px);width:min(88vw,380px);padding:16px 18px 14px;border-radius:22px;text-align:center;transform:translate(-50%,-10px);opacity:0;transition:opacity .9s,transform .9s}
+.ttl.on,.ban.on{opacity:1;transform:translate(-50%,0)}
+.ttl .sh{font:400 15px var(--dev);color:var(--gold)}
+.ttl .nm,.ban .nm{font:600 30px/1.1 var(--serif);margin:4px 0}.ttl .nm i{font:italic 400 .6em var(--serif);color:var(--gold);margin:0 .2em}
+.ttl .rule{display:block;width:60%;height:1px;margin:6px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ttl .sub,.ban .sub{font:400 13px var(--sans);letter-spacing:.08em;color:#f3dca5}
+.hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translate(-50%,8px);padding:10px 18px;border-radius:30px;font:400 13px var(--sans);white-space:nowrap;opacity:0;transition:opacity .6s,transform .6s}
+.hint.on{opacity:1;transform:translate(-50%,0)}.hint::before{content:'✦ ';color:var(--gold)}
+.fol{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 22px);padding:11px 18px;border-radius:30px;border:0;cursor:pointer;font:500 14px var(--sans);pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.fol.on{opacity:1;visibility:visible}.fol:focus-visible{outline:2px solid #f7e2b0;outline-offset:3px}
+
 /* arrival */
 #ar{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;pointer-events:none;opacity:0;transition:opacity 1.2s}
 #ar.on{opacity:1;pointer-events:auto}
@@ -80,6 +94,7 @@ button{font:inherit;color:inherit}
 </head>
 <body>
 <canvas id="w" tabindex="0" aria-label="A 3D baraat procession you can watch and look around"></canvas>
+<div id="haze" aria-hidden="true"></div>
 
 <div id="ld" role="status"><div class="dhol" aria-hidden="true"><i></i><b></b><i></i></div><p>The band is tuning up</p><p class="pc"><b id="pc">0</b> %</p></div>
 
@@ -92,17 +107,13 @@ button{font:inherit;color:inherit}
 </div></div>
 
 <div id="hud" aria-live="polite">
-  <div class="top"><span class="pill glass" id="pill"></span>
-    <div class="rail" aria-hidden="true"><span class="tr"></span><span class="fl" id="fl"></span></div></div>
+  <div class="top"><span class="pill glass" id="pill"></span></div>
+  <div class="ttl glass" id="ttl"><p class="sh" lang="hi">॥ शुभ विवाह ॥</p><p class="nm" id="ttlN"></p><i class="rule" aria-hidden="true"></i><p class="sub">A Royal Baraat</p></div>
+  <div class="ban glass" id="ban" role="status"><p class="sub">The baraat has arrived</p><p class="nm" id="banN"></p></div>
   <a class="back glass" id="back" href="#" aria-label="Back to the invitation">←</a>
   <p id="cap" class="glass"></p>
-  <div class="bot"><p class="hint" id="hint">Drag to look around. Pinch or scroll to zoom.</p>
-    <div class="seg glass" role="group" aria-label="Camera">
-      <button class="hb" type="button" data-v="follow" aria-pressed="true">Follow the baraat</button>
-      <button class="hb" type="button" data-v="palace" aria-pressed="false">The palace</button>
-      <button class="hb" type="button" data-v="sky" aria-pressed="false">From the sky</button>
-      <button class="hb" type="button" id="spd" aria-pressed="false" aria-label="Double speed">2×</button>
-    </div></div>
+  <p class="hint glass" id="hint"></p>
+  <button class="fol glass" id="fol" type="button">✦ Follow baraat</button>
 </div>
 
 <div id="ar" role="dialog" aria-modal="false" aria-labelledby="arT"><div class="card glass">

@@ -19,6 +19,10 @@ Live: https://kankotri-studio-nine.vercel.app  ·  Repo: MalayAdalja-del/Wedding
 - 3D showpiece hook for any design: C3D map in site/kk/index.html (before story render). Goa done: site/kk/kits/beach3d.js; South done: south3d.js. Note: custom ShaderMaterials with transparency failed silently in testing, so prefer canvas-texture tricks (mount(host, section, opt); uses cutout() from shrine3d.js).
 - Guest inbox (api/rsvp.js + site/inbox/, Vercel Blob), SEO design pages (site/designs/), sitemap.
 
+## 14 Dec: Malay's direction (from his screen recording of the reference site)
+- 3D world reworked to one consistent 3D style: no photo-doll sprites (dollSprite() is now a stub), high drone camera, carpet with white kerbs and gold diamonds, white lamp pillars, white gateway arches with marigold strands, rangoli circles, swans, bride on the stage, title card / hint bubbles / Follow pill / arrival banner. Rail and camera bar removed.
+- NEXT: flow. "Enter the 3D baraat" must open the kankotri first (seal, card opens, story, RSVP, gate) and only then the world. Then the home page hero becomes a real kankotri that opens on tap.
+
 ## To do (in order)
 1. DONE (14 Dec): Kagaz couple close-up (cards/kagaz/couple.jpg, Canva page 24 of DAHdlr8KHe4) is the 5th journey stop; hero span 6, also in the film reel.
 2. 3D showpieces via the C3D hook (one module each, same quality as beach3d.js):
