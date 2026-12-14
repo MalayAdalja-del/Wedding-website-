@@ -306,6 +306,58 @@ body.home .ev,body.home .evr,body.home .evr *{min-width:0;max-width:100%}body.ho
 <link rel="stylesheet" href="motion.css">
 </head>
 <body class="home">
+<div id="kop" role="dialog" aria-modal="true" aria-label="A kankotri for you">
+<style>
+#kop{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(80% 60% at 50% 42%,#5a1424,#2a0810);transition:opacity 1s,visibility 1s;overflow:hidden}
+#kop.gone{opacity:0;visibility:hidden}
+#kop .kc{position:relative;width:min(70vw,330px);aspect-ratio:376/530;perspective:1600px}
+#kop .kin{position:absolute;inset:0;border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);background:#5c1430 url("cards/designs/maroon/01.jpg") center/cover}
+#kop .kin p{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:500 clamp(15px,4.4vw,19px)/1.35 var(--serif);color:#f6dc9a;opacity:0;transform:translateY(10px);transition:opacity 1s 1.3s,transform 1s 1.3s;padding:0 10%}
+#kop .kin p b{display:block;font:600 clamp(22px,6.6vw,30px)/1.1 var(--serif);color:#fbeacb}
+#kop.open .kin p{opacity:1;transform:none}
+#kop .fl{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.55,0,.2,1)}
+#kop .fl.l{left:0;transform-origin:0 50%}#kop .fl.r{right:0;transform-origin:100% 50%}
+#kop .fl i{position:absolute;inset:0;backface-visibility:hidden;background:linear-gradient(135deg,#6e1734,#4a0d22);box-shadow:inset 0 0 0 2px #c8963e,inset 0 0 0 9px #6e1734,inset 0 0 0 10px rgba(236,210,154,.6)}
+#kop .fl.l i{border-radius:6px 0 0 6px}#kop .fl.r i{border-radius:0 6px 6px 0}
+#kop .fl i::after{content:"";position:absolute;inset:16px;background:repeating-linear-gradient(45deg,rgba(236,210,154,.12) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(236,210,154,.12) 0 2px,transparent 2px 14px)}
+#kop .fl u{position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(180deg);background:linear-gradient(135deg,#fbf1dc,#efdcb8);box-shadow:inset 0 0 0 2px #c8963e,inset 0 0 0 8px #fbf1dc,inset 0 0 0 9px rgba(200,150,62,.6)}
+#kop .fl.l u{border-radius:0 6px 6px 0}#kop .fl.r u{border-radius:6px 0 0 6px}
+#kop .kin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,rgba(42,8,16,0),rgba(42,8,16,.85));opacity:0;transition:opacity 1s 1.1s}#kop.open .kin::after{opacity:1}#kop .kin p{z-index:1}
+#kop.open .fl.l{transform:rotateY(-118deg)}#kop.open .fl.r{transform:rotateY(118deg)}
+#kop .sl{all:unset;position:absolute;left:50%;top:50%;z-index:3;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 35%,#f7e2b0,#c8963e 55%,#8a5a1a);box-shadow:0 10px 26px -6px rgba(0,0,0,.6),inset 0 0 0 4px rgba(122,31,58,.55);color:#4a0d22;transition:transform .6s,opacity .6s;animation:kpulse 2.4s ease-in-out infinite}
+#kop .sl b{font:600 clamp(18px,5vw,24px)/1 var(--serif);letter-spacing:.04em}#kop .sl small{font:400 clamp(11px,3vw,13px) var(--hi);margin-top:4px}
+#kop .sl:focus-visible{outline:2px solid #f7e2b0;outline-offset:6px}
+@keyframes kpulse{50%{box-shadow:0 10px 26px -6px rgba(0,0,0,.6),inset 0 0 0 4px rgba(122,31,58,.55),0 0 0 14px rgba(247,226,176,.12)}}
+#kop.open .sl{transform:translate(-50%,-50%) scale(1.5) rotate(25deg);opacity:0;pointer-events:none;animation:none}
+#kop .kh{font:400 17px var(--hi);color:#e9c46a;text-align:center}
+#kop .kt{font:italic 400 17px var(--serif);color:rgba(251,234,203,.8);text-align:center;transition:opacity .5s}
+#kop.open .kt{opacity:0}
+#kop .ks{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:16px;font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(251,234,203,.7);text-decoration:none;padding:10px}
+#kop .pt{position:absolute;top:-20px;width:12px;height:9px;border-radius:60% 0;pointer-events:none;animation:kfall linear forwards}
+@keyframes kfall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+#kop.lift .kc{transition:transform 1s cubic-bezier(.6,0,.4,1),opacity 1s;transform:translateY(-30px) scale(.94);opacity:.0}
+@media (prefers-reduced-motion:reduce){#kop .fl,#kop .sl,#kop .kin p{transition:none;animation:none}}
+</style>
+<p class="kh" lang="sa">॥ श्री गणेशाय नमः ॥</p>
+<div class="kc"><div class="kin"><p><b>you are invited</b>to see wedding invitations that open like the real thing</p></div>
+<span class="fl l" aria-hidden="true"><i></i><u></u></span><span class="fl r" aria-hidden="true"><i></i><u></u></span>
+<button type="button" class="sl" aria-label="Break the seal and open the kankotri"><b>K · S</b><small lang="hi">शुभ विवाह</small></button></div>
+<p class="kt">Tap the seal to open your kankotri</p>
+<a class="ks" href="#top">Skip</a>
+</div>
+<script>
+(()=>{const k=document.getElementById('kop');if(!k)return;let seen=false;try{seen=sessionStorage.getItem('kop')==='1'}catch(e){}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const close=()=>{try{sessionStorage.setItem('kop','1')}catch(e){}k.classList.add('lift');setTimeout(()=>{k.classList.add('gone');document.documentElement.style.overflow='';setTimeout(()=>k.remove(),1100)},RM?0:700)};
+if(seen||new URLSearchParams(location.search).has('noop')){k.remove();return}
+document.documentElement.style.overflow='hidden';
+k.querySelector('.ks').addEventListener('click',e=>{e.preventDefault();close()});
+const sl=k.querySelector('.sl');setTimeout(()=>sl.focus({preventScroll:true}),400);
+sl.addEventListener('click',()=>{k.classList.add('open');if(navigator.vibrate)navigator.vibrate(15);
+ if(!RM)for(let i=0;i<46;i++){const p=document.createElement('i');p.className='pt';p.style.left=Math.random()*100+'vw';p.style.background=['#ff9f1c','#ffc83f','#e23d6a','#fff1c9'][i%4];p.style.setProperty('--dx',(Math.random()*80-40)+'px');p.style.setProperty('--r',(Math.random()*720)+'deg');p.style.animationDuration=(2.8+Math.random()*2.4)+'s';p.style.animationDelay=(.4+Math.random()*1.4)+'s';k.appendChild(p)}
+ setTimeout(close,RM?600:3600)},{once:true});
+})();
+</script>
 <a class="skip" href="#designs">Skip to designs</a>
 <header class="xbar" id="xbar"><a class="lg" href="#top" aria-label="Kankotri Studio, home">kankotri studio</a><nav aria-label="Main"><a href="#baraat-3d">3D baraat</a><a href="#designs">designs</a><a href="#packages">packages</a><a href="#templates">printables</a><a href="#create">make your own</a></nav><a class="xb" data-wa="Hi Kankotri Studio, I'd like to plan our wedding invitation." href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>Order on WhatsApp</span></a></header>
 <main id="top">
@@ -322,9 +374,9 @@ body.home .ev,body.home .evr,body.home .evr *{min-width:0;max-width:100%}body.ho
  <canvas class="xh-front" data-sc-parallax="1.5" aria-hidden="true"></canvas>
 </div></section>
 
-<section class="xs x3" id="baraat-3d" aria-labelledby="x3h"><div class="x3-media"><img src="cards/world/prev-wide.jpg" alt="Our live 3D baraat: the groom on a white horse under a chhatri, a decorated elephant, dancers and marigold arches on a red carpet, with the palace on the horizon"></div>
-<div class="x3-txt"><p class="x3k">New · live 3D</p><h2 id="x3h">The baraat, live in 3D</h2><p>Guests don't just read the invitation, they walk with the procession: the dhol, the lamp bearers, the elephant and the groom on his white horse, under marigold arches and past a lake of diyas, to fireworks over the palace gate. Drag to look around, pinch to zoom, follow the baraat or watch from the sky. Your names, your date, your venue.</p>
-<div class="x3-btns"><a class="x3-go" href="world/?d=kagaz">Enter the 3D baraat</a><a class="x3-alt" data-wa="Hi Kankotri Studio, I'd like the live 3D baraat for our wedding invitation." href="#">Ask for this for our wedding</a></div></div></section>
+<section class="xs x3" id="baraat-3d" aria-labelledby="x3h"><div class="x3-media"><img src="cards/world/prev-wide.jpg" alt="Our live 3D baraat seen from above: dancers, the elephant and the groom on a red carpet between white lamp pillars and arches, through the old town"></div>
+<div class="x3-txt"><p class="x3k">New · live 3D</p><h2 id="x3h">The baraat, live in 3D</h2><p>First the kankotri: tap the seal and it opens with your names, your functions and a reply button. At the end, a gate opens into the wedding world, where guests follow the baraat from above, past the old town and the lotus lake, to the bride waiting at the palace and fireworks overhead. Your names, your date, your venue.</p>
+<div class="x3-btns"><a class="x3-go" href="kk/?d=kagaz">Open the kankotri</a><a class="x3-alt" href="world/?d=kagaz">Skip to the 3D baraat</a><a class="x3-alt" data-wa="Hi Kankotri Studio, I'd like the live 3D baraat for our wedding invitation." href="#">Ask for this for our wedding</a></div></div></section>
 <section class="xs xo" data-sc-act="pin" data-sc-span="2.6" aria-label="How the invitation opens"><div data-sc-stage>
  <p class="xo-k">what your guests receive</p>
  <div class="xo-card" aria-hidden="true"><div class="xo-in" style="background-image:url('cards/designs/maroon/02.jpg')"></div><div class="xo-leaf l" style="background-image:url('cards/kw/maroon/01.jpg')"></div><div class="xo-leaf r" style="background-image:url('cards/kw/maroon/01.jpg')"></div><div class="xo-band"></div></div>
