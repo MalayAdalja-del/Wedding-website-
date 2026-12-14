@@ -137,13 +137,15 @@ ${list.map((e,i)=>{const q=evDate(e);return`<div class="vr-fd" style="--i:${i};-
 ${passed?`<p class="vr-now">the moon is up, and so are we</p>`:`<div class="vr-cd" role="timer" aria-label="Time until the wedding"><div><b data-u="d">${daysLeft}</b><small>days</small></div><div><b data-u="h">00</b><small>hours</small></div><div><b data-u="m">00</b><small>minutes</small></div><div><b data-u="s">00</b><small>seconds</small></div></div>`}
 <div class="vr-pl"><p class="k">at</p><h3>${esc(V.name||'')}</h3><p class="a">${esc(V.addr||'')}</p><div class="vr-bt"><a class="vr-b" data-act="map" href="#">Get directions</a><a class="vr-b o" data-act="cal" href="#">Add to calendar</a></div></div></div></div></section>`}
  // a love story under the moon, after the invitation
+ // the couple's own photos (cards/films/<slug>/bride.jpg + groom.jpg) when their invite asks for them
+ const pics=/^[a-z0-9-]{1,40}$/.test(film)&&ctx.C.pics?`<div class="vr-pics" data-sc-cue="0.72 1.4 0.2 0.1"><figure><img src="../cards/films/${film}/bride.jpg" alt="${esc(b.first)}" loading="lazy"><figcaption>${esc(b.first)}</figcaption></figure><figure><img src="../cards/films/${film}/groom.jpg" alt="${esc(g.first)}" loading="lazy"><figcaption>${esc(g.first)}</figcaption></figure></div>`:'';
  if(iI>=0)H.splice(iI+1,0,`<section class="vr-tale g-deep" id="vr-tale" data-sc-act="pin" data-sc-span="2.2" data-ch="१" data-fol="a love story" aria-labelledby="vrT"><div data-sc-stage class="vr-tst">
 <div class="vr-tb" aria-hidden="true"><img src="${ART}diya.webp" alt="" loading="lazy"></div><div class="vr-tsc" aria-hidden="true"></div><div class="vr-tmoon" aria-hidden="true"><i></i></div><canvas class="vr-tcv" aria-hidden="true"></canvas>
 <svg class="vr-reeds" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 C10 150 6 90 18 40 C22 100 24 150 30 200Z M26 200 C40 140 50 110 70 70 C58 120 50 160 52 200Z M370 200 C376 140 380 100 396 50 C394 110 392 150 392 200Z M340 200 C350 160 344 120 352 90 C360 130 362 170 360 200Z M6 200 C0 170 -10 150 -20 140 C0 150 10 170 14 200Z"/></svg>
 <div class="vr-tcopy pad"><h2 id="vrT" class="vr-vh">a love story</h2>
 <p data-sc-cue="0.02 0.36 0.25 0.3">On the banks of the Yamuna, a flute once called a heart home.</p>
 <p data-sc-cue="0.34 0.68 0.25 0.3">Every love since has borrowed a little of that music.</p>
-<p class="vr-ours" data-sc-cue="0.66 1.4 0.2 0.1">This one is called<b>${esc(b.first)} <i>and</i> ${esc(g.first)}</b></p></div></div></section>`);
+<p class="vr-ours" data-sc-cue="0.66 1.4 0.2 0.1">This one is called<b>${esc(b.first)} <i>and</i> ${esc(g.first)}</b></p>${pics}</div></div></section>`);
 },
 after(story,ctx){
  // engine quirk: section-level [data-ch] gets the chip toggle; keep sections out of the reply's list

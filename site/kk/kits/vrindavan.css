@@ -214,3 +214,8 @@
 .kf-cap p{font:400 16px/1.4 var(--serif,serif);color:#efe2f2}.kf-cap .go{font-style:italic;color:#e9c77a;margin-top:6px}
 .kf-wide .kf-cap{left:50%;right:auto;width:min(520px,80vw);transform:translate(-50%,14px)}.kf-wide .kf-cap.on{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.kf-cap{transition:none}}
+/* the couple's own photos in the love story */
+.vr-pics{position:absolute;left:0;right:0;bottom:calc(100% + 2svh);display:flex;justify-content:center;gap:clamp(14px,5vw,34px)}
+.vr-pics figure{margin:0;text-align:center}
+.vr-pics img{display:block;width:clamp(104px,27vw,180px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:50%;box-shadow:0 0 0 2px #e9c77a,0 0 0 7px rgba(233,199,122,.18),0 0 40px rgba(255,214,140,.35)}
+.vr-pics figcaption{margin-top:10px;text-shadow:0 2px 14px rgba(10,6,26,.9);font:italic 400 17px/1 var(--serif,serif);color:#e9c77a}
