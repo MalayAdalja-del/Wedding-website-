@@ -179,7 +179,7 @@ function ribbon(off0, off1, y, mat) {
 /* marigold arches over the road, diya posts beside it */
 const flames = [];
 {
-  const N = Math.floor(LEN / 17); const archMat = M(TH.accent), mg = new THREE.SphereGeometry(.24, 6, 4);
+  const N = Math.floor(LEN / 17); const archMat = M(TH.accent), mg = new THREE.IcosahedronGeometry(.15, 1);
   const mgMats = [M(0xff9f1c, { emissive: 0x401800 }), M(0xffc83f, { emissive: 0x402800 })];
   const balls = [[], []];
   for (let i = 1; i < N; i++) {
@@ -187,8 +187,8 @@ const flames = [];
     const u = i / N, p = at(u), t = tanAt(u), ang = Math.atan2(t.x, t.z);
     const a = new THREE.Group(); a.position.copy(p); a.rotation.y = ang; scene.add(a);
     [-3.6, 3.6].forEach(x => { mesh(new THREE.CylinderGeometry(.16, .2, 5.2, 6), archMat, x, 2.6, 0, a); mesh(new THREE.ConeGeometry(.32, .7, 6), GOLD, x, 5.5, 0, a); });
-    for (let k = 0; k <= 22; k++) { const th = k / 22 * Math.PI; const v = new THREE.Vector3(Math.cos(th) * 3.6, 5.2 + Math.sin(th) * 1.6, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), ang).add(p); balls[k % 2].push(v); }
-    for (let s = 0; s < 5; s++) { const x = -2.6 + s * 1.3; for (let k = 0; k < 4; k++) { const y = 5.6 + Math.sin((x + 3.6) / 7.2 * Math.PI) * 1.2 - .5 - k * .45; balls[(s + k) % 2].push(new THREE.Vector3(x, y, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), ang).add(p)); } }
+    for (let k = 0; k <= 46; k++) { const th = k / 46 * Math.PI; const v = new THREE.Vector3(Math.cos(th) * 3.6, 5.2 + Math.sin(th) * 1.6, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), ang).add(p); balls[k % 2].push(v); }
+    for (let s = 0; s < 7; s++) { const x = -2.7 + s * .9; for (let k = 0; k < 7; k++) { const y = 5.6 + Math.sin((x + 3.6) / 7.2 * Math.PI) * 1.2 - .4 - k * .27; balls[(s + k) % 2].push(new THREE.Vector3(x, y, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), ang).add(p)); } }
     // diyas on stands, both sides, between arches
     const u2 = (i + .5) / N, p2 = at(u2), t2 = tanAt(u2);
     [-4.3, 4.3].forEach(off => { const x = p2.x - t2.z * off, z = p2.z + t2.x * off;
@@ -224,13 +224,14 @@ setPc(45);
   const cols = [0xf0d9b5, 0xe8b9a0, 0xf3e3c3, 0xd9a98a, 0xf2cfa0, 0xe0c9e0];
   const n = 34, body = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M(0xffffff), n), roof = new THREE.InstancedMesh(new THREE.ConeGeometry(.78, .6, 4), M(0xffffff), n);
   const o = new THREE.Object3D(), c = new THREE.Color(); let i = 0;
-  while (i < n) { const u = rnd(.0, .2), p = at(u), t = tanAt(u), side = Math.random() < .5 ? -1 : 1, off = side * rnd(14, 30);
+  let tries = 0; while (i < n && tries++ < 4000) { const u = rnd(.1, .34), p = at(u), t = tanAt(u), side = Math.random() < .5 ? -1 : 1, off = side * rnd(14, 30);
     const x = p.x - t.z * off + rnd(-3, 3), z = p.z + t.x * off + rnd(-3, 3); if (distToRoad(x, z) < 13) continue;
     const w = rnd(4, 6.5), h = rnd(3.5, 7.5), d = rnd(4, 6), y = H(x, z), r = Math.atan2(t.x, t.z) + rnd(-.2, .2);
     o.position.set(x, y + h / 2, z); o.scale.set(w, h, d); o.rotation.set(0, r, 0); o.updateMatrix(); body.setMatrixAt(i, o.matrix); body.setColorAt(i, c.set(cols[i % cols.length]));
     o.position.set(x, y + h + .3 * d * .5, z); o.scale.set(w * 1.05, d * .6, d * 1.05); o.rotation.set(0, r + Math.PI / 4, 0); o.updateMatrix(); roof.setMatrixAt(i, o.matrix); roof.setColorAt(i, c.set(i % 2 ? 0xa8442e : TH.accent));
     for (let k = 0; k < 3; k++) { const fx = (k - 1) * w * .28, fy = h * rnd(.35, .75); const v = new THREE.Vector3(fx, fy, d / 2 + .05).applyAxisAngle(new THREE.Vector3(0, 1, 0), r); flames.push(x + v.x, y + v.y, z + v.z); }
     i++; }
+  body.count = roof.count = i;
   body.castShadow = roof.castShadow = body.receiveShadow = true; scene.add(body, roof);
 }
 
@@ -312,7 +313,12 @@ function blobs(c) {
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue; const k = ny * gw + nx; if (g[k] && !lab[k]) { lab[k] = n; q.push(k); } } }
     out.push({ x0: x0 * st, y0: y0 * st, x1: Math.min(W, (x1 + 1) * st), y1: Math.min(H, (y1 + 1) * st), ar }); }
   const big = Math.max(...out.map(b => b.ar), 1);
-  return out.filter(b => b.ar > big * .08).sort((p, q) => p.x0 - q.x0);
+  // keep real figures; fold smaller detached pieces (a raised hand, a dupatta tail, a plate) into the figure they overlap
+  const figs = out.filter(b => b.ar > big * .3).sort((p, q) => q.ar - p.ar);
+  out.filter(b => b.ar > big * .01 && b.ar <= big * .3).forEach(b => { const cx = (b.x0 + b.x1) / 2; let best = null, bd = 1e9;
+    figs.forEach(f => { const d = cx < f.x0 ? f.x0 - cx : cx > f.x1 ? cx - f.x1 : 0; if (d < bd) { bd = d; best = f; } });
+    if (best && bd < (best.x1 - best.x0) * .35) { best.x0 = Math.min(best.x0, b.x0); best.x1 = Math.max(best.x1, b.x1); best.y0 = Math.min(best.y0, b.y0); best.y1 = Math.max(best.y1, b.y1); } });
+  return figs.sort((p, q) => p.x0 - q.x0);
 }
 const IMGS = { couple: '../cards/kagaz/dolls.png', ele: '../cards/world/elephant.png', horse: '../cards/world/horse.png', guests: '../cards/world/guests.png', guests2: '../cards/world/guests2.png' };
 const CUTS = {}; const cutK = k => CUTS[k] || (CUTS[k] = (k === 'couple' ? DOLLS : cutout(IMGS[k])).then(c => ({ c, b: blobs(c) })));
@@ -322,11 +328,12 @@ function dollSprite(key, idx, h, faces = 1, fallback) {
   const g = new THREE.Group(), mat = new THREE.SpriteMaterial({ transparent: true, alphaTest: .1, color: 0xfff0dc, fog: true }), sp = new THREE.Sprite(mat);
   sp.center.set(.5, 0); sp.visible = false; g.add(sp);
   const sh = new THREE.Mesh(new THREE.CircleGeometry(1, 20), shadowMat); sh.rotation.x = -Math.PI / 2; sh.position.y = .05; sh.visible = false; g.add(sh);
-  g.userData.sprite = sp; g.userData.faces = faces; g.userData.h = h;
-  cutK(key).then(({ c, b }) => { const r = b[idx]; if (!r) throw 0; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  g.userData.sprite = sp; g.userData.faces = faces; g.userData.h = h; sp.frustumCulled = false;
+  if (fallback) fallback.visible = false;
+  cutK(key).then(({ c, b }) => { if (!b.length) throw 0; const r = b[idx % b.length]; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     t.repeat.set((r.x1 - r.x0) / c.width, (r.y1 - r.y0) / c.height); t.offset.set(r.x0 / c.width, 1 - r.y1 / c.height);
     mat.map = t; mat.needsUpdate = true; const w = h * (r.x1 - r.x0) / (r.y1 - r.y0); sp.scale.set(w, h, 1); g.userData.w = w; sh.scale.set(w * .45, Math.max(.6, w * .22), 1); sp.visible = sh.visible = true; if (fallback) fallback.visible = false; })
-    .catch(() => { g.visible = false; });
+    .catch(() => { g.visible = false; if (fallback) fallback.visible = true; });
   return g;
 }
 /* the bride and groom dolls wait on a stage at the palace gate */
