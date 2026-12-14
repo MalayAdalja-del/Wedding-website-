@@ -97,12 +97,31 @@ KITS.kagaz = (() => {
     if (hero && img) {
       const cl = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a))), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
       const set = (el, o, s, ox) => { if (!el) return; el.style.opacity = o.toFixed(3); el.style.transformOrigin = ox; el.style.transform = `translate3d(0,0,0) scale(${s.toFixed(4)})`; };
+      // scroll film: when the build has cut a camera-flight video into frames, the hero plays those frames
+      // with your scroll instead of the still pictures; coarse frames load first so it starts quickly
+      const film = { n: 0, ims: [], cv: null, g: null, last: -1 };
+      fetch('../cards/kagaz/flight/count.json').then(r => r.ok ? r.json() : null).then(j => {
+        if (!j || !(j.n > 10)) return;
+        const view = hero.querySelector('.kg-view'), cv = document.createElement('canvas'); cv.className = 'kg-film'; cv.setAttribute('aria-hidden', 'true'); view.appendChild(cv);
+        film.n = j.n; film.cv = cv; film.g = cv.getContext('2d'); film.ims = new Array(j.n);
+        const fit = () => { const r = view.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); film.last = -1; };
+        fit(); addEventListener('resize', fit);
+        const order = []; for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < j.n; i += step) if (!order.includes(i)) order.push(i);
+        let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.decoding = 'async';
+          im.onload = () => { film.ims[i] = im; if (i === 0) hero.classList.add('has-film'); film.last = -1; next(); }; im.onerror = next; im.src = `../cards/kagaz/flight/${String(i + 1).padStart(3, '0')}.jpg`; };
+        for (let c = 0; c < 4; c++) next();
+      }).catch(() => {});
+      const drawFilm = p => { if (!film.n || !film.ims[0]) return false; const want = Math.round(p * (film.n - 1)); if (want === film.last) return true;
+        let i = want, d = 0; while (!film.ims[i] && d < film.n) { d++; i = film.ims[want - d] ? want - d : film.ims[want + d] ? want + d : i; if (film.ims[i]) break; }
+        const im = film.ims[i]; if (!im) return true; const cv = film.cv, s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+        film.g.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); film.last = film.ims[want] ? want : -1; return true; };
       // smoothed scroll: the scene eases toward where you scrolled, every frame, so it glides on phones
       let sp = 0, t0 = performance.now(), lastK = -1;
       const tick = () => {
         const target = RM ? 0 : parseFloat(getComputedStyle(hero).getPropertyValue('--sc-p')) || 0;
         sp += (target - sp) * .09; if (Math.abs(target - sp) < .0004) sp = target;
         const p = sp, t = (performance.now() - t0) / 1000, drift = RM ? 0 : Math.sin(t * .35) * .012;
+        if (drawFilm(p)) { const k = p < .1 ? 0 : p < .4 ? 1 : p < .6 ? 2 : p < .8 ? 3 : 4; if (k !== lastK) { lastK = k; caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); } requestAnimationFrame(tick); return; }
         const dive = ease(cl(p, 0, .2));
         img.style.transformOrigin = '50% 46%'; img.style.transform = `translate3d(0,0,0) scale(${(1.04 + dive * 1.7 + drift).toFixed(4)})`;
         const c1 = ease(cl(p, .13, .2)), g1 = ease(cl(p, .36, .43)), m1 = ease(cl(p, .58, .65)), k1 = ease(cl(p, .8, .87));

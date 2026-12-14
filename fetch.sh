@@ -15,3 +15,4 @@ while read -r dest url; do
   fi
 done < urls.txt
 echo "cards downloaded: $ok, previews kept: $fail"
+bash tools/frames.sh || true
