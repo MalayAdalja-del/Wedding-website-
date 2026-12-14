@@ -120,10 +120,11 @@ KITS.kagaz = (() => {
       const cover = (im, a, z) => { if (!im || a <= 0) return; const cv = film.cv, s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight) * z, w = im.naturalWidth * s, h = im.naturalHeight * s;
         film.g.globalAlpha = a; film.g.drawImage(im, (cv.width - w) / 2, (cv.height - h) * .45, w, h); };
       // phones with a widescreen source: open on the whole palace (the sharp centre panel, x 341-937 of 1280)
-      // across the screen width on the video's own cream, then zoom in until the scene fills the screen
+      // across the screen width on the video's own cream and keep that size for the whole flight (zooming a 720p
+      // source to full screen blurs it), so the animation plays sharp inside the calm frame
       const PANEL = [341, 937], CREAM = '#e1d5c1';
       const drawFull = (im, p) => { const cv = film.cv, g = film.g, cw = cv.width, ch = cv.height, iw = im.naturalWidth, ih = im.naturalHeight, k = iw / 1280;
-        const z = ease(cl(p, 0, .32)), coverW = ih * cw / ch, srcW = (PANEL[1] - PANEL[0]) * k * (1 - z) + coverW * z, sc = cw / srcW, dh = ih * sc;
+        const z = 0, coverW = ih * cw / ch, srcW = (PANEL[1] - PANEL[0]) * k * (1 - z) + coverW * z, sc = cw / srcW, dh = ih * sc;
         const cx = (PANEL[0] + PANEL[1]) / 2 * k; let y0 = ch * (.41 + .09 * z) - dh / 2; if (dh >= ch) y0 = Math.min(0, Math.max(ch - dh, y0)); else y0 = Math.max(0, Math.min(ch - dh, y0));
         g.globalAlpha = 1; g.fillStyle = CREAM; g.fillRect(0, 0, cw, ch); g.drawImage(im, cw / 2 - cx * sc, y0, iw * sc, dh);
         if (dh < ch) { const f = Math.min(60 * devicePixelRatio, dh * .12); for (const [a, b] of [[y0, y0 + f], [y0 + dh, y0 + dh - f]]) { const gr = g.createLinearGradient(0, a, 0, b); gr.addColorStop(0, CREAM); gr.addColorStop(1, 'rgba(225,213,193,0)'); g.fillStyle = gr; g.fillRect(0, Math.min(a, b), cw, Math.abs(b - a)); } } };
@@ -144,7 +145,7 @@ KITS.kagaz = (() => {
         sp += (target - sp) * .09; if (Math.abs(target - sp) < .0004) sp = target;
         const p = sp, t = (performance.now() - t0) / 1000, drift = RM ? 0 : Math.sin(t * .35) * .012;
         if (drawFilm(p)) { // the name card greets you, then steps aside so the flight is unobstructed; was: captions follow the film: title over the palace, invitation over the courtyard, blessing at Ganesh, vows in the mandap, the couple last
-          const k = p < .28 ? 0 : -1; if (k !== lastK) { lastK = k; caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); } requestAnimationFrame(tick); return; }
+          const k = film.full || p < .28 ? 0 : -1; if (k !== lastK) { lastK = k; caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); } requestAnimationFrame(tick); return; }
         const dive = ease(cl(p, 0, .2));
         img.style.transformOrigin = '50% 46%'; img.style.transform = `translate3d(0,0,0) scale(${(1.04 + dive * 1.7 + drift).toFixed(4)})`;
         const c1 = ease(cl(p, .13, .2)), g1 = ease(cl(p, .36, .43)), m1 = ease(cl(p, .58, .65)), k1 = ease(cl(p, .8, .87));
