@@ -31,7 +31,7 @@ KITS.kagaz = (() => {
     w.querySelector('.kg-go').addEventListener('click', () => {
       if (RM) { finish(300); return; }
       w.classList.add('open'); if (navigator.vibrate) navigator.vibrate(12);
-      setTimeout(() => w.classList.add('pop'), 650);
+      setTimeout(() => w.classList.add('pop'), 380);
       setTimeout(() => w.classList.add('in'), 1900);
       finish(2500);
     }, { once: true });
@@ -100,7 +100,9 @@ KITS.kagaz = (() => {
       // scroll film: when the build has cut a camera-flight video into frames, the hero plays those frames
       // with your scroll instead of the still pictures; coarse frames load first so it starts quickly
       const film = { n: 0, ims: [], cv: null, g: null, last: -1 };
-      fetch('../cards/kagaz/flight/count.json').then(r => r.ok ? r.json() : null).then(j => {
+      // wide screens (computers, tablets sideways) get the full widescreen flight; phones get the tall cut
+      const wide = innerWidth / innerHeight > 1.05, dir = wide ? 'flightw' : 'flight'; if (wide) hero.classList.add('film-w');
+      fetch(`../cards/kagaz/${dir}/count.json`).then(r => r.ok ? r.json() : null).then(j => {
         if (!j || !(j.n > 10)) return;
         const view = hero.querySelector('.kg-view'), cv = document.createElement('canvas'); cv.className = 'kg-film'; cv.setAttribute('aria-hidden', 'true'); view.appendChild(cv);
         film.n = j.n; film.cuts = Array.isArray(j.cuts) ? j.cuts : []; film.cv = cv; film.g = cv.getContext('2d'); film.ims = new Array(j.n);
@@ -108,7 +110,7 @@ KITS.kagaz = (() => {
         fit(); addEventListener('resize', fit);
         const order = []; for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < j.n; i += step) if (!order.includes(i)) order.push(i);
         let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.decoding = 'async';
-          im.onload = () => { film.ims[i] = im; if (i === 0) hero.classList.add('has-film'); film.last = -1; next(); }; im.onerror = next; im.src = `../cards/kagaz/flight/${String(i + 1).padStart(3, '0')}.jpg`; };
+          im.onload = () => { film.ims[i] = im; if (i === 0) hero.classList.add('has-film'); film.last = -1; next(); }; im.onerror = next; im.src = `../cards/kagaz/${dir}/${String(i + 1).padStart(3, '0')}.jpg`; };
         for (let c = 0; c < 4; c++) next();
       }).catch(() => {});
       // draws the film at a fractional frame: neighbouring frames are blended so the scrub never steps, and every
@@ -118,13 +120,13 @@ KITS.kagaz = (() => {
       const cover = (im, a, z) => { if (!im || a <= 0) return; const cv = film.cv, s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight) * z, w = im.naturalWidth * s, h = im.naturalHeight * s;
         film.g.globalAlpha = a; film.g.drawImage(im, (cv.width - w) / 2, (cv.height - h) * .45, w, h); };
       const W = 4;
-      const drawFilm = p => { if (!film.n || !film.ims[0]) return false; const f = p * (film.n - 1), key = Math.round(f * 20);
+      const drawFilm = p => { if (!film.n || !film.ims[0]) return false; const f = p * (film.n - 1), key = Math.round(f);
         if (key === film.last) return true; film.last = key; const g = film.g; g.globalAlpha = 1;
         const c = (film.cuts || []).find(c => f > c - W && f < c + W);
         if (c !== undefined) { const t = (f - (c - W)) / (2 * W), e = t * t * (3 - 2 * t);
           cover(pick(Math.min(Math.floor(f), c - 1)), 1, 1 + e * .45);
           cover(pick(Math.max(Math.ceil(f), c)), e, 1.22 - .22 * e); }
-        else { const a = Math.floor(f), b = Math.min(film.n - 1, a + 1); cover(pick(a), 1, 1); if (b !== a && film.ims[b]) cover(film.ims[b], f - a, 1); }
+        else cover(pick(Math.round(f)), 1, 1);   // one sharp frame at a time: blending two frames smears moving figures
         g.globalAlpha = 1; return true; };
       // smoothed scroll: the scene eases toward where you scrolled, every frame, so it glides on phones
       let sp = 0, t0 = performance.now(), lastK = -1;
