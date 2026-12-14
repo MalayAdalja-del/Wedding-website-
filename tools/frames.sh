@@ -16,6 +16,9 @@ for v in "${vids[@]}"; do
   [ "$(wc -c < "$v")" -gt 100000 ] || continue
   d="$(dirname "$v")/flight"; rm -rf "$d"; mkdir -p "$d"
   if "$FF" -v error -i "$v" -an -vf "fps=10,scale=640:-2" -q:v 6 "$d/%03d.jpg"; then
-    n=$(ls "$d" | grep -c '\.jpg$'); echo "{\"n\":$n}" > "$d/count.json"; echo "frames: $v -> $n"
+    n=$(ls "$d" | grep -c '\.jpg$')
+    # find the hard cuts so the player can turn each into a zoom-through dissolve
+    cuts=$("$FF" -v error -framerate 10 -i "$d/%03d.jpg" -vf "select='gt(scene,0.28)',metadata=print:file=-" -f null - 2>/dev/null | sed -n 's/.*pts_time:\([0-9.]*\).*/\1/p' | awk '{printf "%s%d", (NR>1?",":""), $1*10+0.5}')
+    echo "{\"n\":$n,\"cuts\":[${cuts}]}" > "$d/count.json"; echo "frames: $v -> $n, cuts at [${cuts}]"
   else rm -rf "$d"; echo "frames: failed on $v"; fi
 done

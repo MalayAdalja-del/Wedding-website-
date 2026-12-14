@@ -103,7 +103,7 @@ KITS.kagaz = (() => {
       fetch('../cards/kagaz/flight/count.json').then(r => r.ok ? r.json() : null).then(j => {
         if (!j || !(j.n > 10)) return;
         const view = hero.querySelector('.kg-view'), cv = document.createElement('canvas'); cv.className = 'kg-film'; cv.setAttribute('aria-hidden', 'true'); view.appendChild(cv);
-        film.n = j.n; film.cv = cv; film.g = cv.getContext('2d'); film.ims = new Array(j.n);
+        film.n = j.n; film.cuts = Array.isArray(j.cuts) ? j.cuts : []; film.cv = cv; film.g = cv.getContext('2d'); film.ims = new Array(j.n);
         const fit = () => { const r = view.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); film.last = -1; };
         fit(); addEventListener('resize', fit);
         const order = []; for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < j.n; i += step) if (!order.includes(i)) order.push(i);
@@ -111,10 +111,21 @@ KITS.kagaz = (() => {
           im.onload = () => { film.ims[i] = im; if (i === 0) hero.classList.add('has-film'); film.last = -1; next(); }; im.onerror = next; im.src = `../cards/kagaz/flight/${String(i + 1).padStart(3, '0')}.jpg`; };
         for (let c = 0; c < 4; c++) next();
       }).catch(() => {});
-      const drawFilm = p => { if (!film.n || !film.ims[0]) return false; const want = Math.round(p * (film.n - 1)); if (want === film.last) return true;
-        let i = want, d = 0; while (!film.ims[i] && d < film.n) { d++; i = film.ims[want - d] ? want - d : film.ims[want + d] ? want + d : i; if (film.ims[i]) break; }
-        const im = film.ims[i]; if (!im) return true; const cv = film.cv, s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
-        film.g.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); film.last = film.ims[want] ? want : -1; return true; };
+      // draws the film at a fractional frame: neighbouring frames are blended so the scrub never steps, and every
+      // hard cut in the footage becomes a zoom-through dissolve (the old scene pushes in and fades while the next
+      // settles in from slightly closer), so the flight reads as one continuous move
+      const pick = i => { i = Math.max(0, Math.min(film.n - 1, i)); if (film.ims[i]) return film.ims[i]; for (let d = 1; d < film.n; d++) { if (film.ims[i - d]) return film.ims[i - d]; if (film.ims[i + d]) return film.ims[i + d]; } return null; };
+      const cover = (im, a, z) => { if (!im || a <= 0) return; const cv = film.cv, s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight) * z, w = im.naturalWidth * s, h = im.naturalHeight * s;
+        film.g.globalAlpha = a; film.g.drawImage(im, (cv.width - w) / 2, (cv.height - h) * .45, w, h); };
+      const W = 4;
+      const drawFilm = p => { if (!film.n || !film.ims[0]) return false; const f = p * (film.n - 1), key = Math.round(f * 20);
+        if (key === film.last) return true; film.last = key; const g = film.g; g.globalAlpha = 1;
+        const c = (film.cuts || []).find(c => f > c - W && f < c + W);
+        if (c !== undefined) { const t = (f - (c - W)) / (2 * W), e = t * t * (3 - 2 * t);
+          cover(pick(Math.min(Math.floor(f), c - 1)), 1, 1 + e * .45);
+          cover(pick(Math.max(Math.ceil(f), c)), e, 1.22 - .22 * e); }
+        else { const a = Math.floor(f), b = Math.min(film.n - 1, a + 1); cover(pick(a), 1, 1); if (b !== a && film.ims[b]) cover(film.ims[b], f - a, 1); }
+        g.globalAlpha = 1; return true; };
       // smoothed scroll: the scene eases toward where you scrolled, every frame, so it glides on phones
       let sp = 0, t0 = performance.now(), lastK = -1;
       const tick = () => {
@@ -122,7 +133,7 @@ KITS.kagaz = (() => {
         sp += (target - sp) * .09; if (Math.abs(target - sp) < .0004) sp = target;
         const p = sp, t = (performance.now() - t0) / 1000, drift = RM ? 0 : Math.sin(t * .35) * .012;
         if (drawFilm(p)) { // captions follow the film: title over the palace, invitation over the courtyard, blessing at Ganesh, vows in the mandap, the couple last
-          const k = p < .18 ? 0 : p < .34 ? 2 : p < .64 ? 1 : p < .84 ? 3 : 4; if (k !== lastK) { lastK = k; caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); } requestAnimationFrame(tick); return; }
+          const k = 0; if (k !== lastK) { lastK = k; caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); } requestAnimationFrame(tick); return; }
         const dive = ease(cl(p, 0, .2));
         img.style.transformOrigin = '50% 46%'; img.style.transform = `translate3d(0,0,0) scale(${(1.04 + dive * 1.7 + drift).toFixed(4)})`;
         const c1 = ease(cl(p, .13, .2)), g1 = ease(cl(p, .36, .43)), m1 = ease(cl(p, .58, .65)), k1 = ease(cl(p, .8, .87));
