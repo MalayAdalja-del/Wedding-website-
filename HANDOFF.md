@@ -25,7 +25,7 @@ Live: https://kankotri-studio-nine.vercel.app  ·  Repo: MalayAdalja-del/Wedding
 - Home opener: #kop overlay at the top of site/index.html, a gatefold kankotri (maroon flaps, gold K·S seal, inside = cards/designs/maroon/01.jpg). Once per session (sessionStorage 'kop'); ?noop skips it.
 - Malay OK'd the world + flow (14 Dec). Vrindavan showpiece done; next pichwai.
 
-- Kagaz scroll film (14 Dec): Canva video VAHdrejNkOk (15 s paper palace fly-through) -> urls.txt kagaz/flight.mp4; tools/frames.sh (run from fetch.sh) cuts it into site/cards/kagaz/flight/NNN.jpg + count.json at build (ffmpeg-static via npm); kagaz.js draws frames on a canvas with smoothed scroll, stills are the fallback. Canva media downloads are blocked in the sandbox, so frames only exist on Vercel.
+- Kagaz scroll film (14 Dec): Canva video VAHdrknacl8 (15 s living pop-up palace, one continuous take; replaced VAHdrejNkOk) -> urls.txt kagaz/flight.mp4; tools/frames.sh (run from fetch.sh) cuts it into site/cards/kagaz/flight/NNN.jpg + count.json at build (ffmpeg-static via npm); kagaz.js draws frames on a canvas with smoothed scroll, stills are the fallback. Canva media downloads are blocked in the sandbox, so frames only exist on Vercel.
 
 ## To do (in order)
 1. DONE (14 Dec): Kagaz couple close-up (cards/kagaz/couple.jpg, Canva page 24 of DAHdlr8KHe4) is the 5th journey stop; hero span 6, also in the film reel.
