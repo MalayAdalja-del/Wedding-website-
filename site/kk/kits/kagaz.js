@@ -105,7 +105,7 @@ KITS.kagaz = (() => {
       fetch(`../cards/kagaz/${dir}/count.json`).then(r => r.ok ? r.json() : null).then(j => {
         if (!j || !(j.n > 10)) return;
         const view = hero.querySelector('.kg-view'), cv = document.createElement('canvas'); cv.className = 'kg-flight'; cv.setAttribute('aria-hidden', 'true'); view.appendChild(cv);
-        film.n = j.n; film.cuts = Array.isArray(j.cuts) ? j.cuts : []; film.cv = cv; film.g = cv.getContext('2d'); film.ims = new Array(j.n);
+        film.n = j.n; film.full = !!j.full && !wide; film.cuts = Array.isArray(j.cuts) ? j.cuts : []; film.cv = cv; film.g = cv.getContext('2d'); film.ims = new Array(j.n);
         const fit = () => { const r = view.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); film.last = -1; };
         fit(); addEventListener('resize', fit);
         const order = []; for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < j.n; i += step) if (!order.includes(i)) order.push(i);
@@ -119,13 +119,22 @@ KITS.kagaz = (() => {
       const pick = i => { i = Math.max(0, Math.min(film.n - 1, i)); if (film.ims[i]) return film.ims[i]; for (let d = 1; d < film.n; d++) { if (film.ims[i - d]) return film.ims[i - d]; if (film.ims[i + d]) return film.ims[i + d]; } return null; };
       const cover = (im, a, z) => { if (!im || a <= 0) return; const cv = film.cv, s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight) * z, w = im.naturalWidth * s, h = im.naturalHeight * s;
         film.g.globalAlpha = a; film.g.drawImage(im, (cv.width - w) / 2, (cv.height - h) * .45, w, h); };
+      // phones with a widescreen source: open on the whole palace (the sharp centre panel, x 341-937 of 1280)
+      // across the screen width on the video's own cream, then zoom in until the scene fills the screen
+      const PANEL = [341, 937], CREAM = '#e1d5c1';
+      const drawFull = (im, p) => { const cv = film.cv, g = film.g, cw = cv.width, ch = cv.height, iw = im.naturalWidth, ih = im.naturalHeight, k = iw / 1280;
+        const z = ease(cl(p, 0, .32)), coverW = ih * cw / ch, srcW = (PANEL[1] - PANEL[0]) * k * (1 - z) + coverW * z, sc = cw / srcW, dh = ih * sc;
+        const cx = (PANEL[0] + PANEL[1]) / 2 * k; let y0 = ch * (.41 + .09 * z) - dh / 2; if (dh >= ch) y0 = Math.min(0, Math.max(ch - dh, y0)); else y0 = Math.max(0, Math.min(ch - dh, y0));
+        g.globalAlpha = 1; g.fillStyle = CREAM; g.fillRect(0, 0, cw, ch); g.drawImage(im, cw / 2 - cx * sc, y0, iw * sc, dh);
+        if (dh < ch) { const f = Math.min(60 * devicePixelRatio, dh * .12); for (const [a, b] of [[y0, y0 + f], [y0 + dh, y0 + dh - f]]) { const gr = g.createLinearGradient(0, a, 0, b); gr.addColorStop(0, CREAM); gr.addColorStop(1, 'rgba(225,213,193,0)'); g.fillStyle = gr; g.fillRect(0, Math.min(a, b), cw, Math.abs(b - a)); } } };
       const W = 4;
-      const drawFilm = p => { if (!film.n || !film.ims[0]) return false; const f = p * (film.n - 1), key = Math.round(f);
+      const drawFilm = p => { if (!film.n || !film.ims[0]) return false; const f = p * (film.n - 1), key = film.full ? Math.round(p * 4000) : Math.round(f);
         if (key === film.last) return true; film.last = key; const g = film.g; g.globalAlpha = 1;
         const c = (film.cuts || []).find(c => f > c - W && f < c + W);
         if (c !== undefined) { const t = (f - (c - W)) / (2 * W), e = t * t * (3 - 2 * t);
           cover(pick(Math.min(Math.floor(f), c - 1)), 1, 1 + e * .45);
           cover(pick(Math.max(Math.ceil(f), c)), e, 1.22 - .22 * e); }
+        else if (film.full) { const im = pick(Math.round(f)); if (im) drawFull(im, p); }
         else cover(pick(Math.round(f)), 1, 1);   // one sharp frame at a time: blending two frames smears moving figures
         g.globalAlpha = 1; return true; };
       // smoothed scroll: the scene eases toward where you scrolled, every frame, so it glides on phones
