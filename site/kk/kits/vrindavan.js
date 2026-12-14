@@ -110,7 +110,7 @@ sections(H,ctx){
  const find=m=>H.findIndex(s=>s.includes(m));
  /* a couple's own scroll film (frames in cards/films/<slug>/flight + flightc), only when their invite names one */
  const film=String((ctx.C&&ctx.C.film)||'');const iT=find('id="s-title"');
- if(/^[a-z0-9-]{1,40}$/.test(film)&&iT>=0)H[iT]=`<section class="kf-sec vr-fl" id="s-title" data-sc-act="pin" data-sc-span="5" data-film="${film}" aria-label="${esc(b.first)} and ${esc(g.first)}"><div data-sc-stage>
+ if(/^[a-z0-9-]{1,40}$/.test(film)&&iT>=0)H[iT]=`<section class="kf-sec vr-film" id="s-title" data-sc-act="pin" data-sc-span="5" data-film="${film}" aria-label="${esc(b.first)} and ${esc(g.first)}"><div data-sc-stage>
 <canvas class="kf-cv" aria-hidden="true"></canvas>
 <img class="kf-still" src="../cards/films/${film}/flight/001.jpg" alt="Vrindavan at dusk in folded paper: the moon over the Yamuna, lotuses and floating diyas">
 <div class="kf-cap on" data-kf-at="0"><p class="sh" lang="hi">॥ शुभ विवाह ॥</p><h1><span>${esc(b.first)}</span><i aria-hidden="true">♥</i><span>${esc(g.first)}</span></h1><p>under the kadamba, by the Yamuna</p><p class="go">scroll to walk in</p></div>
@@ -152,7 +152,7 @@ after(story,ctx){
  setTimeout(()=>story.querySelectorAll('section[data-ch]').forEach(s=>{s.onclick=null;s.removeAttribute('aria-pressed')}),0);
  document.addEventListener('submit',()=>story.querySelectorAll('section[aria-pressed]').forEach(s=>s.removeAttribute('aria-pressed')),true);
  // the couple's scroll film
- const fl=story.querySelector('.vr-fl');if(fl&&window.kkFlight)window.kkFlight(fl,{base:`../cards/films/${fl.dataset.film}/`,main:'flight',finale:'flightc',crop:[600,600],cx:640,finCrop:860,finCx:680,split:.8,y:.4,bg:'#100b1f'});
+ const fl=story.querySelector('.vr-film');if(fl&&window.kkFlight)window.kkFlight(fl,{base:`../cards/films/${fl.dataset.film}/`,main:'flight',finale:'flightc',crop:[600,600],cx:640,finCrop:860,finCx:680,split:.8,y:.4,bg:'#100b1f'});
  // hero: fireflies over the dusk plate
  const hs=story.querySelector('#s-title .h-stage');
  if(hs){const c=document.createElement('canvas');c.className='vr-hff';c.setAttribute('aria-hidden','true');const sc=hs.querySelector('.h-scrim');sc.after(c);const cx=c.getContext('2d');const F=swarm(22,.3,.95);
