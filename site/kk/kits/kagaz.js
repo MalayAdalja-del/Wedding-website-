@@ -121,7 +121,8 @@ KITS.kagaz = (() => {
         const target = RM ? 0 : parseFloat(getComputedStyle(hero).getPropertyValue('--sc-p')) || 0;
         sp += (target - sp) * .09; if (Math.abs(target - sp) < .0004) sp = target;
         const p = sp, t = (performance.now() - t0) / 1000, drift = RM ? 0 : Math.sin(t * .35) * .012;
-        if (drawFilm(p)) { const k = p < .1 ? 0 : p < .4 ? 1 : p < .6 ? 2 : p < .8 ? 3 : 4; if (k !== lastK) { lastK = k; caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); } requestAnimationFrame(tick); return; }
+        if (drawFilm(p)) { // captions follow the film: title over the palace, invitation over the courtyard, blessing at Ganesh, vows in the mandap, the couple last
+          const k = p < .18 ? 0 : p < .34 ? 2 : p < .64 ? 1 : p < .84 ? 3 : 4; if (k !== lastK) { lastK = k; caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); } requestAnimationFrame(tick); return; }
         const dive = ease(cl(p, 0, .2));
         img.style.transformOrigin = '50% 46%'; img.style.transform = `translate3d(0,0,0) scale(${(1.04 + dive * 1.7 + drift).toFixed(4)})`;
         const c1 = ease(cl(p, .13, .2)), g1 = ease(cl(p, .36, .43)), m1 = ease(cl(p, .58, .65)), k1 = ease(cl(p, .8, .87));
