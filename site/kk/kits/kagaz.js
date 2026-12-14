@@ -96,22 +96,23 @@ KITS.kagaz = (() => {
     const crt = story.querySelector('.kg-c'), gan = story.querySelector('.kg-g'), man = story.querySelector('.kg-m'), cpl = story.querySelector('.kg-k');
     if (hero && img) {
       const cl = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a))), ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      const set = (el, o, s, ox) => { if (!el) return; el.style.opacity = o.toFixed(3); el.style.transformOrigin = ox; el.style.transform = `scale(${s.toFixed(3)})`; };
-      let last = -1;
+      const set = (el, o, s, ox) => { if (!el) return; el.style.opacity = o.toFixed(3); el.style.transformOrigin = ox; el.style.transform = `translate3d(0,0,0) scale(${s.toFixed(4)})`; };
+      // smoothed scroll: the scene eases toward where you scrolled, every frame, so it glides on phones
+      let sp = 0, t0 = performance.now(), lastK = -1;
       const tick = () => {
-        const p = RM ? 0 : parseFloat(getComputedStyle(hero).getPropertyValue('--sc-p')) || 0;
-        if (p !== last) { last = p;
-                    // diorama dive, then courtyard, Ganesh, mandap, each dissolving in and drifting closer
-          const dive = ease(cl(p, 0, .2));
-          img.style.transformOrigin = '50% 42%'; img.style.transform = `scale(${(1 + dive * 1.9).toFixed(3)})`;
-          const c1 = ease(cl(p, .12, .22)), g1 = ease(cl(p, .34, .44)), m1 = ease(cl(p, .55, .65)), k1 = ease(cl(p, .76, .86));
-          set(crt, c1, 1.25 - .25 * c1 + .22 * cl(p, .22, .44), '50% 38%');
-          set(gan, g1, 1.25 - .25 * g1 + .12 * cl(p, .44, .65), '50% 45%');
-          set(man, m1, 1.25 - .25 * m1 + .16 * cl(p, .65, .86), '50% 72%');
-          // 5th stop: the couple close-up, a slow push in toward their faces
-          set(cpl, k1, 1.25 - .25 * k1 + .14 * cl(p, .86, 1), '50% 34%');
-          const k = p < .1 ? 0 : p < .4 ? 1 : p < .6 ? 2 : p < .8 ? 3 : 4;
-          caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); }
+        const target = RM ? 0 : parseFloat(getComputedStyle(hero).getPropertyValue('--sc-p')) || 0;
+        sp += (target - sp) * .09; if (Math.abs(target - sp) < .0004) sp = target;
+        const p = sp, t = (performance.now() - t0) / 1000, drift = RM ? 0 : Math.sin(t * .35) * .012;
+        const dive = ease(cl(p, 0, .2));
+        img.style.transformOrigin = '50% 46%'; img.style.transform = `translate3d(0,0,0) scale(${(1.04 + dive * 1.7 + drift).toFixed(4)})`;
+        const c1 = ease(cl(p, .13, .2)), g1 = ease(cl(p, .36, .43)), m1 = ease(cl(p, .58, .65)), k1 = ease(cl(p, .8, .87));
+        // each scene dissolves in from a little closer, then keeps drifting in while it is on screen
+        set(crt, c1 * (1 - g1), 1.14 - .1 * c1 + .12 * cl(p, .22, .45) + drift, '50% 40%');
+        set(gan, g1 * (1 - m1), 1.14 - .1 * g1 + .1 * cl(p, .45, .67) + drift, '50% 45%');
+        set(man, m1 * (1 - k1), 1.14 - .1 * m1 + .12 * cl(p, .67, .89) + drift, '50% 70%');
+        set(cpl, k1, 1.14 - .1 * k1 + .1 * cl(p, .89, 1) + drift, '50% 34%');
+        const k = p < .1 ? 0 : p < .4 ? 1 : p < .6 ? 2 : p < .8 ? 3 : 4;
+        if (k !== lastK) { lastK = k; caps.forEach(cp => cp.classList.toggle('on', +cp.dataset.at === k)); }
         requestAnimationFrame(tick);
       };
       new IntersectionObserver(es => { if (es[0].isIntersecting && !hero._run) { hero._run = 1; tick(); } }).observe(hero);

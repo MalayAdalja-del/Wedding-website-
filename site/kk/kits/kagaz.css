@@ -25,18 +25,21 @@ body.kit-kagaz{--paper:#f6efe4;--onPaper:#4a0f22;--onPaperSoft:#8a5a5e;--pa:#7a1
 .kg-hero{background:#f6efe4;color:#4a0f22}
 .kg-hero [data-sc-stage]{height:100svh;overflow:hidden;background:radial-gradient(90% 60% at 50% 45%,#fbf6ee,#f1e7d6)}
 .kg-pill{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:50%;transform:translateX(-50%);z-index:4;padding:8px 22px;border:1.5px solid #b9903e;border-radius:40px;background:rgba(251,246,238,.8);font:500 22px/1 var(--serif);letter-spacing:.08em;color:#4a0f22}
-.kg-view{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 64px);bottom:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 88%,transparent)}
-.kg-world{position:absolute;inset:0 0 18svh;width:100%;height:calc(100% - 18svh);object-fit:contain;will-change:transform;transition:transform .12s linear}
-.kg-close{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;will-change:transform,opacity;transition:transform .12s linear}
-.kg-cap{position:absolute;left:5%;right:5%;bottom:calc(env(safe-area-inset-bottom) + 3svh);z-index:3;text-align:center;padding:22px 18px 20px;border-radius:26px;background:rgba(251,246,238,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 40px -24px rgba(74,15,34,.45),inset 0 0 0 1px rgba(255,255,255,.7);opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;pointer-events:none}
+.kg-view{position:absolute;inset:0;overflow:hidden;background:#efe4d2}
+.kg-view::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(246,239,228,.55) 0,rgba(246,239,228,0) 14%,rgba(246,239,228,0) 62%,rgba(74,15,34,.38) 100%)}
+.kg-world{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 9svh);width:100%;height:64svh;object-fit:contain;object-position:50% 50%;will-change:transform;backface-visibility:hidden}
+.kg-close{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;will-change:transform,opacity;backface-visibility:hidden}
+.kg-cap{position:absolute;left:6%;right:6%;bottom:calc(env(safe-area-inset-bottom) + 4svh);z-index:3;text-align:center;padding:14px 16px 13px;border-radius:20px;background:rgba(251,246,238,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 40px -24px rgba(74,15,34,.45),inset 0 0 0 1px rgba(255,255,255,.7);opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;pointer-events:none}
 .kg-cap.on{opacity:1;transform:none}
+.kg-pill{z-index:4}
 .kg-cap .sh{font:400 18px var(--dev);color:#7a1f3a}
-.kg-cap h1{display:flex;justify-content:center;align-items:center;gap:12px;font:600 clamp(34px,10vw,58px)/1.05 var(--serif);color:#4a0f22;margin:6px 0}
+.kg-cap h1{display:flex;justify-content:center;align-items:center;gap:10px;font:600 clamp(30px,8.6vw,50px)/1.05 var(--serif);color:#4a0f22;margin:4px 0}
 .kg-cap h1 i{font-style:normal;color:#b9903e;font-size:.6em}
-.kg-cap p{font:400 18px/1.45 var(--serif);color:#6b4448}
+.kg-cap p{font:400 16px/1.4 var(--serif);color:#6b4448}
 .kg-cap .cue{font:italic 400 15px var(--serif);color:#7a1f3a;margin-top:8px}
 .kg-cap .d{font:600 20px var(--serif);color:#4a0f22;margin-top:6px}
-.kg-cap.sm p:first-child{font-size:20px}
+.kg-cap.sm p:first-child{font-size:17px}
+.kg-cap .sh{font-size:15px}
 
 /* celebrations: folded paper cards */
 .kg-cel{padding-top:14svh;padding-bottom:12svh}
