@@ -7,7 +7,7 @@ import { timeline, ease, lerp, type Track } from '../lib/motion';
 import { sound } from '../lib/sound';
 import * as T from './textures';
 
-export interface BoxOptions { monogram: string; photo?: string | null; reduced: boolean; onStage?: (s: string) => void }
+export interface BoxOptions { monogram: string; photo?: string | null; cards?: string[]; reduced: boolean; onStage?: (s: string) => void }
 export interface BoxHandle { open(): Promise<void>; dispose(): void; ready: Promise<void> }
 
 const GOLD = '#d8a64a', SILVER = '#d7d9dc', MAROON = '#420814';
@@ -171,6 +171,21 @@ export function mountBox(host: HTMLElement, o: BoxOptions): BoxHandle {
   halo.scale.set(.5, .5, 1); halo.position.y = .08; diya.add(halo);
   const diyaLight = new THREE.PointLight('#ffb35c', 0, 2.4, 1.6); diyaLight.position.y = .12; diya.add(diyaLight);
 
+  // ---------- event cards: they rise with the temple and fan out behind it ----------
+  const fan = new THREE.Group(); fan.position.set(0, .12, -.47); temple.add(fan);
+  const loader = new THREE.TextureLoader();
+  const CW = .66, CH = 1.18;
+  const cardGeo = new THREE.PlaneGeometry(CW, CH); cardGeo.translate(0, CH / 2, 0);
+  const edgeGeo = new THREE.PlaneGeometry(CW + .03, CH + .03); edgeGeo.translate(0, CH / 2, -.002);
+  const cards = (o.cards ?? []).slice(0, 6).map((src, i, arr) => {
+    const piv = new THREE.Group(); piv.position.z = -i * .004; fan.add(piv);
+    const tex = loader.load(src); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const face = new THREE.Mesh(cardGeo, new THREE.MeshStandardMaterial({ map: tex, roughness: .55, metalness: .05, emissive: '#3a2a10', emissiveIntensity: .25 }));
+    const edge = new THREE.Mesh(edgeGeo, gold); face.castShadow = true;
+    piv.add(edge, face); piv.scale.setScalar(.001);
+    return { piv, a: (i - (arr.length - 1) / 2) * .3 };
+  });
+
   // ---------- light ----------
   const key = new THREE.SpotLight('#ffe6bf', 40, 14, .32, .65, 1.6);
   key.position.set(-2.6, 5.2, 2.4); key.target.position.set(0, .4, 0); key.castShadow = true; key.shadow.mapSize.set(lowEnd ? 1024 : 2048, lowEnd ? 1024 : 2048); key.shadow.bias = -.0004; key.shadow.radius = 4;
@@ -253,6 +268,7 @@ export function mountBox(host: HTMLElement, o: BoxOptions): BoxHandle {
     flame.material.opacity = 1; halo.material.opacity = .9; diyaLight.userData.base = 2.2; diyaLight.intensity = 2.2;
     doorL.rotation.y = -1.9; doorR.rotation.y = 1.9; shot = shotC(); camera.position.copy(shot.p); look.copy(shot.l);
     petals.forEach(p => { p.visible = true; p.userData.y = Math.random() * 2.8; });
+    cards.forEach(c => { c.piv.scale.setScalar(1); c.piv.rotation.z = -c.a; });
   }
 
   /** A camera move that starts from wherever the camera is when it begins. */
@@ -286,6 +302,9 @@ export function mountBox(host: HTMLElement, o: BoxOptions): BoxHandle {
         // 5. the mandir rises out of the box
         { at: 2.3, dur: 2.4, ease: ease.outQuint, run: k => { temple.position.y = lerp(-2.4, TY, k); } },
         { at: 2.6, dur: 0, run: () => o.onStage?.('temple') },
+        // the event cards stand up behind the temple and fan open
+        { at: 3.6, dur: .9, ease: ease.outCubic, run: k => cards.forEach(c => c.piv.scale.setScalar(Math.max(.001, k))) },
+        { at: 4.2, dur: 1.8, ease: ease.outBack, run: k => cards.forEach(c => { c.piv.rotation.z = -c.a * k; }) },
         // 6. the diya lights
         { at: 4.5, dur: .7, ease: ease.outCubic, run: k => { flame.material.opacity = k; halo.material.opacity = .9 * k; diyaLight.userData.base = 2.2 * k; } },
         { at: 4.7, dur: 0, run: () => sound.bell(.45) },

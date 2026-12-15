@@ -19,7 +19,7 @@ export function Opener({ inv, onDone }: { inv: Invitation; onDone: () => void })
     import('../scene/royalBox').then(({ mountBox }) => {
       if (dead || !host.current) return;
       const h = mountBox(host.current, {
-        monogram: inv.monogram, photo: inv.couplePhoto?.src ?? null, reduced: reducedMotion(),
+        monogram: inv.monogram, photo: inv.couplePhoto?.src ?? null, cards: inv.events.map(e => e.art).filter(Boolean) as string[], reduced: reducedMotion(),
         onStage: s => setStage(s as Stage),
       });
       handle.current = h;

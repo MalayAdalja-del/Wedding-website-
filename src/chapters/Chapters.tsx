@@ -28,6 +28,7 @@ export function Hero({ inv }: { inv: Invitation }) {
       <Mandala />
       <div className="petals" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ '--i': i } as any} />)}</div>
       <Reveal className="hero-in">
+        <p className="caps">Scene eight · From this moment, forever</p>
         <p className="gu blessing">{inv.blessingLine}</p>
         <div className="jharokha">
           <svg className="jh-frame" viewBox="0 0 300 380" aria-hidden="true">
@@ -43,6 +44,7 @@ export function Hero({ inv }: { inv: Invitation }) {
         </div>
         <h2 id="hero-h" className="names"><span className="foil">{inv.groom.first}</span><em>weds</em><span className="foil">{inv.bride.first}</span></h2>
         <p className="caps sub">Two hearts · Two families · One forever</p>
+        <p className="hero-say">A promise to keep choosing each other, to keep growing together, and to make every tomorrow another beautiful memory.</p>
       </Reveal>
     </section>
   );
@@ -115,6 +117,7 @@ export function Celebrations({ inv }: { inv: Invitation }) {
   return (
     <section className={`cel${fanned ? ' fan' : ''}`} ref={ref} aria-labelledby="cel-h">
       <Reveal as="header" className="cel-head">
+        <p className="caps">Scene ten · Every celebration, a memory in the making</p>
         <p className="caps">With the blessings of our families</p>
         <ul className="hosts">{inv.hosts.map(h => <li key={h}>{h}</li>)}</ul>
         <p className="caps">request the pleasure of your presence at the wedding celebrations of</p>
@@ -136,12 +139,14 @@ function EventCard({ e, inv, i, n, flipped, onFlip }: { e: WeddingEvent; inv: In
   return (
     <div role="listitem" className={`ec${flipped ? ' flip' : ''}`} style={{ '--i': i, '--o': i - mid } as any}>
       <button type="button" className="ec-in" onClick={onFlip} aria-expanded={flipped} aria-label={`${e.nameEn}: ${flipped ? 'hide' : 'show'} details`}>
-        <span className="ec-face ec-front">
+        <span className={`ec-face ec-front${e.art ? ' has-art' : ''}`}>
+          {e.art ? <img className="ec-art" src={e.art} alt="" loading="lazy" /> : <Motif kind={e.kind} />}
+          <span className="ec-band">
+            <span className="gu ec-gu">{e.nameGu}</span>
+            <span className="ec-en">{e.nameEn}</span>
+            <span className="ec-date">{e.date ? fmtDate(e, inv) : TBA}</span>
+          </span>
           <span className="ec-no">{String(i + 1).padStart(2, '0')}</span>
-          <Motif kind={e.kind} />
-          <span className="gu ec-gu">{e.nameGu}</span>
-          <span className="ec-en">{e.nameEn}</span>
-          <span className="ec-date">{e.date ? fmtDate(e, inv) : TBA}</span>
         </span>
         <span className="ec-face ec-back">
           <span className="ec-en">{e.nameEn}</span>
@@ -182,6 +187,7 @@ export function Rsvp({ inv }: { inv: Invitation }) {
       <Reveal className="rsvp-card">
         <p className="caps">The best memories are the ones we make together</p>
         <h2 id="rsvp-h" className="display">Will you join us?</h2>
+        <p className="rsvp-say">Come celebrate with us, bless us and be part of the beginning of our forever.</p>
         <form onSubmit={send} noValidate>
           <label className="fld"><span>Your name</span><input value={name} onChange={e => setName(e.target.value)} autoComplete="name" required aria-invalid={!!err} aria-describedby={err ? 'rsvp-err' : undefined} /></label>
           <fieldset className="chips"><legend>Will you attend?</legend>

@@ -33,6 +33,8 @@ export interface WeddingEvent {
   mapUrl: string | null;
   dressCode: string | null;
   description?: string | null;
+  /** Illustration for the card front (Gemini art supplied by the couple). */
+  art?: string | null;
 }
 
 export interface StoryChapter {
@@ -60,7 +62,7 @@ export interface Invitation {
   story: StoryChapter[];
   letter: { from: string; to: string; body: string[] } | null;
   events: WeddingEvent[];
-  film: { src: string; poster: string } | null;
+  film: { src: string; poster: string; frames?: { base: string; n: number } } | null;
   rsvp: { whatsapp: string; deadline: string | null };
   share: { title: string; text: string };
 }

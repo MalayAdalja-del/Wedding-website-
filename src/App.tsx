@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { Invitation, ThemeId } from './data/types';
 import { Opener } from './chapters/Opener';
-import { Hero, NineYears, Celebrations, Rsvp, Closing } from './chapters/Chapters';
+import { Hero, Celebrations, Rsvp, Closing } from './chapters/Chapters';
+import { Beginning, LittleThings, Distance, Homecoming, NineGold, BoxFilm } from './chapters/Story';
 import { SoundToggle } from './chapters/ui';
 
 export function App({ inv }: { inv: Invitation }) {
@@ -26,8 +27,13 @@ export function App({ inv }: { inv: Invitation }) {
             </div>
             <SoundToggle />
           </nav>
+          <Beginning inv={inv} />
+          <LittleThings inv={inv} />
+          <Distance />
+          <Homecoming inv={inv} />
+          <NineGold inv={inv} />
           <Hero inv={inv} />
-          <NineYears inv={inv} />
+          <BoxFilm inv={inv} />
           <Celebrations inv={inv} />
           <Rsvp inv={inv} />
           <Closing inv={inv} />
