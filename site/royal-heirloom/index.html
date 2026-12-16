@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="/malay-weds-urvashi/">
+<base href="/royal-heirloom/">
 <!-- Media lives in img/, img/story/ and img/ev/ next to this file. Serve the unzipped folder over HTTP
      (npx serve .  or  python -m http.server) instead of opening index.html on its own without img/. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,8 +11,8 @@
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta property="og:title" content="Malay weds Urvashi">
 <meta property="og:description" content="With the blessings of our families, you are invited to our wedding celebrations.">
-<meta property="og:image" content="https://kankotri-studio-nine.vercel.app/malay-weds-urvashi/thumb.jpg">
-<meta property="og:url" content="https://kankotri-studio-nine.vercel.app/malay-weds-urvashi/">
+<meta property="og:image" content="https://kankotri-studio-nine.vercel.app/royal-heirloom/thumb.jpg">
+<meta property="og:url" content="https://kankotri-studio-nine.vercel.app/royal-heirloom/">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#4a0b17">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -293,7 +293,7 @@ button:active,.btn:active{transform:scale(.96)}
 .ev .acts a{min-height:40px;padding:10px 14px;font-size:14px}
 </style>
 <section id="events" class="sec">
-  <div class="wrap"><h2>The celebrations</h2><p class="sample" id="evNote">Sample dates and venues. Replace them with the confirmed details.</p><div class="grid" id="evGrid"></div></div>
+  <div class="wrap"><h2>The celebrations</h2><p class="sample" id="evNote">Dates and venues to be announced.</p><div class="grid" id="evGrid"></div></div>
 </section>
 
 
@@ -302,7 +302,7 @@ button:active,.btn:active{transform:scale(.96)}
 .cdp .seal{position:absolute;left:50%;top:34.7%;transform:translate(-50%,-50%);text-align:center;width:22cqw}
 .cdp .seal b{display:block;font:400 15cqw/1 "Rozha One",serif;color:#4a2a08;text-shadow:0 1px 0 rgba(255,240,200,.55),0 -1px 0 rgba(60,30,0,.35);font-variant-numeric:tabular-nums}
 .cdp .seal span{font:600 3.6cqw/1.2 Jost,sans-serif;color:#4a2a08}
-.cdp .hms{position:absolute;left:12%;right:12%;top:52%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.cdp .hms[hidden]{display:none}.cdp .hms{position:absolute;left:12%;right:12%;top:52%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
 .cdp .hms b{display:block;font:400 9cqw/1 "Rozha One",serif;font-variant-numeric:tabular-nums}
 .cdp .hms span{font:500 3.6cqw Jost,sans-serif;color:#6b4a26}
 .cdp .when{position:absolute;left:12%;right:12%;top:63%;text-align:center;font:italic 500 5cqw/1.3 "Cormorant Garamond",serif;color:#5a3a1c}
@@ -322,7 +322,7 @@ input{font:500 17px Jost,sans-serif;padding:14px 16px;border-radius:12px;border:
 .phone{text-align:center;font:400 14px Jost,sans-serif;color:var(--muted)}
 </style>
 <section id="rsvp" class="sec">
-  <div class="wrap"><h2>Counting the days</h2><p class="lede" id="cdFor" hidden></p>
+  <div class="wrap"><h2 id="cdHead">Counting the days</h2><p class="lede" id="cdFor" hidden></p>
     <div class="cdp" role="timer" aria-label="Countdown to the wedding"><div class="seal"><b id="cdD">0</b><span>days to go</span></div><div class="hms"><div><b id="cdH">0</b><span>hours</span></div><div><b id="cdM">0</b><span>minutes</span></div><div><b id="cdS">0</b><span>seconds</span></div></div><div class="when" id="cdWhen"></div></div>
     <form id="rf" novalidate>
       <div class="medal" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/medallion-poster.jpg" data-src="img/medallion.mp4"></video><b>RSVP</b></div>
@@ -456,12 +456,14 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dt=(d,t)=>new Date(`${d}T${t}:00${INVITE.tz}`);
-const fDate=d=>new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'}).format(d);
-const fTime=d=>new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(d);
+/* Dates to be announced: set TBA to false once the dates are final */
+const TBA=true;
+const fDate=d=>TBA?'Dates to be announced':new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'}).format(d);
+const fTime=d=>TBA?'':new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(d);
 const gcal=e=>{const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.en+' | '+INVITE.groom+' & '+INVITE.bride)+'&dates='+z(dt(e.date,e.start))+'/'+z(dt(e.date,e.end))+'&location='+encodeURIComponent(e.venue)};
 const maps=e=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.venue.includes('confirmed')?e.map:e.venue);
 const main=INVITE.events.find(e=>e.id===INVITE.mainEvent);
-const card=(e,extra='')=>{const s=dt(e.date,e.start);return `<div class="kc" style="background-image:url(${e.img});--ty:${e.ty||'15%'}"${extra}><div class="t"><span class="g">${esc(e.gu)}</span><span class="n">${esc(e.short||e.en)}</span><span class="rl"></span><span class="d">${new Intl.DateTimeFormat('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'Asia/Kolkata'}).format(s)}<br>${fTime(s)}</span></div></div>`};
+const card=(e,extra='')=>{const s=dt(e.date,e.start);return `<div class="kc" style="background-image:url(${e.img});--ty:${e.ty||'15%'}"${extra}><div class="t"><span class="g">${esc(e.gu)}</span><span class="n">${esc(e.short||e.en)}</span><span class="rl"></span><span class="d">${TBA?'Date to be<br>announced':new Intl.DateTimeFormat('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'Asia/Kolkata'}).format(s)+'<br>'+fTime(s)}</span></div></div>`};
 window.kcard=card;
 
 /* text */
@@ -470,7 +472,7 @@ $('#gName').textContent=INVITE.groom; $('#bName').textContent=INVITE.bride; $('#
 $('#hDate').textContent=fDate(dt(main.date,main.start));
 $('#hosts').innerHTML=INVITE.hosts.map(h=>`<li>${esc(h)}</li>`).join('');
 $('#filmCap').textContent=INVITE.filmCaption;
-$('#cdWhen').textContent=main.en.split(',')[0]+', '+fDate(dt(main.date,main.start));$('#cdFor').textContent='Until the '+main.en.split(',')[0]+' on '+fDate(dt(main.date,main.start));
+$('#cdWhen').textContent=TBA?'Wedding dates to be announced':main.en.split(',')[0]+', '+fDate(dt(main.date,main.start));$('#cdFor').textContent=TBA?'Wedding dates to be announced':'Until the '+main.en.split(',')[0]+' on '+fDate(dt(main.date,main.start));
 $('#phoneTxt').textContent='RSVP number: '+INVITE.rsvpShow;
 
 /* mandala */
@@ -492,13 +494,13 @@ tr.insertAdjacentHTML('beforeend',INVITE.story.map((s,i)=>s.nine?`<article class
 $('#letterBody').innerHTML=INVITE.letter.map(p=>`<p>${p.split(' ').map(w=>`<span class="wd">${esc(w)}</span>`).join(' ')}</p>`).join('')+`<p class="sig">${INVITE.letterSign.split(' ').map(w=>`<span class="wd">${esc(w)}</span>`).join(' ')}</p>`;
 
 /* events */
-$('#evGrid').innerHTML=INVITE.events.map((e,i)=>{const s=dt(e.date,e.start);return `<article class="ev"><button class="evc" data-card="${i}" aria-label="Open the ${esc(e.en)} card">${card(e,' aria-hidden="true"')}</button><div><div class="gu">${esc(e.gu)}</div><h3>${esc(e.en)}</h3><dl><dt>When</dt><dd>${fDate(s)}, ${fTime(s)}</dd><dt>Where</dt><dd>${esc(e.venue)}</dd><dt>Dress code</dt><dd>${esc(e.dress)}</dd></dl><div class="acts"><a class="btn gold" href="${maps(e)}" target="_blank" rel="noopener">Map</a><a class="btn ghost" href="${gcal(e)}" target="_blank" rel="noopener">Add to calendar</a></div></div></article>`}).join('');
+$('#evGrid').innerHTML=INVITE.events.map((e,i)=>{const s=dt(e.date,e.start);return `<article class="ev"><button class="evc" data-card="${i}" aria-label="Open the ${esc(e.en)} card">${card(e,' aria-hidden="true"')}</button><div><div class="gu">${esc(e.gu)}</div><h3>${esc(e.en)}</h3><dl><dt>When</dt><dd>${TBA?'To be announced':fDate(s)+', '+fTime(s)}</dd><dt>Where</dt><dd>${esc(e.venue)}</dd><dt>Dress code</dt><dd>${esc(e.dress)}</dd></dl><div class="acts"><a class="btn gold" href="${maps(e)}" target="_blank" rel="noopener">Map</a>${TBA?'':`<a class="btn ghost" href="${gcal(e)}" target="_blank" rel="noopener">Add to calendar</a>`}</div></div></article>`}).join('');
 $('#evGrid').addEventListener('click',ev=>{const c=ev.target.closest('[data-card]');if(c)openCard(+c.dataset.card)});
 
 /* card modal */
 let cur=0;const fc=$('#fc'),cm=$('#cardModal');
 function fillCard(i){const e=INVITE.events[i],s=dt(e.date,e.start);cur=i;fc.classList.remove('flip');$('#fcFront').innerHTML=window.kcard(e);
- $('#fcBack').innerHTML=`<div class="gu">${esc(e.gu)}</div><h3>${esc(e.en)}</h3><p>${fDate(s)}</p><p>${fTime(s)}</p><p>${esc(e.venue)}</p><small>Dress code</small><p>${esc(e.dress)}</p><div class="acts"><a class="btn gold" href="${maps(e)}" target="_blank" rel="noopener">Open map</a><a class="btn ghost" href="${gcal(e)}" target="_blank" rel="noopener">Add to calendar</a></div>`}
+ $('#fcBack').innerHTML=`<div class="gu">${esc(e.gu)}</div><h3>${esc(e.en)}</h3><p>${TBA?'Date and time to be announced':fDate(s)}</p>${TBA?'':`<p>${fTime(s)}</p>`}<p>${esc(e.venue)}</p><small>Dress code</small><p>${esc(e.dress)}</p><div class="acts"><a class="btn gold" href="${maps(e)}" target="_blank" rel="noopener">Open map</a>${TBA?'':`<a class="btn ghost" href="${gcal(e)}" target="_blank" rel="noopener">Add to calendar</a>`}</div>`}
 function openCard(i){fillCard(i);cm.classList.add('on');chime();fc.focus()}
 window.openCard=openCard;
 fc.addEventListener('click',e=>{if(e.target.closest('a'))return;fc.classList.toggle('flip');chime()});
@@ -560,7 +562,7 @@ window.burst=burst;
 const target=dt(main.date,main.start).getTime();
 const pad=n=>String(n).padStart(2,'0');
 function tick(){let d=Math.max(0,target-Date.now())/1000;$('#cdD').textContent=Math.floor(d/86400);$('#cdH').textContent=pad(Math.floor(d%86400/3600));$('#cdM').textContent=pad(Math.floor(d%3600/60));$('#cdS').textContent=pad(Math.floor(d%60))}
-tick();setInterval(tick,1000);
+if(TBA){$('#cdHead').textContent='Save the date';$('#cdD').textContent='Soon';$('#cdD').style.fontSize='7cqw';$('#cdD').nextElementSibling.hidden=true;const h=document.querySelector('.cdp .hms');if(h)h.hidden=true;document.querySelector('.cdp').setAttribute('aria-label','Wedding dates to be announced')}else{tick();setInterval(tick,1000)}
 
 /* interactive kankotri folio */
 {
@@ -594,13 +596,13 @@ tick();setInterval(tick,1000);
     {
       id: 'ceremonies',
       tab: 'Ceremonies',
-      kicker: 'Act III · 18–22 Feb 2027',
+      kicker: TBA ? 'Act III · Dates to be announced' : 'Act III · 18–22 Feb 2027',
       gu: INVITE.closing,
       title: 'Six Days of Ritual, Garba & Joy',
       quote: 'Begin with Ganesh Sthapana and Mehendi, glow in Pithi and Garba Sandhya, unite at Hast Melap, and celebrate at Reception.',
       img: 'img/ev/hastmelap.webp',
       badgeGu: 'હસ્તમેળાપ',
-      badgeTitle: '18 – 22 Feb 2027',
+      badgeTitle: TBA ? 'Dates soon' : '18 – 22 Feb 2027',
       pills: ['Ganesh Sthapana', 'Garba Sandhya', 'Hast Melap & Reception'],
       actions: `<button type="button" class="btn gold" onclick="openCard(0)">Flip Ceremony Cards</button><a class="btn ghost" href="#rsvp">RSVP on WhatsApp</a>`
     }
