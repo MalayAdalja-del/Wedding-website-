@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "installCommand": "echo no install",
+  "buildCommand": "mkdir -p dist && cp -r index.html thumb.jpg img dist/",
+  "outputDirectory": "dist",
+  "headers": [
+    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}
